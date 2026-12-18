@@ -32,6 +32,16 @@ jobs:
       - run: uv run pytest
       - name: Build the search index from the committed parse output
         run: uv run python -m complics_api.ingest index
+      - name: Cache the reranker model
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: reranker-${{ hashFiles('apps/api/src/complics_api/retrieval/rerank.py') }}
+      - name: Fetch the reranker model (pinned revision and SHA-256)
+        run: uv run python -m complics_api.retrieval fetch-models
+      - name: Retrieval eval gate (fails if Recall@10 drops more than 2 points)
+        # Offline: query embeddings come from eval/cache, so no API key is needed.
+        run: uv run python -m complics_api.evaluation gate
 
   web:
     name: web (lint, test, build)

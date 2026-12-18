@@ -1,0 +1,6 @@
+{
+  "embedder": "ollama:nomic-embed-text",
+  "dim": 768,
+  "chunks": 1437,
+  "chunks_sha256": "7c9cae6af9db9db8d4e420e01110d31dac1fb6693dcfeee86788ffd97dba23e3"
+}
