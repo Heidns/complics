@@ -33,6 +33,13 @@ class Embedder(Protocol):
     def embed_query(self, text: str) -> Vector: ...
 
 
+MAX_RETRY_WAIT = 120.0
+
+
+class QuotaExhaustedError(RuntimeError):
+    """The provider's quota will not reset soon (e.g. the free tier's daily limit)."""
+
+
 def _post(
     url: str, body: dict[str, Any], headers: dict[str, str], timeout: float = 120
 ) -> dict[str, Any]:
@@ -46,7 +53,12 @@ def _post(
                 return json.loads(resp.read())
         except urllib.error.HTTPError as err:
             if err.code in {429, 500, 502, 503} and attempt < 4:
-                time.sleep(_retry_delay(err, default=2**attempt * 5))
+                delay = _retry_delay(err, default=2**attempt * 5)
+                if delay > MAX_RETRY_WAIT:
+                    # A daily quota: waiting hours in-process looks like a hang.
+                    msg = f"quota exhausted; the API asks to retry in {delay / 3600:.1f} h"
+                    raise QuotaExhaustedError(msg) from err
+                time.sleep(delay)
                 continue
             raise
     msg = "unreachable"

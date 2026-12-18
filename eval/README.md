@@ -32,3 +32,9 @@ this, but scores here are an upper bound for real user questions.
   more than 2 points below `baseline/retrieval.json`.
 - Embedder: `--embedder gemini:gemini-embedding-001` (needs `GEMINI_API_KEY` in
   `apps/api/.env`) or `--embedder ollama:nomic-embed-text` (local Ollama).
+
+## Gemini free tier
+The Gemini embedding API's free tier allows 100 embedded texts a minute and 1,000 a day
+(each text counts as one request, even inside a batch). Embedding the 1,437 chunks
+therefore takes two days of quota; `embed` keeps finished batches in `partial.npy` and
+resumes. It stops with `QuotaExhaustedError` instead of waiting hours.
