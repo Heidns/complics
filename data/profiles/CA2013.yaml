@@ -13,3 +13,15 @@ known_gaps:
     The source prints sub-section (5) twice (the original wording and the amended
     wording, "[company whose shares are being transferred]") and places the second copy
     after sub-section (6). The parser keeps both; the second gets the ID CA2013:s236(5)#2.
+# Owner decision, 2026-12-18: leave formats and model articles out of the index until
+# an eval question needs them. The Schedule nodes stay in data/parsed, so a citation
+# to them still has a label.
+excluded_schedules:
+- number: I
+  reason: >-
+    Model forms of memorandum and articles of association (Tables A to J). Templates,
+    not rules; about 68 KB of text.
+- number: III
+  reason: >-
+    General instructions and formats for the balance sheet and statement of profit and
+    loss. Accounting layouts, not rules; about 166 KB of text.

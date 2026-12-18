@@ -63,15 +63,27 @@
         "subclause": 345,
         "subsection": 1570
       },
-      "chunks": 1510,
+      "chunks": 1226,
       "chunks_by_kind": {
-        "schedule": 365,
+        "schedule": 81,
         "section": 256,
         "section_part": 889
       },
-      "fallback_chunks": 365,
-      "chars": 1195298,
-      "fallback_chars": 295051,
+      "schedules_excluded_from_index": [
+        {
+          "id": "CA2013:schI",
+          "reason": "Model forms of memorandum and articles of association (Tables A to J). Templates, not rules; about 68 KB of text."
+        },
+        {
+          "id": "CA2013:schIII",
+          "reason": "General instructions and formats for the balance sheet and statement of profit and loss. Accounting layouts, not rules; about 166 KB of text."
+        }
+      ],
+      "section_chunks": 1145,
+      "section_fallback_chunks": 0,
+      "fallback_chunks": 81,
+      "chars": 962076,
+      "fallback_chars": 61829,
       "numbering_gaps_explained_by_footnotes": 12,
       "numbering_gaps_known": [
         "CA2013:s236 s: (5) -> (7)",
@@ -123,6 +135,9 @@
         "section": 62,
         "section_part": 75
       },
+      "schedules_excluded_from_index": [],
+      "section_chunks": 137,
+      "section_fallback_chunks": 0,
       "fallback_chunks": 42,
       "chars": 135866,
       "fallback_chars": 35035,
@@ -154,10 +169,12 @@
     "unresolved_governing": []
   },
   "totals": {
-    "chunks": 1689,
-    "fallback_chunks": 407,
-    "fallback_share": 0.241,
-    "fallback_char_share": 0.248,
+    "chunks": 1405,
+    "fallback_chunks": 123,
+    "fallback_share": 0.0875,
+    "section_chunks": 1282,
+    "section_fallback_share": 0.0,
+    "fallback_char_share": 0.0882,
     "nodes": 4776,
     "warnings": 7
   },
@@ -165,7 +182,7 @@
     "no_unexplained_numbering_gaps": true,
     "no_section_number_gaps": true,
     "no_sections_missing_from_source": true,
-    "fallback_share_under_2pct": false,
+    "section_text_fallback_under_2pct": true,
     "forms_resolve": true
   }
 }

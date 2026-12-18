@@ -22,6 +22,15 @@ class KnownGap(BaseModel):
     reason: str
 
 
+class ExcludedSchedule(BaseModel):
+    """A Schedule kept as a citable node but left out of the search index."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    number: str
+    reason: str
+
+
 class Profile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -29,6 +38,7 @@ class Profile(BaseModel):
     format: Literal["indiacode_html"]
     chunk_max_chars: int = 1200
     known_gaps: list[KnownGap] = Field(default_factory=list[KnownGap])
+    excluded_schedules: list[ExcludedSchedule] = Field(default_factory=list[ExcludedSchedule])
 
 
 def load_profile(doc_id: str) -> Profile:

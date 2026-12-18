@@ -31,7 +31,12 @@ def parse_all() -> dict[str, Any]:
         profile = load_profile(doc.doc_id)
         payload, text = load_raw(str(raw_path(doc)), str(raw_text_path(doc)))
         parsed = parse_act(doc, profile, payload, text)
-        chunks = chunk_nodes(parsed.nodes, profile.chunk_max_chars)
+        excluded = {f"{doc.doc_id}:sch{e.number}": e.reason for e in profile.excluded_schedules}
+        chunks = [
+            c
+            for c in chunk_nodes(parsed.nodes, profile.chunk_max_chars)
+            if c.section_id not in excluded
+        ]
         refs = extract_refs(parsed.nodes, form_ids)
         terms = extract_terms(parsed.nodes)
         write_jsonl(parsed_path(doc.doc_id, "nodes"), parsed.nodes)
@@ -58,6 +63,13 @@ def parse_all() -> dict[str, Any]:
             "nodes_by_kind": dict(sorted(Counter(n.kind for n in parsed.nodes).items())),
             "chunks": len(chunks),
             "chunks_by_kind": dict(sorted(Counter(c.kind for c in chunks).items())),
+            "schedules_excluded_from_index": [
+                {"id": sid, "reason": reason} for sid, reason in sorted(excluded.items())
+            ],
+            "section_chunks": sum(1 for c in chunks if c.kind != "schedule"),
+            "section_fallback_chunks": sum(
+                1 for c in chunks if c.kind != "schedule" and c.fallback
+            ),
             "fallback_chunks": sum(1 for c in chunks if c.fallback),
             "chars": sum(len(c.text) for c in chunks),
             "fallback_chars": sum(len(c.text) for c in chunks if c.fallback),
@@ -97,6 +109,12 @@ def totals(report: dict[str, Any]) -> dict[str, Any]:
         "chunks": chunks,
         "fallback_chunks": fallback,
         "fallback_share": round(fallback / chunks, 4) if chunks else 0.0,
+        "section_chunks": sum(d["section_chunks"] for d in docs),
+        "section_fallback_share": round(
+            sum(d["section_fallback_chunks"] for d in docs)
+            / max(1, sum(d["section_chunks"] for d in docs)),
+            4,
+        ),
         "fallback_char_share": round(
             sum(d["fallback_chars"] for d in docs) / max(1, sum(d["chars"] for d in docs)), 4
         ),
@@ -111,7 +129,12 @@ def exit_checks(report: dict[str, Any]) -> dict[str, bool]:
         "no_unexplained_numbering_gaps": all(not d["numbering_gaps_unexplained"] for d in docs),
         "no_section_number_gaps": all(not d["section_number_gaps"] for d in docs),
         "no_sections_missing_from_source": all(not d["sections_missing_from_source"] for d in docs),
-        "fallback_share_under_2pct": report["totals"]["fallback_share"] < FALLBACK_LIMIT,
+        # Owner decision (2026-12-18): the check covers section text only. Schedules have
+        # no statute numbering; they are indexed as flagged fallback chunks, and the
+        # format-only ones are left out (see excluded_schedules in the profiles).
+        "section_text_fallback_under_2pct": (
+            report["totals"]["section_fallback_share"] < FALLBACK_LIMIT
+        ),
         "forms_resolve": not report["forms"]["unresolved_governing"],
     }
 

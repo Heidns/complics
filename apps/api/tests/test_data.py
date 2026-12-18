@@ -36,6 +36,7 @@ def test_report_matches_committed_jsonl(parsed: Parsed) -> None:
     assert checks["no_unexplained_numbering_gaps"]
     assert checks["no_section_number_gaps"]
     assert checks["forms_resolve"]
+    assert checks["section_text_fallback_under_2pct"]
 
 
 def test_ids_are_unique(parsed: Parsed) -> None:
