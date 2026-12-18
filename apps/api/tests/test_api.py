@@ -1,11 +1,36 @@
 """API end to end with the fake LLM provider and BM25 + exact retrieval (no network)."""
 
 import json
+import re
 
 import pytest
 from fastapi.testclient import TestClient
 
 from complics_api.ingest.paths import BUILD
+
+WORD = re.compile(r"[a-z0-9]+")
+STOP = {"what", "does", "say", "about", "under", "the", "is", "on", "a", "of", "to", "for"}
+
+
+class LexicalReranker:
+    """Offline stand-in for the ONNX cross-encoder (which CI's test job doesn't have).
+
+    Score = share of the question's content words found in the passage, scaled to the
+    real model's range and cubed so partial overlap stays low: none -> -8, half -> -6,
+    all -> +8. Deterministic and fast.
+    """
+
+    def __init__(self, directory: object = None) -> None:
+        pass
+
+    def score(self, query: str, passages: list[str]) -> list[float]:
+        terms = {w for w in WORD.findall(query.lower()) if w not in STOP}
+        out: list[float] = []
+        for text in passages:
+            words = set(WORD.findall(text.lower()))
+            share = len(terms & words) / len(terms) if terms else 0.0
+            out.append(16 * share**3 - 8)
+        return out
 
 
 @pytest.fixture(scope="module")
@@ -18,7 +43,10 @@ def client(monkeypatch_module: pytest.MonkeyPatch):
     monkeypatch_module.setenv("EMBEDDER", "none")
     monkeypatch_module.setenv("RATE_PER_MIN", "1000")
     monkeypatch_module.setenv("RATE_BURST", "1000")
-    from complics_api.main import app
+    import complics_api.main as main
+
+    monkeypatch_module.setattr(main, "Reranker", LexicalReranker)
+    app = main.app
 
     with TestClient(app) as c:
         yield c
