@@ -106,12 +106,26 @@ class ProviderError(RuntimeError):
 
 
 RETRYABLE = {408, 409, 425, 429, 500, 502, 503, 504}
+MAX_COOLDOWN = 24 * 3600.0
+
+
+def _retry_after(response: httpx.Response | None) -> float:
+    """Seconds a 429 asks us to wait (Retry-After header), default 60."""
+    if response is None:
+        return 60.0
+    try:
+        return min(MAX_COOLDOWN, max(1.0, float(response.headers.get("retry-after", "60"))))
+    except ValueError:
+        return 60.0
 
 
 class LLMClient:
     def __init__(self, providers: list[Provider], timeout: float = 60.0) -> None:
         self.providers = providers
         self.client = httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10.0))
+        # A provider that answered 429 is skipped until its Retry-After passes, so once
+        # Groq's 100-a-day quota is spent, overflow goes straight to the next provider.
+        self.cooldown_until: dict[str, float] = {}
 
     async def aclose(self) -> None:
         await self.client.aclose()
@@ -121,6 +135,10 @@ class LLMClient:
     ) -> AsyncIterator[str]:
         errors: list[str] = []
         for provider in self.providers:
+            wait = self.cooldown_until.get(provider.name, 0.0) - time.monotonic()
+            if wait > 0:
+                errors.append(f"{provider.name}: cooling down {wait:.0f}s after 429")
+                continue
             started = False
             try:
                 async for piece in self._stream_one(provider, messages, usage, max_tokens):
@@ -135,7 +153,10 @@ class LLMClient:
             except (httpx.HTTPStatusError, httpx.TransportError) as err:
                 if started:
                     raise
-                status = getattr(getattr(err, "response", None), "status_code", None)
+                response = getattr(err, "response", None)
+                status = getattr(response, "status_code", None)
+                if status == 429:
+                    self.cooldown_until[provider.name] = time.monotonic() + _retry_after(response)
                 if status is not None and status not in RETRYABLE:
                     errors.append(f"{provider.name}: HTTP {status}")
                 else:

@@ -77,6 +77,14 @@ def test_fallback_to_next_provider_on_rate_limit() -> None:
     assert usage.provider == "gemini"
     assert usage.fallbacks == ["groq: HTTPStatusError 429"]
     assert (usage.prompt_tokens, usage.completion_tokens) == (10, 3)
+    # Groq is now cooling down: the next call goes straight to Gemini.
+    usage2 = Usage()
+
+    async def run2() -> str:
+        return "".join([p async for p in client.stream([{"role": "user", "content": "q"}], usage2)])
+
+    assert asyncio.run(run2()).strip() == "Answer [1]."
+    assert usage2.fallbacks[0].startswith("groq: cooling down")
 
 
 def test_all_providers_failing_raises() -> None:
