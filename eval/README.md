@@ -38,3 +38,22 @@ The Gemini embedding API's free tier allows 100 embedded texts a minute and 1,00
 (each text counts as one request, even inside a batch). Embedding the 1,437 chunks
 therefore takes two days of quota; `embed` keeps finished batches in `partial.npy` and
 resumes. It stops with `QuotaExhaustedError` instead of waiting hours.
+
+## Answer eval (Phase 3)
+
+```
+cd apps/api
+uv run python -m complics_api.evaluation tune-gates        # gate 1 threshold -> eval/baseline/gates.json
+uv run python -m complics_api.evaluation answers --judge   # needs GROQ_API_KEY and GEMINI_API_KEY
+```
+
+- Runs all 50 golden questions through the real pipeline (retrieval, gates, LLM, sentence
+  verifier). Answers are cached in `eval/results/answers-<providers>.json`; a rerun only asks
+  for missing questions (Groq's free tier allows 100 requests a day).
+- **Citation precision/recall**: cited passages that match a gold section; gold sections
+  covered by a citation. **Abstention precision/recall**: out-of-scope questions are the
+  positive class. **Held-back rate**: sentences gate 3 withheld for having no valid citation.
+- **Judge**: Gemini Flash-Lite answers YES/NO for each (sentence, cited passage) pair. A
+  sentence is faithful if any of its cited passages supports it.
+- **Hand labels**: `eval/judge/pairs.yaml` holds 30 sampled pairs with `human: null`. Fill
+  them in (`yes` / `no`) and rerun with `--judge` to get judge–human agreement.

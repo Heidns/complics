@@ -63,3 +63,34 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+
+  memory:
+    name: memory (container, 512 MB, 10 concurrent)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          tags: complics-api:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Run with a 512 MB limit (fake LLM, cached query embeddings)
+        run: |
+          docker run -d --name api --memory 512m --memory-swap 512m -p 8000:8000 \
+            -e LLM_PROVIDERS=fake -e EMBEDDER=none -e EMBEDDINGS_NAME=ollama:nomic-embed-text \
+            -e RATE_PER_MIN=10000 -e RATE_BURST=10000 complics-api:ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 10 concurrent requests; fail if peak memory > 400 MB
+        run: |
+          pip install pyyaml
+          python scripts/memtest.py api
+      - name: Container logs
+        if: always()
+        run: docker logs api | tail -50

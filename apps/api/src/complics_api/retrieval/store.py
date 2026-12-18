@@ -46,6 +46,11 @@ class IndexStore:
         self.chunks_by_section: dict[str, list[str]] = {}
         for c in self.chunks:
             self.chunks_by_section.setdefault(c.section_id, []).append(c.id)
+        self.refs_by_node: dict[str, list[str]] = {}
+        for from_id, to_id in self.con.execute(
+            "SELECT from_id, to_id FROM refs WHERE resolved = 1 AND kind != 'form'"
+        ):
+            self.refs_by_node.setdefault(from_id, []).append(to_id)
         self.form_chunks: dict[str, list[str]] = {}
         for to_id, from_id in self.con.execute(
             "SELECT to_id, from_id FROM refs WHERE kind = 'form'"
@@ -73,6 +78,17 @@ class IndexStore:
         self.embeddings = ordered / np.maximum(norms, 1e-12)
         meta = json.loads((directory / "meta.json").read_text(encoding="utf-8"))
         self.embedder_name = str(meta["embedder"])
+
+    def refs_from_chunk(self, chunk_id: str) -> list[str]:
+        """Resolved cross-references made by the nodes in a chunk, outside its section."""
+        section = self.by_id[chunk_id].section_id
+        out: list[str] = []
+        for node_id in self.nodes_by_chunk.get(chunk_id, []):
+            for target in self.refs_by_node.get(node_id, []):
+                inside = target == section or target.startswith((f"{section}(", f"{section}:"))
+                if not inside and target not in out:
+                    out.append(target)
+        return out
 
     def chunks_for(self, node_id: str) -> list[str]:
         """Chunks holding a node; for a section, all of its chunks."""

@@ -1,0 +1,38 @@
+{
+  "answers_file": "answers-groq-qwen-qwen3.8-27b-gemini-gemini-3.5-flash-lite.json",
+  "questions": 50,
+  "citation_precision": 0.864,
+  "citation_recall": 0.965,
+  "answered_with_gold": 43,
+  "answerable_questions": 43,
+  "abstention_precision": 1.0,
+  "abstention_recall": 1.0,
+  "abstention_confusion": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "tn": 43
+  },
+  "abstain_reasons": {
+    "low_retrieval_score": 4,
+    "insufficient_context": 3
+  },
+  "false_premise_answered": 3,
+  "held_back_sentence_rate": 0.0,
+  "first_sentence_ms_p50": 1796.6,
+  "first_sentence_ms_p95": 2284.6,
+  "total_ms_p50": 1999.5,
+  "total_ms_p95": 2513.0,
+  "tokens_per_llm_query": 1781,
+  "cost_per_llm_query_usd": null,
+  "cost_known_for": "0/46 LLM calls",
+  "judge": {
+    "pairs_judged": 179,
+    "sentences_judged": 165,
+    "faithful_sentence_rate": 0.915,
+    "judge_human_agreement": {
+      "labelled": 0,
+      "agreement": null
+    }
+  }
+}
