@@ -42,7 +42,11 @@ FILES = (
         "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
     ),
 )
-MAX_CONCURRENT = int(os.environ.get("RERANK_MAX_CONCURRENT", "2"))
+# Memory: attention activations grow with batch x heads x seq_len^2. Scoring 30
+# passages of up to 512 tokens in one run peaked at about 1.4 GB with 10 concurrent
+# questions, so passages are scored in small batches, one run at a time.
+MAX_CONCURRENT = int(os.environ.get("RERANK_MAX_CONCURRENT", "1"))
+BATCH = int(os.environ.get("RERANK_BATCH", "4"))
 MAX_TOKENS = 512
 
 
@@ -87,6 +91,7 @@ class Reranker:
         directory = directory or model_dir()
         options: Any = ort.SessionOptions()
         options.intra_op_num_threads = int(os.environ.get("RERANK_THREADS", "2"))
+        options.enable_cpu_mem_arena = False  # return activation memory after each run
         self.session: Any = ort.InferenceSession(
             str(directory / FILES[0].local), options, providers=["CPUExecutionProvider"]
         )
@@ -99,14 +104,21 @@ class Reranker:
     def score(self, query: str, passages: list[str]) -> list[float]:
         if not passages:
             return []
-        enc = self.tokenizer.encode_batch([(query, p) for p in passages])
-        feeds = {
-            "input_ids": np.array([e.ids for e in enc], dtype=np.int64),
-            "attention_mask": np.array([e.attention_mask for e in enc], dtype=np.int64),
-            "token_type_ids": np.array([e.type_ids for e in enc], dtype=np.int64),
-        }
-        feeds = {k: v for k, v in feeds.items() if k in self.input_names}
-        with self.slots:
-            outputs: list[Any] = self.session.run(None, feeds)
-        logits = np.asarray(outputs[0], dtype=np.float32).reshape(len(passages), -1)
-        return [float(x) for x in logits[:, 0]]
+        # Similar lengths share a batch, so padding stays small.
+        order = sorted(range(len(passages)), key=lambda i: len(passages[i]))
+        scores = [0.0] * len(passages)
+        for start in range(0, len(order), BATCH):
+            idx = order[start : start + BATCH]
+            enc = self.tokenizer.encode_batch([(query, passages[i]) for i in idx])
+            feeds = {
+                "input_ids": np.array([e.ids for e in enc], dtype=np.int64),
+                "attention_mask": np.array([e.attention_mask for e in enc], dtype=np.int64),
+                "token_type_ids": np.array([e.type_ids for e in enc], dtype=np.int64),
+            }
+            feeds = {k: v for k, v in feeds.items() if k in self.input_names}
+            with self.slots:
+                outputs: list[Any] = self.session.run(None, feeds)
+            logits = np.asarray(outputs[0], dtype=np.float32).reshape(len(idx), -1)
+            for i, x in zip(idx, logits[:, 0], strict=True):
+                scores[i] = float(x)
+        return scores

@@ -80,6 +80,9 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Run with a 512 MB limit (fake LLM, cached query embeddings)
+        # Memory-wise this is the production path: the same 1,437 x 768 document matrix
+        # (the Gemini matrix has the same shape) with query vectors from the cache file,
+        # since CI has no API keys. The reranker is the real int8 cross-encoder.
         run: |
           docker run -d --name api --memory 512m --memory-swap 512m -p 8000:8000 \
             -e LLM_PROVIDERS=fake -e EMBEDDER=none -e EMBEDDINGS_NAME=ollama:nomic-embed-text \

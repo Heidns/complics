@@ -1,9 +1,9 @@
 {
-  "rerank_threshold": -4.98,
+  "rerank_threshold": -5.03,
   "max_held_share": 0.5,
   "tuned_on": "eval/results/retrieval-ollama-nomic-embed-text.json (exact+bm25+dense+rerank)",
   "rule": "lowest answerable top rerank score minus 0.3",
-  "lowest_answerable": -4.679,
+  "lowest_answerable": -4.727,
   "out_of_scope_caught_by_gate1": [
     "O01",
     "O02",

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -26,9 +27,8 @@ class IndexStore:
     """Everything is loaded at start-up; the index is a few MB."""
 
     def __init__(self, sqlite_path: Path, embeddings_dir: Path | None = None) -> None:
-        self.con = sqlite3.connect(
-            f"file:{sqlite_path.as_posix()}?mode=ro", uri=True, check_same_thread=False
-        )
+        self.sqlite_uri = f"file:{sqlite_path.as_posix()}?mode=ro"
+        self._local = threading.local()
         rows = self.con.execute(
             "SELECT rowid, id, doc_id, section_id, kind, heading, text FROM chunks ORDER BY rowid"
         ).fetchall()
@@ -64,6 +64,16 @@ class IndexStore:
         self.embedder_name: str | None = None
         if embeddings_dir is not None:
             self.load_embeddings(embeddings_dir)
+
+    @property
+    def con(self) -> sqlite3.Connection:
+        """One read-only connection per thread: a sqlite3 connection must not run two
+        statements at once, and requests retrieve in parallel worker threads."""
+        con: sqlite3.Connection | None = getattr(self._local, "con", None)
+        if con is None:
+            con = sqlite3.connect(self.sqlite_uri, uri=True, check_same_thread=False)
+            self._local.con = con
+        return con
 
     def load_embeddings(self, directory: Path) -> None:
         ids: list[str] = json.loads((directory / "ids.json").read_text(encoding="utf-8"))
