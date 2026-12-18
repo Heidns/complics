@@ -1,0 +1,29 @@
+# Source manifest. Hand-edited fields: doc_id, title, short_title, kind, source, url,
+# act_id, item_uuid, notes. `make ingest` fills retrieved_at, sha256 and
+# amendments_through. The monthly source-check workflow compares sha256.
+version: 1
+documents:
+- doc_id: CA2013
+  title: The Companies Act, 2013
+  short_title: Companies Act, 2013
+  kind: act
+  source: indiacode
+  url: https://indiacode.gov.in/act/f5bbbf6b-4247-400f-80fa-38c605132a8f/sections
+  act_id: AC_CEN_22_29_00008_201318_1517807327856
+  item_uuid: f5bbbf6b-4247-400f-80fa-38c605132a8f
+  retrieved_at: '2026-12-18'
+  sha256: c87014ec88714b2a5ffd89c743c2c2806c031d02a181cbbf5deb8588b5410a36
+  amendments_through: '2023-10-30'
+  law_as_of: '2026-09-01'
+- doc_id: LLP2008
+  title: The Limited Liability Partnership Act, 2008
+  short_title: LLP Act, 2008
+  kind: act
+  source: indiacode
+  url: https://indiacode.gov.in/act/cd2202d9-0e72-408b-8ae3-d86e2dfaf968/sections
+  act_id: AC_CEN_22_29_00007_200906_1517807325904
+  item_uuid: cd2202d9-0e72-408b-8ae3-d86e2dfaf968
+  retrieved_at: '2026-12-18'
+  sha256: 9feb01d58400e958a3d54e7c90ab75ef33733c393a1ac41c80099ea219064d5a
+  amendments_through: '2022-04-01'
+  law_as_of: '2026-09-01'

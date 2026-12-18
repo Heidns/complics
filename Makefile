@@ -1,11 +1,11 @@
 # Run from the repo root. On Windows use Git Bash with make installed,
 # or run the commands inside each target directly.
-.PHONY: dev dev-api dev-web install test test-api test-web lint lint-api lint-web ingest eval
+.PHONY: dev dev-api dev-web install test test-api test-web lint lint-api lint-web ingest ingest-check index eval
 
 PNPM ?= pnpm
 
 install:
-	cd apps/api && uv sync
+	cd apps/api && uv sync --all-groups
 	cd apps/web && $(PNPM) install
 
 dev:
@@ -33,8 +33,16 @@ lint-api:
 lint-web:
 	cd apps/web && $(PNPM) lint && $(PNPM) typecheck
 
+# Fetch sources (network), parse to data/parsed + data/parse_baseline.json, build the index.
 ingest:
-	@echo "ingest: arrives in Phase 1" && exit 1
+	cd apps/api && uv run --all-groups python -m complics_api.ingest all
+
+# Re-parse the downloaded sources and fail if the output differs from the baseline.
+ingest-check:
+	cd apps/api && uv run --all-groups python -m complics_api.ingest check
+
+index:
+	cd apps/api && uv run python -m complics_api.ingest index
 
 eval:
 	@echo "eval: arrives in Phase 2" && exit 1

@@ -17,9 +17,12 @@ dev = [
     "pyright>=1.1.400",
     "pytest>=8.3",
     "ruff>=0.12",
+    "types-pyyaml>=6.0.12.20261217",
 ]
-# Filled in Phase 1 (PyMuPDF, HTML parsing, embedding build).
-ingest = []
+# Offline ingestion (python -m complics_api.ingest). PyMuPDF joins when a PDF source does.
+ingest = [
+    "pyyaml>=6.0.5",
+]
 # Filled in Phase 2 (eval harness, judge).
 eval = []
 
