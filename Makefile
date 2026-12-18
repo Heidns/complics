@@ -1,6 +1,6 @@
 # Run from the repo root. On Windows use Git Bash with make installed,
 # or run the commands inside each target directly.
-.PHONY: dev dev-api dev-web install test test-api test-web lint lint-api lint-web ingest ingest-check index eval
+.PHONY: dev dev-api dev-web install test test-api test-web lint lint-api lint-web ingest ingest-check index eval eval-gate
 
 PNPM ?= pnpm
 
@@ -45,4 +45,8 @@ index:
 	cd apps/api && uv run python -m complics_api.ingest index
 
 eval:
-	@echo "eval: arrives in Phase 2" && exit 1
+	cd apps/api && uv run --all-groups python -m complics_api.retrieval fetch-models
+	cd apps/api && uv run --all-groups python -m complics_api.evaluation retrieval
+
+eval-gate:
+	cd apps/api && uv run --all-groups python -m complics_api.evaluation gate

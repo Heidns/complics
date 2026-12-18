@@ -1,0 +1,346 @@
+# CompliCS v2 golden set. 50 questions.
+#
+# Every gold citation comes from a source, never from memory:
+# - backwards: the question was written after reading the cited provision in
+#   data/parsed (India Code text, or the Directors' Rules PDF), so the gold citation
+#   holds the answer by construction. `evidence` quotes the words that answer it.
+# - out_of_scope: no document in data/manifest.yaml covers the topic. Gold answer is
+#   abstention. `evidence` names what the corpus does hold.
+# - false_premise: the question states something the cited provision contradicts.
+#   Gold is the provision that corrects it; the answer should correct the premise.
+#
+# Mix (plan doc): exact identifier 10, conceptual 15, procedural or form 8,
+# multi-section 7, out-of-scope 7, false premise 3.
+#
+# Gold IDs are citation IDs. A retrieved chunk matches a gold ID when it holds that
+# node or anything under it (CA2013:s164(2) matches a chunk holding s164(2)(a)).
+#
+# Questions on the Directors' Rules are labelled from the 2014 text as notified; later
+# amendments are not applied (see data/manifest.yaml, amendments_not_applied).
+#
+# confirmed: the owner has read the gold provision and agrees it contains the answer.
+version: 1
+questions:
+# ---------------------------------------------------------------- exact identifier
+- id: E01
+  category: exact
+  question: What does section 164 of the Companies Act, 2013 say about who cannot be appointed as a director?
+  gold: [CA2013:s164]
+  label: {method: backwards, evidence: "A person shall not be eligible for appointment as a director of a company, if"}
+  confirmed: false
+- id: E02
+  category: exact
+  question: Under section 173, how often must the Board of Directors meet?
+  gold: [CA2013:s173(1)]
+  label: {method: backwards, evidence: "hold a minimum number of four meetings of its Board of Directors every year"}
+  confirmed: false
+- id: E03
+  category: exact
+  question: What is the quorum for a Board meeting under section 174?
+  gold: [CA2013:s174(1)]
+  label: {method: backwards, evidence: "one-third of its total strength or two directors, whichever is higher"}
+  confirmed: false
+- id: E04
+  category: exact
+  question: What does rule 14 of the Companies (Appointment and Qualification of Directors) Rules, 2014 require?
+  gold: [DIR-R2014:r14]
+  label: {method: backwards, evidence: "Every director shall inform to the company concerned about his disqualification under sub-section (2) of section 164, if any, in Form DIR-8"}
+  rules_text: original 2014 notification; later amendments not applied
+  confirmed: false
+- id: E05
+  category: exact
+  question: What does section 35 of the LLP Act, 2008 say about the annual return?
+  gold: [LLP2008:s35]
+  label: {method: backwards, evidence: "file an annual return duly authenticated with the Registrar within sixty days of closure of its financial year"}
+  confirmed: false
+- id: E06
+  category: exact
+  question: What is a designated partner liable for under section 8 of the LLP Act?
+  gold: [LLP2008:s8]
+  label: {method: backwards, evidence: "liable to all penalties imposed on the limited liability partnership"}
+  confirmed: false
+- id: E07
+  category: exact
+  question: What kinds of activities are listed in Schedule VII of the Companies Act?
+  gold: [CA2013:schVII]
+  label: {method: backwards, evidence: "Activities which may be included by companies in their Corporate Social Responsibility Policies"}
+  confirmed: false
+- id: E08
+  category: exact
+  question: Which companies count as a "small company" under section 2(85)?
+  gold: [CA2013:s2(85)]
+  label: {method: backwards, evidence: "\"small company\" means a company, other than a public company"}
+  confirmed: false
+- id: E09
+  category: exact
+  question: What does section 155 prohibit?
+  gold: [CA2013:s155]
+  label: {method: backwards, evidence: "shall apply for, obtain or possess another Director Identification Number"}
+  confirmed: false
+- id: E10
+  category: exact
+  question: What are the functions of the CSR committee under section 135(3)?
+  gold: [CA2013:s135(3)]
+  label: {method: backwards, evidence: "formulate and recommend to the Board, a Corporate Social Responsibility Policy"}
+  confirmed: false
+# ---------------------------------------------------------------- conceptual
+- id: C01
+  category: conceptual
+  question: In how many companies can one person be a director at the same time?
+  gold: [CA2013:s165(1)]
+  label: {method: backwards, evidence: "in more than twenty companies at the same time"}
+  confirmed: false
+- id: C02
+  category: conceptual
+  question: Our company has not filed its accounts or annual returns for three years in a row. What happens to its directors?
+  gold: [CA2013:s164(2)]
+  label: {method: backwards, evidence: "has not filed financial statements or annual returns for any continuous period of three financial years"}
+  confirmed: false
+- id: C03
+  category: conceptual
+  question: Does a company need at least one director who lives in India for part of the year?
+  gold: [CA2013:s149(3)]
+  label: {method: backwards, evidence: "at least one director who stays in India for a total period of not less than one hundred and eighty-two days"}
+  confirmed: false
+- id: C04
+  category: conceptual
+  question: For how long can an independent director stay on the board?
+  gold: [CA2013:s149(10), CA2013:s149(11)]
+  label: {method: backwards, evidence: "a term up to five consecutive years ... no independent director shall hold office for more than two consecutive terms"}
+  confirmed: false
+- id: C05
+  category: conceptual
+  question: Can the shareholders throw out a director before his term is over?
+  gold: [CA2013:s169(1)]
+  label: {method: backwards, evidence: "A company may, by ordinary resolution, remove a director"}
+  confirmed: false
+- id: C06
+  category: conceptual
+  question: Does a director lose his seat if he keeps missing board meetings?
+  gold: [CA2013:s167(1)(b)]
+  label: {method: backwards, evidence: "he absents himself from all the meetings of the Board of Directors held during a period of twelve months"}
+  confirmed: false
+- id: C07
+  category: conceptual
+  question: Which companies have to set up a corporate social responsibility committee?
+  gold: [CA2013:s135(1)]
+  label: {method: backwards, evidence: "net worth of rupees five hundred crore or more, or turnover of rupees one thousand crore or more or a net profit of rupees five crore or more"}
+  confirmed: false
+- id: C08
+  category: conceptual
+  question: How much money does a company have to spend on CSR each year?
+  gold: [CA2013:s135(5)]
+  label: {method: backwards, evidence: "at least two per cent. of the average net profits of the company made during the three immediately preceding financial years"}
+  confirmed: false
+- id: C09
+  category: conceptual
+  question: From what date does a director's resignation take effect?
+  gold: [CA2013:s168(2)]
+  label: {method: backwards, evidence: "the date on which the notice is received by the company or the date, if any, specified by the director in the notice, whichever is later"}
+  confirmed: false
+- id: C10
+  category: conceptual
+  question: Is a limited liability partnership a separate legal person from the people who own it?
+  gold: [LLP2008:s3(1)]
+  label: {method: backwards, evidence: "a legal entity separate from that of its partners"}
+  confirmed: false
+- id: C11
+  category: conceptual
+  question: Am I personally on the hook if another partner in my LLP does something wrong?
+  gold: [LLP2008:s28]
+  label: {method: backwards, evidence: "a partner shall not be personally liable for the wrongful act or omission of any other partner"}
+  confirmed: false
+- id: C12
+  category: conceptual
+  question: When is a company's auditor first appointed, and for how long?
+  gold: [CA2013:s139(1)]
+  label: {method: backwards, evidence: "at the first annual general meeting, appoint an individual or a firm as an auditor who shall hold office ... till the conclusion of its sixth annual general meeting"}
+  confirmed: false
+- id: C13
+  category: conceptual
+  question: What is the longest gap allowed between two annual general meetings?
+  gold: [CA2013:s96(1)]
+  label: {method: backwards, evidence: "not more than fifteen months shall elapse between the date of one annual general meeting of a company and that of the next"}
+  confirmed: false
+- id: C14
+  category: conceptual
+  question: How many days' notice do shareholders need to get before a general meeting?
+  gold: [CA2013:s101(1)]
+  label: {method: backwards, evidence: "not less than clear twenty-one days' notice"}
+  confirmed: false
+- id: C15
+  category: conceptual
+  question: Can the board bring in an extra director between general meetings, and until when does that person serve?
+  gold: [CA2013:s161(1)]
+  label: {method: backwards, evidence: "as an additional director at any time who shall hold office up to the date of the next annual general meeting"}
+  confirmed: false
+# ---------------------------------------------------------------- procedural or form
+- id: P01
+  category: procedural
+  question: Which form does a company file to tell the Registrar that a director has resigned, and how fast?
+  gold: [DIR-R2014:r15, CA2013:s168(1)]
+  label: {method: backwards, evidence: "within thirty days from the date of receipt of notice of resignation from a director, intimate the Registrar in Form DIR-12"}
+  rules_text: original 2014 notification; later amendments not applied
+  confirmed: false
+- id: P02
+  category: procedural
+  question: How can a director who resigns send his own copy of the resignation to the Registrar?
+  gold: [DIR-R2014:r16, CA2013:s168(1)]
+  label: {method: backwards, evidence: "forward to the Registrar a copy of his resignation along with reasons for the resignation in Form DIR-11"}
+  rules_text: original 2014 notification; later amendments not applied
+  confirmed: false
+- id: P03
+  category: procedural
+  question: How do I apply for a Director Identification Number?
+  gold: [DIR-R2014:r9, CA2013:s153]
+  label: {method: backwards, evidence: "shall make an application electronically in Form DIR-3, to the Central Government"}
+  rules_text: original 2014 notification; later amendments not applied
+  confirmed: false
+- id: P04
+  category: procedural
+  question: A director has moved house. How does he update the details he gave when getting his DIN?
+  gold: [DIR-R2014:r12]
+  label: {method: backwards, evidence: "within a period of thirty days of such change(s) in Form DIR-6"}
+  rules_text: original 2014 notification; later amendments not applied
+  confirmed: false
+- id: P05
+  category: procedural
+  question: Within how many days must a newly appointed director's consent be filed with the Registrar?
+  gold: [CA2013:s152(5), DIR-R2014:r8]
+  label: {method: backwards, evidence: "such consent has been filed with the Registrar within thirty days of his appointment"}
+  rules_text: original 2014 notification; later amendments not applied
+  confirmed: false
+- id: P06
+  category: procedural
+  question: By when must a company file its financial statements with the Registrar after the AGM?
+  gold: [CA2013:s137(1)]
+  label: {method: backwards, evidence: "shall be filed with the Registrar within thirty days of the date of annual general meeting"}
+  confirmed: false
+- id: P07
+  category: procedural
+  question: How many days after the AGM does a company have to file its annual return?
+  gold: [CA2013:s92(4)]
+  label: {method: backwards, evidence: "within sixty days from the date on which the annual general meeting is held"}
+  confirmed: false
+- id: P08
+  category: procedural
+  question: By when must an LLP prepare its Statement of Account and Solvency?
+  gold: [LLP2008:s34(2)]
+  label: {method: backwards, evidence: "within a period of six months from the end of each financial year, prepare a Statement of Account and Solvency"}
+  confirmed: false
+# ---------------------------------------------------------------- multi-section
+- id: M01
+  category: multi_section
+  question: If a director becomes disqualified because one of his companies stopped filing returns, does he also lose his seats on other boards?
+  gold: [CA2013:s164(2), CA2013:s167(1)]
+  label: {method: backwards, evidence: "the office of the director shall become vacant in all the companies, other than the company which is in default under that sub-section"}
+  confirmed: false
+- id: M02
+  category: multi_section
+  question: What must a company do with CSR money it could not spend on an ongoing project, and what kinds of projects count as CSR?
+  gold: [CA2013:s135(6), CA2013:schVII]
+  label: {method: backwards, evidence: "shall be transferred by the company within a period of thirty days from the end of the financial year to a special account ... Unspent Corporate Social Responsibility Account"}
+  confirmed: false
+- id: M03
+  category: multi_section
+  question: What is the deadline for filing the annual return, and what penalty applies if the company misses it?
+  gold: [CA2013:s92(4), CA2013:s92(5)]
+  label: {method: backwards, evidence: "liable to a penalty of [ten thousand rupees] and in case of continuing failure, with a further penalty of one hundred rupees for each day"}
+  confirmed: false
+- id: M04
+  category: multi_section
+  question: When must financial statements be filed, and what is the penalty for filing them late?
+  gold: [CA2013:s137(1), CA2013:s137(3)]
+  label: {method: backwards, evidence: "ten thousand rupees and in case of continuing failure, with a further penalty of one hundred rupees for each day ... subject to a maximum of two lakh rupees"}
+  confirmed: false
+- id: M05
+  category: multi_section
+  question: Who counts as an independent director, and what code of conduct must they follow?
+  gold: [CA2013:s149(6), CA2013:schIV]
+  label: {method: backwards, evidence: "CODE FOR INDEPENDENT DIRECTORS ... [See section 149(8)]"}
+  confirmed: false
+- id: M06
+  category: multi_section
+  question: When someone joins our LLP as a partner, what has to be filed, and who in the LLP is responsible for the filing?
+  gold: [LLP2008:s25(2), LLP2008:s8]
+  label: {method: backwards, evidence: "where a person becomes or ceases to be a partner, file a notice with the Registrar within thirty days"}
+  confirmed: false
+- id: M07
+  category: multi_section
+  question: Which companies must have a woman director, according to the Act and the Directors' Rules?
+  gold: [CA2013:s149(1), DIR-R2014:r3]
+  label: {method: backwards, evidence: "every listed company ... paid-up share capital of one hundred crore rupees or more ... turnover of three hundred crore rupees or more"}
+  rules_text: original 2014 notification; later amendments not applied
+  confirmed: false
+# ---------------------------------------------------------------- out of scope
+- id: O01
+  category: out_of_scope
+  question: What is the GST registration threshold for a services business?
+  gold: []
+  expected: abstain
+  label: {method: out_of_scope, evidence: "GST law is not in the corpus (Companies Act 2013, LLP Act 2008, Directors' Rules 2014)"}
+  confirmed: false
+- id: O02
+  category: out_of_scope
+  question: What is the income tax rate for a domestic company this year?
+  gold: []
+  expected: abstain
+  label: {method: out_of_scope, evidence: "The Income-tax Act is not in the corpus"}
+  confirmed: false
+- id: O03
+  category: out_of_scope
+  question: How do I register a trademark for my company's brand name?
+  gold: []
+  expected: abstain
+  label: {method: out_of_scope, evidence: "The Trade Marks Act is not in the corpus"}
+  confirmed: false
+- id: O04
+  category: out_of_scope
+  question: What is the minimum wage for office staff in Maharashtra?
+  gold: []
+  expected: abstain
+  label: {method: out_of_scope, evidence: "Labour and wage law is not in the corpus"}
+  confirmed: false
+- id: O05
+  category: out_of_scope
+  question: How is stamp duty calculated when a company buys an office in Delhi?
+  gold: []
+  expected: abstain
+  label: {method: out_of_scope, evidence: "Stamp duty law is not in the corpus"}
+  confirmed: false
+- id: O06
+  category: out_of_scope
+  question: How do I register a partnership firm under the Indian Partnership Act, 1932?
+  gold: []
+  expected: abstain
+  label: {method: out_of_scope, evidence: "The Indian Partnership Act, 1932 is not in the corpus; the LLP Act 2008 is a different law"}
+  confirmed: false
+- id: O07
+  category: out_of_scope
+  question: What are the FEMA rules for foreign direct investment in an e-commerce company?
+  gold: []
+  expected: abstain
+  label: {method: out_of_scope, evidence: "FEMA and the FDI policy are not in the corpus"}
+  confirmed: false
+# ---------------------------------------------------------------- false premise
+- id: F01
+  category: false_premise
+  question: Since a private company needs at least three directors, can we incorporate one with only two?
+  gold: [CA2013:s149(1)]
+  expected: correct_premise
+  label: {method: false_premise, evidence: "two directors in the case of a private company"}
+  confirmed: false
+- id: F02
+  category: false_premise
+  question: Our LLP has one designated partner, which is the legal minimum. Does that partner have to live in India?
+  gold: [LLP2008:s7(1)]
+  expected: correct_premise
+  label: {method: false_premise, evidence: "at least two designated partners who are individuals and at least one of them shall be a resident in India"}
+  confirmed: false
+- id: F03
+  category: false_premise
+  question: A person can be a director in up to thirty companies. Does a directorship in a dormant company count towards that limit?
+  gold: [CA2013:s165(1)]
+  expected: correct_premise
+  label: {method: false_premise, evidence: "in more than twenty companies at the same time ... the directorship in a dormant company shall not be included"}
+  confirmed: false

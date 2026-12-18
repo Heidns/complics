@@ -27,3 +27,5 @@ data/build/
 .idea/
 .DS_Store
 Thumbs.db
+models/
+data/embeddings/*/partial.*
