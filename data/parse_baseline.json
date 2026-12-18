@@ -1,5 +1,54 @@
 {
   "documents": {
+    "DIR-R2014": {
+      "law_as_of": "2014-03-31",
+      "amendments_through": null,
+      "sections": 18,
+      "sections_omitted": [],
+      "sections_missing_from_source": [],
+      "section_number_gaps": [],
+      "nodes_by_kind": {
+        "clause": 75,
+        "explanation": 3,
+        "preamble": 1,
+        "proviso": 16,
+        "rule": 18,
+        "subclause": 24,
+        "subsection": 42
+      },
+      "chunks": 32,
+      "chunks_by_kind": {
+        "section": 9,
+        "section_part": 23
+      },
+      "schedules_excluded_from_index": [],
+      "section_chunks": 32,
+      "section_fallback_chunks": 0,
+      "fallback_chunks": 0,
+      "chars": 24343,
+      "fallback_chars": 0,
+      "numbering_gaps_explained_by_footnotes": 0,
+      "numbering_gaps_known": [],
+      "numbering_gaps_unexplained": [],
+      "warnings": {},
+      "refs": {
+        "total": 47,
+        "resolved": 29,
+        "unresolved_section_refs": 0,
+        "form_refs": 21
+      },
+      "defined_terms": 0,
+      "source_text": {
+        "format": "OCR text of a Gazette PDF",
+        "status": "as notified 31 Mar 2014; later amendments not applied",
+        "pages_parsed": 9,
+        "lines": 407,
+        "lines_dropped_as_noise": 40,
+        "ocr_fixes_applied": 17,
+        "rules_found": 18,
+        "amendments_not_applied": 22
+      }
+    },
     "CA2013": {
       "law_as_of": "2026-09-01",
       "amendments_through": "2023-10-30",
@@ -161,6 +210,7 @@
     }
   },
   "sources": {
+    "DIR-R2014": "d34ad77504f5cb60ecf9ecc04988ca31006aaab06da38a37527c85e99d210911",
     "CA2013": "c87014ec88714b2a5ffd89c743c2c2806c031d02a181cbbf5deb8588b5410a36",
     "LLP2008": "9feb01d58400e958a3d54e7c90ab75ef33733c393a1ac41c80099ea219064d5a"
   },
@@ -169,13 +219,13 @@
     "unresolved_governing": []
   },
   "totals": {
-    "chunks": 1405,
+    "chunks": 1437,
     "fallback_chunks": 123,
-    "fallback_share": 0.0875,
-    "section_chunks": 1282,
+    "fallback_share": 0.0856,
+    "section_chunks": 1314,
     "section_fallback_share": 0.0,
-    "fallback_char_share": 0.0882,
-    "nodes": 4776,
+    "fallback_char_share": 0.0863,
+    "nodes": 4955,
     "warnings": 7
   },
   "exit_checks": {

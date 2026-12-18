@@ -66,3 +66,22 @@ def test_index_builds_and_answers(tmp_path: Path) -> None:
     ).fetchall()
     assert exact
     assert con.execute("SELECT value FROM meta WHERE key='law_as_of'").fetchone()[0]
+
+
+def test_directors_rules_are_tagged_and_linked(parsed: Parsed) -> None:
+    nodes, _, refs, _ = parsed
+    by_id = {n.id: n for n in nodes}
+    rules = [n for n in nodes if n.doc_id == "DIR-R2014" and n.kind == "rule"]
+    assert [r.number for r in rules] == [str(i) for i in range(1, 19)]
+    # Every Rules node says it is the 2014 text without later amendments.
+    for n in nodes:
+        if n.doc_id == "DIR-R2014" and n.kind != "preamble":
+            assert "later amendments not applied" in n.breadcrumb, n.id
+    assert "DIR-9" in by_id["DIR-R2014:r14(2)"].text
+    # "section 164" inside the Rules points at the Companies Act.
+    assert any(
+        r.from_id.startswith("DIR-R2014:r14") and r.to_id.startswith("CA2013:s164") and r.resolved
+        for r in refs
+    )
+    doc = next(d for d in load_manifest().documents if d.doc_id == "DIR-R2014")
+    assert doc.amendments_not_applied, "amendment notifications are listed"

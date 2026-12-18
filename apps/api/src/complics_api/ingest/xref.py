@@ -32,8 +32,20 @@ def normalise_form(raw: str) -> str:
     return form.replace("KYC", "-KYC").replace("--", "-")
 
 
-def extract_refs(nodes: list[Node], form_ids: set[str]) -> list[CrossRef]:
-    by_id = {n.id: n for n in nodes}
+RULE_REF_RE = re.compile(
+    r"\b(?:sub-rule\s*\((?P<sub>\w+)\)\s*of\s+)?rule\s+(?P<rule>\d+[A-Z]?)(?P<tail>(?:\s*\(\w+\))*)"
+)
+
+
+def extract_refs(
+    nodes: list[Node],
+    form_ids: set[str],
+    known_ids: set[str] | None = None,
+    parent_act: str | None = None,
+) -> list[CrossRef]:
+    """References from `nodes`. For Rules, "section N" points into `parent_act`."""
+    by_id: set[str] = set(known_ids) if known_ids else set()
+    by_id |= {n.id for n in nodes}
     refs: list[CrossRef] = []
     seen: set[tuple[str, str]] = set()
     for node in nodes:
@@ -45,7 +57,8 @@ def extract_refs(nodes: list[Node], form_ids: set[str]) -> list[CrossRef]:
             # Outer-to-inner: section, then sub-section, then clause.
             parts = [p for p in (m.group("b"), m.group("a")) if p]
             tail = re.findall(r"\((\w+)\)", m.group("tail") or "")
-            target = f"{node.doc_id}:s{m.group('sec')}"
+            act = parent_act or node.doc_id
+            target = f"{act}:s{m.group('sec')}"
             best = target if target in by_id else None
             for part in [*tail, *parts]:
                 candidate = f"{target}({part})"
@@ -54,7 +67,7 @@ def extract_refs(nodes: list[Node], form_ids: set[str]) -> list[CrossRef]:
                     best = candidate
                 else:
                     break
-            to_id = best or f"{node.doc_id}:s{m.group('sec')}"
+            to_id = best or f"{act}:s{m.group('sec')}"
             if to_id == node.section_id or (to_id, node.id) in seen:
                 continue
             seen.add((to_id, node.id))
@@ -67,6 +80,32 @@ def extract_refs(nodes: list[Node], form_ids: set[str]) -> list[CrossRef]:
                     resolved=best is not None,
                 )
             )
+        if parent_act:
+            for m in RULE_REF_RE.finditer(node.text):
+                target = f"{node.doc_id}:r{m.group('rule')}"
+                parts = [*re.findall(r"\((\w+)\)", m.group("tail") or "")]
+                if m.group("sub"):
+                    parts.insert(0, m.group("sub"))
+                best = target if target in by_id else None
+                for part in parts:
+                    if f"{target}({part})" in by_id:
+                        target = f"{target}({part})"
+                        best = target
+                    else:
+                        break
+                to_id = best or f"{node.doc_id}:r{m.group('rule')}"
+                if to_id == node.section_id or (to_id, node.id) in seen:
+                    continue
+                seen.add((to_id, node.id))
+                refs.append(
+                    CrossRef(
+                        from_id=node.id,
+                        to_id=to_id,
+                        kind="rule",
+                        raw=m.group(0)[:120],
+                        resolved=best is not None,
+                    )
+                )
         for m in FORM_RE.finditer(node.text):
             form = normalise_form(m.group("form"))
             key = (f"FORM:{form}", node.id)

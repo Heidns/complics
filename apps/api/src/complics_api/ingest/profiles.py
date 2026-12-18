@@ -31,11 +31,26 @@ class ExcludedSchedule(BaseModel):
     reason: str
 
 
+class OcrFix(BaseModel):
+    """A regex correction applied to one joined line of OCR text, with its reason."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    pattern: str
+    repl: str
+    reason: str
+
+
 class Profile(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     doc_id: str
-    format: Literal["indiacode_html"]
+    format: Literal["indiacode_html", "gazette_pdf"]
+    # gazette_pdf only: 0-based inclusive page range of the English rule text, the Act
+    # the rules are made under (for "section N" references), and OCR corrections.
+    pages: tuple[int, int] | None = None
+    parent_act: str | None = None
+    ocr_fixes: list[OcrFix] = Field(default_factory=list[OcrFix])
     chunk_max_chars: int = 1200
     known_gaps: list[KnownGap] = Field(default_factory=list[KnownGap])
     excluded_schedules: list[ExcludedSchedule] = Field(default_factory=list[ExcludedSchedule])

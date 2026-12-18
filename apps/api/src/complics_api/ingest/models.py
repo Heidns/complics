@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 NodeKind = Literal[
     "chapter",
     "section",
+    "rule",
     "subsection",
     "clause",
     "subclause",
@@ -16,6 +17,7 @@ NodeKind = Literal[
     "proviso",
     "explanation",
     "schedule",
+    "preamble",
 ]
 
 

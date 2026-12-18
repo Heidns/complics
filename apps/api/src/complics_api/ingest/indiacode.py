@@ -57,6 +57,31 @@ def fetch_collection(act_id: str, collection: str) -> list[dict[str, Any]]:
             return items
 
 
+def search_rules(act_id: str, query: str) -> list[dict[str, str]]:
+    """Rule notifications under an Act whose metadata matches `query`, oldest first."""
+    params = urlencode(
+        {
+            "query": query,
+            "f.identifier_collection": "RULE,equals",
+            "f.act_id": f"{act_id},equals",
+            "size": 100,
+        }
+    )
+    data = _get_json(f"{API}/discover/search/objects?{params}")
+    out: list[dict[str, str]] = []
+    for obj in data["_embedded"]["searchResult"]["_embedded"]["objects"]:
+        item = obj["_embedded"]["indexableObject"]
+        meta = flatten(item["metadata"])
+        out.append(
+            {
+                "uuid": item["uuid"],
+                "title": " ".join(meta.get("dc.title", "").split()),
+                "date": meta.get("dc.date.issued", ""),
+            }
+        )
+    return sorted(out, key=lambda r: (r["date"], r["title"]))
+
+
 def fetch_item(uuid: str) -> dict[str, Any]:
     item = _get_json(f"{API}/core/items/{uuid}")
     return {"uuid": item["uuid"], "metadata": flatten(item["metadata"])}

@@ -27,3 +27,92 @@ documents:
   sha256: 9feb01d58400e958a3d54e7c90ab75ef33733c393a1ac41c80099ea219064d5a
   amendments_through: '2022-04-01'
   law_as_of: '2026-09-01'
+- doc_id: DIR-R2014
+  title: The Companies (Appointment and Qualification of Directors) Rules, 2014
+  short_title: Directors Rules, 2014
+  kind: rules
+  source: pdf
+  url: https://indiacode.gov.in/items/6e2b4470-b815-4200-9d26-6efc1ef051c0
+  local_path: C:/Users/spanishsamurai/Documents/corpus_raw_v1/Companies (Appointment and Qualification
+    of Directors) Rules, 2014 – consolidated.pdf
+  amendment_query: dc.title:"Appointment and Qualification"
+  status: as notified 31 Mar 2014; later amendments not applied
+  retrieved_at: '2026-12-18'
+  sha256: d34ad77504f5cb60ecf9ecc04988ca31006aaab06da38a37527c85e99d210911
+  law_as_of: '2014-03-31'
+  notes: 'Parsed from the owner''s v1 PDF, an OCR scan of the original bilingual Gazette notification
+    G.S.R. 259(E). Despite its file name it is not consolidated: no amendment after 31 March 2014 is in
+    this text. The same notification is on India Code (url). amendments_not_applied lists the later amendment
+    notifications.'
+  amendments_not_applied:
+  - title: The Companies (Appointment and Qualification of Directors) Amendment Rules, 2014
+    date: '2014-09-18'
+    url: https://indiacode.gov.in/items/1e074103-953c-4553-b37d-f119e0652003
+  - title: The Companies (Appointment and Qualification of Directors) Amendment Rules, 2015
+    date: '2015-01-19'
+    url: https://indiacode.gov.in/items/5dff0e5c-71e3-45d4-8ad7-19b6281e13e4
+  - title: Companies (Appointment and Qualification of Directors) Rules,2017
+    date: '2017-07-05'
+    url: https://indiacode.gov.in/items/71fe13cd-222f-44b9-8a4e-fdf9974abc32
+  - title: Companies(Appointment and Qualification of Directors) Amendment Rules 2018.
+    date: '2018-01-26'
+    url: https://indiacode.gov.in/items/8cf8d2dc-a959-460a-9f8a-7dcf353712f6
+  - title: Companies (Appointment and Qualification of Directors) Second Amendment Rules, 2018
+    date: '2018-05-07'
+    url: https://indiacode.gov.in/items/2071410a-e6ca-4855-aff7-11383d9ffdd1
+  - title: Companies (Appointment and Qualification of Directors) 3rd Amendment Rules, 2018.
+    date: '2018-06-12'
+    url: https://indiacode.gov.in/items/5930dd04-f32f-4bf9-9547-a138f5b4ba41
+  - title: Companies (Appointment and Qualification of Directors)
+    date: '2018-07-05'
+    url: https://indiacode.gov.in/items/24236740-be4b-4fb3-b47b-a9447c4f6dc7
+  - title: Companies (Appointment and Qualification of Directors) 4th Amendment Rules, 2018.
+    date: '2018-07-05'
+    url: https://indiacode.gov.in/items/d4a862fc-c571-4898-9181-563c8fbac0f5
+  - title: Companies (Appointment and Qualification of Directors) Fifth Amendment Rules, 2018
+    date: '2018-08-21'
+    url: https://indiacode.gov.in/items/6ddaa51e-c072-410e-9a4c-c3d59e658ed9
+  - title: Companies (Appointment and Qualification of Directors)6th Amendment Rule,2018
+    date: '2018-09-20'
+    url: https://indiacode.gov.in/items/99001952-a0c9-4475-834c-22a911d7dd47
+  - title: Companies (Appointment and Qualification of Directors) Amendment Rules, 2019
+    date: '2019-04-30'
+    url: https://indiacode.gov.in/items/43c7d199-6848-47a1-97d3-6558029f4a79
+  - title: Companies (Appointment and Qualification of Directors) 2nd Amendment Rules, 2019
+    date: '2019-05-16'
+    url: https://indiacode.gov.in/items/f5a18b00-8065-4390-a3ef-98cd756eb746
+  - title: Companies (Appointment and Qualification of Directors) Third Amendment Rules, 2019.
+    date: '2019-07-25'
+    url: https://indiacode.gov.in/items/c03ddc7d-8281-4ba0-a2b2-ffb77f4af277
+  - title: Companies (Appointment and Qualification of Directors) Fourth Amendment Rules, 2019.
+    date: '2019-09-30'
+    url: https://indiacode.gov.in/items/86a3a4cb-9518-4bef-8b4f-cae04a9a8053
+  - title: companeis (Appointment and Qualification) of Directors) Amdt Rules 2020
+    date: '2020-02-28'
+    url: https://indiacode.gov.in/items/e80f91a9-a881-4066-abd3-1e83d186f184
+  - title: companies (appointment and Qualification of Directors) 2nd Amdt Rules, 2020
+    date: '2020-04-29'
+    url: https://indiacode.gov.in/items/60e7f702-dc9a-4dec-91d6-3a152cadb35c
+  - title: companies (Appointment and Qualification of Directors) 4th Amdt rules 2020 dt 29.09.2020
+    date: '2020-09-29'
+    url: https://indiacode.gov.in/items/84668c74-073a-430f-8a25-4366fa1a9b58
+  - title: G.S.R NO. 410 Companies (Appointment and Qualification of Directors) Amendment Rules, 2022
+      dated 01.06.2022
+    date: '2022-06-01'
+    url: https://indiacode.gov.in/items/6cef9841-6190-4126-9b3a-175fdf7638e1
+  - title: G.S.R. NO. 439 (E) Companies (Appointment and Qualification of Directors) Second Amendment
+      Rules, 2022 dated 10.06.2022
+    date: '2022-06-10'
+    url: https://indiacode.gov.in/items/7833660f-c984-4469-a93e-b46a0c69465c
+  - title: GS.R 456(E) Companies (Appointment and Qualification of Directors) Second Amendment Rules,
+      2022 dated 17.06.2022
+    date: '2022-06-17'
+    url: https://indiacode.gov.in/items/f7816d01-7075-49bf-a8cf-d3e6c7df1943
+  - title: G.S.R. NO. 662(E) The Companies (Appointment and Qualification of Directors) Third Amendment
+      Rules, 2022 dated 29.08.2022
+    date: '2022-08-29'
+    url: https://indiacode.gov.in/items/2e2385aa-2d76-4af7-8ca0-bfff69eb7cb8
+  - title: G.S.R No. 38(E) Companies Appointment and Qualification of Directors Amendment Rules 2023 dated
+      20.01.2023
+    date: '2023-01-20'
+    url: https://indiacode.gov.in/items/a0c1410f-a7ce-47fb-87f1-43f90a9d0f53

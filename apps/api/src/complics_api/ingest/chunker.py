@@ -69,12 +69,18 @@ def _split(
 def chunk_nodes(nodes: list[Node], max_chars: int) -> list[Chunk]:
     children: dict[str, list[Node]] = defaultdict(list)
     for node in sorted(nodes, key=lambda n: n.order):
-        if node.parent_id and node.kind not in {"section", "chapter", "schedule"}:
+        if node.parent_id and node.kind not in {
+            "section",
+            "rule",
+            "chapter",
+            "schedule",
+            "preamble",
+        }:
             children[node.parent_id].append(node)
 
     chunks: list[Chunk] = []
     for node in sorted(nodes, key=lambda n: n.order):
-        if node.kind == "section":
+        if node.kind in {"section", "rule"}:
             full = _full_text(node, children)
             if node.omitted or not full.strip():
                 continue

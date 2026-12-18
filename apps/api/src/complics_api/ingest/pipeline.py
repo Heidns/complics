@@ -6,14 +6,15 @@ import json
 from collections import Counter
 from typing import Any
 
-from complics_api.ingest.acts import load_raw, parse_act
+from complics_api.ingest.acts import ActParse, load_raw, parse_act
 from complics_api.ingest.chunker import chunk_nodes
-from complics_api.ingest.fetch import raw_path, raw_text_path
+from complics_api.ingest.fetch import pdf_path, raw_path, raw_text_path
 from complics_api.ingest.forms import load_forms
-from complics_api.ingest.manifest import load_manifest, save_manifest
+from complics_api.ingest.manifest import SourceDoc, load_manifest, save_manifest
 from complics_api.ingest.models import Chunk, CrossRef, Node, Term
 from complics_api.ingest.paths import BASELINE
-from complics_api.ingest.profiles import load_profile
+from complics_api.ingest.profiles import Profile, load_profile
+from complics_api.ingest.rules import RulesParse, parse_rules
 from complics_api.ingest.store import parsed_path, read_jsonl, write_jsonl
 from complics_api.ingest.xref import extract_refs, extract_terms
 
@@ -27,17 +28,39 @@ def parse_all() -> dict[str, Any]:
     report: dict[str, Any] = {"documents": {}, "sources": {}}
     all_nodes: list[Node] = []
 
+    previous: dict[str, Any] = (
+        json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.exists() else {}
+    )
+    parses: list[tuple[SourceDoc, Profile, ActParse]] = []
+    kept_ids: set[str] = set()
     for doc in manifest.documents:
         profile = load_profile(doc.doc_id)
-        payload, text = load_raw(str(raw_path(doc)), str(raw_text_path(doc)))
-        parsed = parse_act(doc, profile, payload, text)
+        if profile.format == "gazette_pdf" and not pdf_path(doc).exists():
+            # The owner-supplied PDF is not on this machine (CI): keep the committed
+            # parse output and report entry for this document unchanged.
+            print(f"{doc.doc_id}: no source PDF here; keeping committed parse output")
+            nodes = read_jsonl(parsed_path(doc.doc_id, "nodes"), Node)
+            all_nodes.extend(nodes)
+            kept_ids |= {n.id for n in nodes}
+            report["sources"][doc.doc_id] = doc.sha256
+            report["documents"][doc.doc_id] = previous["documents"][doc.doc_id]
+            continue
+        if profile.format == "gazette_pdf":
+            parsed: ActParse = parse_rules(doc, profile, pdf_path(doc))
+        else:
+            payload, text = load_raw(str(raw_path(doc)), str(raw_text_path(doc)))
+            parsed = parse_act(doc, profile, payload, text)
+        parses.append((doc, profile, parsed))
+    known_ids = kept_ids | {n.id for _, _, p in parses for n in p.nodes}
+
+    for doc, profile, parsed in parses:
         excluded = {f"{doc.doc_id}:sch{e.number}": e.reason for e in profile.excluded_schedules}
         chunks = [
             c
             for c in chunk_nodes(parsed.nodes, profile.chunk_max_chars)
             if c.section_id not in excluded
         ]
-        refs = extract_refs(parsed.nodes, form_ids)
+        refs = extract_refs(parsed.nodes, form_ids, known_ids, profile.parent_act)
         terms = extract_terms(parsed.nodes)
         write_jsonl(parsed_path(doc.doc_id, "nodes"), parsed.nodes)
         write_jsonl(parsed_path(doc.doc_id, "chunks"), chunks)
@@ -56,7 +79,7 @@ def parse_all() -> dict[str, Any]:
         report["documents"][doc.doc_id] = {
             "law_as_of": doc.law_as_of,
             "amendments_through": doc.amendments_through,
-            "sections": sum(1 for n in parsed.nodes if n.kind == "section"),
+            "sections": sum(1 for n in parsed.nodes if n.kind in {"section", "rule"}),
             "sections_omitted": parsed.omitted,
             "sections_missing_from_source": parsed.missing_sections,
             "section_number_gaps": parsed.section_gaps,
@@ -87,6 +110,17 @@ def parse_all() -> dict[str, Any]:
             },
             "defined_terms": len(terms),
         }
+        if isinstance(parsed, RulesParse) and parsed.stats is not None:
+            report["documents"][doc.doc_id]["source_text"] = {
+                "format": "OCR text of a Gazette PDF",
+                "status": doc.status,
+                "pages_parsed": parsed.stats.pages,
+                "lines": parsed.stats.lines,
+                "lines_dropped_as_noise": parsed.stats.dropped_lines,
+                "ocr_fixes_applied": parsed.stats.ocr_fixes_applied,
+                "rules_found": parsed.rule_heads_found,
+                "amendments_not_applied": len(doc.amendments_not_applied or []),
+            }
 
     save_manifest(manifest)
     node_ids = {n.id for n in all_nodes}

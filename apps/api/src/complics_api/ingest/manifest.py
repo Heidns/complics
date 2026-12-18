@@ -10,6 +10,14 @@ from pydantic import BaseModel, ConfigDict
 from complics_api.ingest.paths import MANIFEST
 
 
+class Amendment(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str
+    date: str
+    url: str
+
+
 class SourceDoc(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -21,6 +29,11 @@ class SourceDoc(BaseModel):
     url: str
     act_id: str | None = None
     item_uuid: str | None = None
+    # pdf sources: the owner-supplied file this text is parsed from (outside the repo).
+    local_path: str | None = None
+    # pdf sources: India Code query that lists later amendment notifications.
+    amendment_query: str | None = None
+    status: str | None = None
     # Filled in by `ingest fetch`:
     retrieved_at: str | None = None
     sha256: str | None = None
@@ -29,6 +42,8 @@ class SourceDoc(BaseModel):
     # Filled in by `ingest parse`: the "As on" date printed on the official text.
     law_as_of: str | None = None
     notes: str | None = None
+    # Filled in by `ingest fetch` for pdf sources: amendments NOT applied to the text.
+    amendments_not_applied: list[Amendment] | None = None
 
 
 class Manifest(BaseModel):
