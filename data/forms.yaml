@@ -1,0 +1,86 @@
+# Forms registry. Hand-written; every field below comes from a cited source, never
+# from memory. `governing` lists citation IDs in this corpus. `rules` names the rule
+# (the Rules are not all in the corpus yet). `timeline` is quoted from the cited
+# provision, or null when no source in hand states it.
+#
+# Sources: India Code (indiacode.gov.in) items for the Act sections and for the
+# Rules / amendment notifications that prescribe each form. The `quote` fields are
+# short extracts from those notifications, so the mapping can be checked by reading.
+version: 1
+forms:
+- form_id: MGT-7
+  title: Annual return
+  governing: [CA2013:s92(1), CA2013:s92(4)]
+  rules: Companies (Management and Administration) Rules, 2014, rule 11(1)
+  timeline: within sixty days from the date on which the annual general meeting is held
+  timeline_source: CA2013:s92(4)
+  sources:
+  - url: https://indiacode.gov.in/items/95458db6-1fc6-4f38-b4bd-3b967383ae97
+    quote: "FORM NO. MGT-7 [Pursuant to sub-section (1) of section 92 of the Companies Act, 2013 and sub-rule (1) of rule 11 ..."
+- form_id: AOC-4
+  title: Form for filing financial statement and other documents with the Registrar
+  governing: [CA2013:s137(1)]
+  rules: Companies (Accounts) Rules, 2014, rule 12(1)
+  timeline: within thirty days of the date of annual general meeting
+  timeline_source: CA2013:s137(1)
+  sources:
+  - url: https://indiacode.gov.in/items/1c8001da-5f43-4210-894c-0f7f278ce232
+    quote: "FORM NO. AOC-4 [Pursuant to section 137 of the Companies Act, 2013 and sub-rule (1) of Rule 12 of Companies (Accounts) Rules, 2014]"
+- form_id: DIR-12
+  title: Particulars of appointment of directors and the key managerial personnel and the changes amongst them
+  governing: [CA2013:s7(1), CA2013:s168(1), CA2013:s170(2)]
+  rules: Companies (Appointment and Qualification of Directors) Rules, 2014, rules 8 and 15; Companies (Incorporation) Rules, 2014, rule 17
+  timeline: within thirty days from the appointment of every director and key managerial personnel, and within thirty days of any change taking place
+  timeline_source: CA2013:s170(2)
+  sources:
+  - url: https://indiacode.gov.in/items/8cf8d2dc-a959-460a-9f8a-7dcf353712f6
+    quote: "FORM NO. DIR-12 [Pursuant to sections 7(1) (c), 168 & 170 (2) of The Companies Act, 2013 and rule 17 of the Companies (Incorporation) R[ules] ..."
+  - url: https://indiacode.gov.in/items/6e2b4470-b815-4200-9d26-6efc1ef051c0
+    quote: "The company shall within thirty days from the date of receipt of notice of resignation from a director, intimate the Registrar in Form DIR-12"
+- form_id: DIR-3-KYC
+  title: KYC of directors
+  governing: []
+  rules: Companies (Appointment and Qualification of Directors) Rules, 2014, rule 12A
+  timeline: null
+  notes: Rule 12A has been amended several times (2018 to 2025); the filing deadline is not taken from any source in hand.
+  sources:
+  - url: https://indiacode.gov.in/items/6ddaa51e-c072-410e-9a4c-c3d59e658ed9
+    quote: "FORM NO.DIR-3-KYC [Pursuant to rule 12A of The Companies (Appointment and Qualification of Directors) Rules, 2014]"
+  - url: https://indiacode.gov.in/items/24236740-be4b-4fb3-b47b-a9447c4f6dc7
+    quote: "deactivate the Director Identification Number (DIN), of an individual who does not intimate his particulars in e-form DIR-3-KYC within stipulated time in accordance with Rule 12A"
+- form_id: INC-20A
+  title: Declaration for commencement of business
+  governing: [CA2013:s10A(1)(a)]
+  rules: Companies (Incorporation) Rules, 2014, rule 23A
+  timeline: within a period of one hundred and eighty days of the date of incorporation of the company
+  timeline_source: CA2013:s10A(1)(a)
+  sources:
+  - url: https://indiacode.gov.in/items/c66bc33d-94c2-41d6-a4d8-cb99234057e8
+    quote: "FORM NO. INC-20A [Pursuant to Section 10A(1)(a) of the Companies Act, 2013 and Rule 23A of the Companies (Incorporation) Rules, 2014]"
+- form_id: INC-22
+  title: Notice of situation or change of situation of registered office
+  governing: [CA2013:s12(2), CA2013:s12(4)]
+  rules: Companies (Incorporation) Rules, 2014, rules 25 and 27
+  timeline: within thirty days of the change
+  timeline_source: CA2013:s12(4)
+  sources:
+  - url: https://indiacode.gov.in/items/d60a535e-7fb4-4e0c-b09b-4b4af4e16846
+    quote: "FORM NO. INC-22 [Pursuant to Section 12(2)&(4) of the Companies Act, 2013 and Rule25 & 27 of The (Incorporation) Rules, 2014]"
+- form_id: LLP-8
+  title: Statement of Account and Solvency (LLP Form 8)
+  governing: [LLP2008:s34(3)]
+  rules: Limited Liability Partnership Rules, 2009, rule 24(4)
+  timeline: within a period of thirty days from the end of six months of the financial year to which the Statement of Account and Solvency relates
+  timeline_source: Limited Liability Partnership Rules, 2009, rule 24(4)
+  sources:
+  - url: https://indiacode.gov.in/items/2ee2582e-29f8-419b-b964-738a507a8481
+    quote: "For the purposes of sub-section (3) of section 34, every limited liability partnership shall file the Statement of Account and Solvency in Form 8 with the Registrar, within a period of thirty days from the end of six months of the financial year"
+- form_id: LLP-11
+  title: Annual return of limited liability partnership (LLP Form 11)
+  governing: [LLP2008:s35(1)]
+  rules: Limited Liability Partnership Rules, 2009, rule 25(1)
+  timeline: within sixty days of closure of its financial year
+  timeline_source: LLP2008:s35(1)
+  sources:
+  - url: https://indiacode.gov.in/items/2ee2582e-29f8-419b-b964-738a507a8481
+    quote: "For the purposes of sub-section (1) of section 35, every limited liability partnership shall file an annual return with the Registrar in Form 11."

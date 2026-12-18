@@ -1,0 +1,64 @@
+doc_id: DIR-R2014
+format: gazette_pdf
+parent_act: CA2013
+chunk_max_chars: 1200
+# Pages 0-31 are the Hindi text; 32-40 the English rules; 41-67 the forms (Annexure).
+pages: [32, 40]
+# OCR corrections, each checked against the page image. Applied to joined lines.
+# OCR corrections, each checked by reading the page. Applied to each raw line before the
+# noise filter, so a restored marker is not dropped. Words garbled inside a line are left
+# as they are; the parse report counts them.
+ocr_fixes:
+- pattern: '^[tj]([a-z])\)'
+  repl: '(\1)'
+  reason: OCR reads the opening bracket of a clause marker as "t" or "j" ("tb)", "ji)").
+- pattern: '^\{(\d)\}'
+  repl: '(\1)'
+  reason: OCR reads "(6)" in rule 6 as "{6}".
+- pattern: '^\{'
+  repl: '('
+  reason: OCR reads "(" as "{".
+- pattern: '^\((\d)[ij] '
+  repl: '(\1) '
+  reason: OCR reads ")" as "i" or "j" ("(5i", "(4j").
+- pattern: '^\(I\) '
+  repl: '(1) '
+  reason: Rule 9(1) is read as "(I)".
+- pattern: '^1 ([a-z])\)'
+  repl: '(\1)'
+  reason: OCR reads "(" as "1 " ("1 a)" in rule 17(1)).
+- pattern: '^1/J\)'
+  repl: '(d)'
+  reason: Rule 17(1) clause (d) is read as "1/J)".
+- pattern: '^in "electronic Registry"'
+  repl: '(f) "electronic Registry"'
+  reason: Rule 2(1) clause (f) marker is read as "in".
+- pattern: '^\(C\)$'
+  repl: '(c)'
+  reason: Rule 17(1) clause (c) is read as "(C)".
+- pattern: '^\(1\)$'
+  repl: '(l)'
+  reason: >-
+    Rule 17(1) clause (l) is read as the digit 1. A lone "(1)" line only occurs there in
+    pages 32-40; sub-rule (1) always has text on the same line.
+- pattern: '^\(1\) the educational'
+  repl: '(l) the educational'
+  reason: Rule 6(2) clause (l) is read as the digit 1.
+- pattern: '^ojThc agency'
+  repl: '(5) The agency'
+  reason: Rule 6(5) marker and first word are read as "ojThc".
+- pattern: '^; \? \} he databank'
+  repl: '(7) The databank'
+  reason: Rule 6(7) marker and first word are read as "; ? } he".
+- pattern: '^" j Hi\. notice skill'
+  repl: '(3) The notice shall'
+  reason: Rule 7(3) opening words are garbled by OCR.
+- pattern: '^feuded that'
+  repl: 'Provided that'
+  reason: The proviso to rule 7(1) is read as "feuded that".
+- pattern: 'Identification Number\.(\W*)\(I\) Every'
+  repl: 'Identification Number.\1(1) Every'
+  reason: Rule 9(1), on the heading line, is read as "(I)".
+- pattern: '\bOIR-12\b'
+  repl: 'DIR-12'
+  reason: Rule 18 names Form DIR-12; OCR reads the D as O.

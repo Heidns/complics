@@ -1,0 +1,51 @@
+name: Monthly source check
+
+# Re-download every source in data/manifest.yaml. If India Code has changed a text,
+# re-parse and open a pull request with the diff of data/parsed and the parse report,
+# so an amendment is reviewed before it reaches the index.
+on:
+  schedule:
+    - cron: "17 3 1 * *" # 03:17 UTC on the 1st of each month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: apps/api/uv.lock
+      - run: uv sync --locked --all-groups
+      - name: Fetch sources and re-parse
+        run: |
+          uv run python -m complics_api.ingest fetch
+          uv run python -m complics_api.ingest parse
+      - name: Run the tests against the new parse
+        run: uv run pytest
+        continue-on-error: true
+        id: tests
+      - name: Open a pull request if anything changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/source-update
+          commit-message: "data: sources changed on India Code"
+          title: "Sources changed on India Code"
+          body: |
+            The monthly source check found a change in at least one source listed in
+            `data/manifest.yaml` (see the new `sha256` values).
+
+            Review the diff of `data/parsed/` and `data/parse_baseline.json` before merging.
+            Tests on the new parse: **${{ steps.tests.outcome }}**.
+          add-paths: |
+            data/manifest.yaml
+            data/parsed/**
+            data/parse_baseline.json

@@ -1,0 +1,238 @@
+{
+  "documents": {
+    "DIR-R2014": {
+      "law_as_of": "2014-03-31",
+      "amendments_through": null,
+      "sections": 18,
+      "sections_omitted": [],
+      "sections_missing_from_source": [],
+      "section_number_gaps": [],
+      "nodes_by_kind": {
+        "clause": 75,
+        "explanation": 3,
+        "preamble": 1,
+        "proviso": 16,
+        "rule": 18,
+        "subclause": 24,
+        "subsection": 42
+      },
+      "chunks": 32,
+      "chunks_by_kind": {
+        "section": 9,
+        "section_part": 23
+      },
+      "schedules_excluded_from_index": [],
+      "section_chunks": 32,
+      "section_fallback_chunks": 0,
+      "fallback_chunks": 0,
+      "chars": 24343,
+      "fallback_chars": 0,
+      "numbering_gaps_explained_by_footnotes": 0,
+      "numbering_gaps_known": [],
+      "numbering_gaps_unexplained": [],
+      "warnings": {},
+      "refs": {
+        "total": 47,
+        "resolved": 29,
+        "unresolved_section_refs": 0,
+        "form_refs": 21
+      },
+      "defined_terms": 0,
+      "source_text": {
+        "format": "OCR text of a Gazette PDF",
+        "status": "as notified 31 Mar 2014; later amendments not applied",
+        "pages_parsed": 9,
+        "lines": 407,
+        "lines_dropped_as_noise": 40,
+        "ocr_fixes_applied": 17,
+        "rules_found": 18,
+        "amendments_not_applied": 22
+      }
+    },
+    "CA2013": {
+      "law_as_of": "2026-09-01",
+      "amendments_through": "2023-10-30",
+      "sections": 527,
+      "sections_omitted": [
+        "11",
+        "93",
+        "194",
+        "195",
+        "253",
+        "254",
+        "255",
+        "256",
+        "257",
+        "258",
+        "259",
+        "260",
+        "261",
+        "262",
+        "263",
+        "264",
+        "265",
+        "266",
+        "267",
+        "268",
+        "269",
+        "289",
+        "304",
+        "305",
+        "306",
+        "307",
+        "308",
+        "309",
+        "310",
+        "311",
+        "312",
+        "313",
+        "314",
+        "315",
+        "316",
+        "317",
+        "318",
+        "319",
+        "320",
+        "321",
+        "322",
+        "323",
+        "325",
+        "393A"
+      ],
+      "sections_missing_from_source": [],
+      "section_number_gaps": [],
+      "nodes_by_kind": {
+        "chapter": 30,
+        "clause": 1240,
+        "explanation": 79,
+        "item": 23,
+        "proviso": 437,
+        "schedule": 7,
+        "section": 527,
+        "subclause": 345,
+        "subsection": 1570
+      },
+      "chunks": 1226,
+      "chunks_by_kind": {
+        "schedule": 81,
+        "section": 256,
+        "section_part": 889
+      },
+      "schedules_excluded_from_index": [
+        {
+          "id": "CA2013:schI",
+          "reason": "Model forms of memorandum and articles of association (Tables A to J). Templates, not rules; about 68 KB of text."
+        },
+        {
+          "id": "CA2013:schIII",
+          "reason": "General instructions and formats for the balance sheet and statement of profit and loss. Accounting layouts, not rules; about 166 KB of text."
+        }
+      ],
+      "section_chunks": 1145,
+      "section_fallback_chunks": 0,
+      "fallback_chunks": 81,
+      "chars": 962076,
+      "fallback_chars": 61829,
+      "numbering_gaps_explained_by_footnotes": 12,
+      "numbering_gaps_known": [
+        "CA2013:s236 s: (5) -> (7)",
+        "CA2013:s26 (1):proviso1: list starts at (c)"
+      ],
+      "numbering_gaps_unexplained": [],
+      "warnings": {
+        "CA2013:s236": [
+          "unexpected marker (5) under 'section'",
+          "duplicate id CA2013:s236(5)"
+        ],
+        "CA2013:s43": [
+          "duplicate id CA2013:s43:expl1(a)",
+          "duplicate id CA2013:s43:expl1(b)"
+        ]
+      },
+      "refs": {
+        "total": 399,
+        "resolved": 396,
+        "unresolved_section_refs": 3,
+        "form_refs": 0
+      },
+      "defined_terms": 101
+    },
+    "LLP2008": {
+      "law_as_of": "2026-09-01",
+      "amendments_through": "2022-04-01",
+      "sections": 88,
+      "sections_omitted": [
+        "18",
+        "73",
+        "81"
+      ],
+      "sections_missing_from_source": [],
+      "section_number_gaps": [],
+      "nodes_by_kind": {
+        "chapter": 14,
+        "clause": 173,
+        "explanation": 5,
+        "proviso": 35,
+        "schedule": 4,
+        "section": 88,
+        "subclause": 29,
+        "subsection": 170
+      },
+      "chunks": 179,
+      "chunks_by_kind": {
+        "schedule": 42,
+        "section": 62,
+        "section_part": 75
+      },
+      "schedules_excluded_from_index": [],
+      "section_chunks": 137,
+      "section_fallback_chunks": 0,
+      "fallback_chunks": 42,
+      "chars": 135866,
+      "fallback_chars": 35035,
+      "numbering_gaps_explained_by_footnotes": 1,
+      "numbering_gaps_known": [],
+      "numbering_gaps_unexplained": [],
+      "warnings": {
+        "LLP2008:s2": [
+          "duplicate id LLP2008:s2(1)(d)(i)",
+          "duplicate id LLP2008:s2(1)(d)(ii)",
+          "duplicate id LLP2008:s2(1)(d)(iii)"
+        ]
+      },
+      "refs": {
+        "total": 82,
+        "resolved": 80,
+        "unresolved_section_refs": 2,
+        "form_refs": 0
+      },
+      "defined_terms": 20
+    }
+  },
+  "sources": {
+    "DIR-R2014": "d34ad77504f5cb60ecf9ecc04988ca31006aaab06da38a37527c85e99d210911",
+    "CA2013": "c87014ec88714b2a5ffd89c743c2c2806c031d02a181cbbf5deb8588b5410a36",
+    "LLP2008": "9feb01d58400e958a3d54e7c90ab75ef33733c393a1ac41c80099ea219064d5a"
+  },
+  "forms": {
+    "count": 8,
+    "unresolved_governing": []
+  },
+  "totals": {
+    "chunks": 1437,
+    "fallback_chunks": 123,
+    "fallback_share": 0.0856,
+    "section_chunks": 1314,
+    "section_fallback_share": 0.0,
+    "fallback_char_share": 0.0863,
+    "nodes": 4955,
+    "warnings": 7
+  },
+  "exit_checks": {
+    "no_unexplained_numbering_gaps": true,
+    "no_section_number_gaps": true,
+    "no_sections_missing_from_source": true,
+    "section_text_fallback_under_2pct": true,
+    "forms_resolve": true
+  }
+}

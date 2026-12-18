@@ -1,0 +1,27 @@
+doc_id: CA2013
+format: indiacode_html
+chunk_max_chars: 1200
+# Numbering gaps checked by reading the India Code text. Each one is in the source,
+# not a parser error.
+known_gaps:
+- where: "CA2013:s26 (1):proviso1: list starts at (c)"
+  reason: >-
+    The source elides clauses (a) and (b) of the proviso with "* * * * *" and prints only
+    clause (c).
+- where: "CA2013:s236 s: (5) -> (7)"
+  reason: >-
+    The source prints sub-section (5) twice (the original wording and the amended
+    wording, "[company whose shares are being transferred]") and places the second copy
+    after sub-section (6). The parser keeps both; the second gets the ID CA2013:s236(5)#2.
+# Owner decision, 2026-12-18: leave formats and model articles out of the index until
+# an eval question needs them. The Schedule nodes stay in data/parsed, so a citation
+# to them still has a label.
+excluded_schedules:
+- number: I
+  reason: >-
+    Model forms of memorandum and articles of association (Tables A to J). Templates,
+    not rules; about 68 KB of text.
+- number: III
+  reason: >-
+    General instructions and formats for the balance sheet and statement of profit and
+    loss. Accounting layouts, not rules; about 166 KB of text.

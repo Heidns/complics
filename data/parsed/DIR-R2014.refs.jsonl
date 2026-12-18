@@ -1,0 +1,47 @@
+{"from_id":"DIR-R2014:preamble","to_id":"CA2013:s149(6)(f)","kind":"section","raw":"clause (f) of sub-section (6) of section 149","resolved":true}
+{"from_id":"DIR-R2014:preamble","to_id":"CA2013:s150","kind":"section","raw":"section 150","resolved":true}
+{"from_id":"DIR-R2014:preamble","to_id":"CA2013:s151","kind":"section","raw":"section 151","resolved":true}
+{"from_id":"DIR-R2014:preamble","to_id":"CA2013:s153","kind":"section","raw":"section 153","resolved":true}
+{"from_id":"DIR-R2014:preamble","to_id":"CA2013:s154","kind":"section","raw":"section 154","resolved":true}
+{"from_id":"DIR-R2014:preamble","to_id":"CA2013:s157","kind":"section","raw":"section 157","resolved":true}
+{"from_id":"DIR-R2014:preamble","to_id":"CA2013:s160","kind":"section","raw":"section 160","resolved":true}
+{"from_id":"DIR-R2014:preamble","to_id":"CA2013:s168(1)","kind":"section","raw":"sub-section (1) of section 168","resolved":true}
+{"from_id":"DIR-R2014:preamble","to_id":"CA2013:s170","kind":"section","raw":"section 170","resolved":true}
+{"from_id":"DIR-R2014:r2(1)(e)","to_id":"CA2013:s2(1)","kind":"section","raw":"clause (t) of sub-section (1) of section 2","resolved":true}
+{"from_id":"DIR-R2014:r2(1)(k)","to_id":"CA2013:s164(1)(d)","kind":"section","raw":"clause (d) of sub-section (1) of section 164","resolved":true}
+{"from_id":"DIR-R2014:r2(1)(k)","to_id":"CA2013:s167(1)(f)","kind":"section","raw":"clause (f) of sub-section (1) of section 167","resolved":true}
+{"from_id":"DIR-R2014:r3:proviso1","to_id":"CA2013:s149(1)","kind":"section","raw":"sub-section (1) of section 149","resolved":true}
+{"from_id":"DIR-R2014:r7(4)","to_id":"CA2013:s149(6)","kind":"section","raw":"sub-section (6) of section 149","resolved":true}
+{"from_id":"DIR-R2014:r7(4)","to_id":"CA2013:s149(7)","kind":"section","raw":"sub-section (7) of section 149","resolved":true}
+{"from_id":"DIR-R2014:r7(5)","to_id":"CA2013:s152","kind":"section","raw":"section 152","resolved":true}
+{"from_id":"DIR-R2014:r7(6)","to_id":"CA2013:s164","kind":"section","raw":"section 164","resolved":true}
+{"from_id":"DIR-R2014:r7(7)(a)","to_id":"CA2013:s164","kind":"section","raw":"section 164","resolved":true}
+{"from_id":"DIR-R2014:r7(7)(b)","to_id":"CA2013:s167","kind":"section","raw":"section 167","resolved":true}
+{"from_id":"DIR-R2014:r7(7)(c)","to_id":"CA2013:s149(6)","kind":"section","raw":"sub-section (6) of section 149","resolved":true}
+{"from_id":"DIR-R2014:r8","to_id":"FORM:DIR-2","kind":"form","raw":"Form DIR-2","resolved":false}
+{"from_id":"DIR-R2014:r8:proviso1","to_id":"FORM:DIR-12","kind":"form","raw":"Form DIR-12","resolved":true}
+{"from_id":"DIR-R2014:r9(1)","to_id":"FORM:DIR-3","kind":"form","raw":"Form DIR-3","resolved":false}
+{"from_id":"DIR-R2014:r9(3)(a)","to_id":"FORM:DIR-3","kind":"form","raw":"Form DIR-3","resolved":false}
+{"from_id":"DIR-R2014:r9(3)(b)","to_id":"FORM:DIR-3","kind":"form","raw":"Form DIR-3","resolved":false}
+{"from_id":"DIR-R2014:r10(1)","to_id":"FORM:DIR-3","kind":"form","raw":"Form DIR-3","resolved":false}
+{"from_id":"DIR-R2014:r10(2)","to_id":"DIR-R2014:r9(2)","kind":"rule","raw":"sub-rule (2) of rule 9","resolved":true}
+{"from_id":"DIR-R2014:r11(f)","to_id":"FORM:DIR-5","kind":"form","raw":"Form DIR-5","resolved":false}
+{"from_id":"DIR-R2014:r12(1)","to_id":"FORM:DIR-3","kind":"form","raw":"Form DIR-3","resolved":false}
+{"from_id":"DIR-R2014:r12(1)","to_id":"FORM:DIR-6","kind":"form","raw":"Form DIR-6","resolved":false}
+{"from_id":"DIR-R2014:r12(1)(i)","to_id":"FORM:DIR-6","kind":"form","raw":"Form DIR-6","resolved":false}
+{"from_id":"DIR-R2014:r12(1)(i)","to_id":"FORM:DIR-7","kind":"form","raw":"Form DIR-7","resolved":false}
+{"from_id":"DIR-R2014:r12(1)(iii)","to_id":"FORM:DIR-6","kind":"form","raw":"Form DIR-6","resolved":false}
+{"from_id":"DIR-R2014:r12(3)","to_id":"FORM:DIR-6","kind":"form","raw":"Form DIR-6","resolved":false}
+{"from_id":"DIR-R2014:r14","to_id":"CA2013:s164","kind":"section","raw":"section 164","resolved":true}
+{"from_id":"DIR-R2014:r14(1)","to_id":"CA2013:s164(2)","kind":"section","raw":"sub-section (2) of section 164","resolved":true}
+{"from_id":"DIR-R2014:r14(1)","to_id":"FORM:DIR-8","kind":"form","raw":"Form DIR-8","resolved":false}
+{"from_id":"DIR-R2014:r14(2)","to_id":"CA2013:s164(2)","kind":"section","raw":"sub-section (2) of section 164","resolved":true}
+{"from_id":"DIR-R2014:r14(2)","to_id":"FORM:DIR-9","kind":"form","raw":"Form DIR-9","resolved":false}
+{"from_id":"DIR-R2014:r14(3)","to_id":"CA2013:s164(2)","kind":"section","raw":"sub-section (2) of section 164","resolved":true}
+{"from_id":"DIR-R2014:r14(3)","to_id":"CA2013:s2(60)","kind":"section","raw":"clause (60) of section 2","resolved":true}
+{"from_id":"DIR-R2014:r14(3)","to_id":"FORM:DIR-9","kind":"form","raw":"Form DIR-9","resolved":false}
+{"from_id":"DIR-R2014:r14(4)","to_id":"FORM:DIR-9","kind":"form","raw":"Form DIR-9","resolved":false}
+{"from_id":"DIR-R2014:r14(5)","to_id":"FORM:DIR-10","kind":"form","raw":"Form DIR-10","resolved":false}
+{"from_id":"DIR-R2014:r15","to_id":"FORM:DIR-12","kind":"form","raw":"Form DIR-12","resolved":true}
+{"from_id":"DIR-R2014:r16","to_id":"FORM:DIR-11","kind":"form","raw":"Form DIR-11","resolved":false}
+{"from_id":"DIR-R2014:r18","to_id":"FORM:DIR-12","kind":"form","raw":"Form DIR-12","resolved":true}
