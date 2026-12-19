@@ -1,0 +1,702 @@
+# Hand labels for the faithfulness judge. For each pair, read the passage and set
+# human: yes   if the passage states (or directly implies) everything in the sentence
+# human: no    if the sentence adds anything the passage does not say
+# The judge's own verdicts are kept elsewhere so they do not influence you.
+pairs:
+- key: E07|Additionally, it includes measures for the benefit of armed forces veterans, training for sports,
+    and contributions to specific government relief funds [2].|CA2013:schVII#2
+  sentence: Additionally, it includes measures for the benefit of armed forces veterans, training for
+    sports, and contributions to specific government relief funds [2].
+  passage_id: CA2013:schVII#2
+  passage: 'Companies Act, 2013 > Schedule VII
+
+    (iv) ensuring environmental sustainability, ecological balance, protection of flora and fauna, animal
+    welfare, agroforestry, conservation of natural resources and maintaining quality of soil, air and
+    water [including contribution to the Clean Ganga Fund set-up by the Central Government for rejuvenation
+    of river Ganga];
+
+    (v) protection of national heritage, art and culture including restoration of buildings and sites
+    of historical importance and works of art; setting up public libraries; promotion and development
+    of traditional arts and handicrafts;
+
+    (vi) measures for the benefit of armed forces veterans, war widows and their dependents;
+
+    (vii) training to promote rural sports, nationally recognised sports, paralympic sports and Olympic
+    sports;
+
+    (viii) contribution to the Prime Minister''s National Relief Fund [or Prime Minister’s Citizen Assistance
+    and Relief in Emergency Situations Fund (PM CARES Fund)] or any other fund set up by the Central Government
+    for socio-economic development and relief and welfare of the Scheduled Castes, the Scheduled Tribes,
+    other backward classes, minorities and women;'
+  human: null
+- key: C11|However, you remain personally liable for your own wrongful acts or omissions [1].|LLP2008:s28
+  sentence: However, you remain personally liable for your own wrongful acts or omissions [1].
+  passage_id: LLP2008:s28
+  passage: 'LLP Act, 2008 > Chapter V: Extent and Limitation of Liability of Limited Liability Partnership
+    and Partners > Section 28: Extent of liability of partner.
+
+    (1) A partner is not personally liable, directly or indirectly for an obligation referred to in sub-section
+    (3) of section 27 solely by reason of being a partner of the limited liability partnership.
+
+    (2) The provisions of sub-section (3) of section 27 and sub-section (1) of this section shall not
+    affect the personal liability of a partner for his own wrongful act or omission, but a partner shall
+    not be personally liable for the wrongful act or omission of any other partner of the limited liability
+    partnership.'
+  human: null
+- key: M01|However, the proviso to Section 167(1)(a) explicitly states that if the disqualification arises
+    under Section 164(2), the office becomes vacant in all companies other than the one that is in default
+    [4].|CA2013:s167#1
+  sentence: However, the proviso to Section 167(1)(a) explicitly states that if the disqualification arises
+    under Section 164(2), the office becomes vacant in all companies other than the one that is in default
+    [4].
+  passage_id: CA2013:s167#1
+  passage: 'Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 167:
+    Vacation of office of director.
+
+    (1) The office of a director shall become vacant in case--
+
+    (a) he incurs any of the disqualifications specified in section 164:
+
+    [Provided that where he incurs disqualification under sub-section (2) of section 164, the office of
+    the director shall become vacant in all the companies, other than the company which is in default
+    under that sub-section];
+
+    (b) he absents himself from all the meetings of the Board of Directors held during a period of twelve
+    months with or without seeking leave of absence of the Board;
+
+    (c) he acts in contravention of the provisions of section 184 relating to entering into contracts
+    or arrangements in which he is directly or indirectly interested;
+
+    (d) he fails to disclose his interest in any contract or arrangement in which he is directly or indirectly
+    interested, in contravention of the provisions of section 184;
+
+    (e) he becomes disqualified by an order of a court or the Tribunal;
+
+    (f) he is convicted by a court of any offence, whether involving moral turpitude or otherwise and
+    sentenced in respect thereof to imprisonment for not less than six months:'
+  human: null
+- key: M01|This interpretation is consistent with Section 164(2), which disqualifies a person from being
+    re-appointed in that specific company or appointed in other companies for five years, but the vacation
+    of office under Section 167 is limited to the defaulting company for this specific ground [3][4].|CA2013:s167#1
+  sentence: This interpretation is consistent with Section 164(2), which disqualifies a person from being
+    re-appointed in that specific company or appointed in other companies for five years, but the vacation
+    of office under Section 167 is limited to the defaulting company for this specific ground [3][4].
+  passage_id: CA2013:s167#1
+  passage: 'Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 167:
+    Vacation of office of director.
+
+    (1) The office of a director shall become vacant in case--
+
+    (a) he incurs any of the disqualifications specified in section 164:
+
+    [Provided that where he incurs disqualification under sub-section (2) of section 164, the office of
+    the director shall become vacant in all the companies, other than the company which is in default
+    under that sub-section];
+
+    (b) he absents himself from all the meetings of the Board of Directors held during a period of twelve
+    months with or without seeking leave of absence of the Board;
+
+    (c) he acts in contravention of the provisions of section 184 relating to entering into contracts
+    or arrangements in which he is directly or indirectly interested;
+
+    (d) he fails to disclose his interest in any contract or arrangement in which he is directly or indirectly
+    interested, in contravention of the provisions of section 184;
+
+    (e) he becomes disqualified by an order of a court or the Tribunal;
+
+    (f) he is convicted by a court of any offence, whether involving moral turpitude or otherwise and
+    sentenced in respect thereof to imprisonment for not less than six months:'
+  human: null
+- key: M07|Section 149(1) of the Companies Act, 2013, mandates that prescribed classes of companies must
+    have at least one woman director [2].|CA2013:s149#1
+  sentence: Section 149(1) of the Companies Act, 2013, mandates that prescribed classes of companies must
+    have at least one woman director [2].
+  passage_id: CA2013:s149#1
+  passage: 'Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 149:
+    Company to have Board of Directors
+
+    (1) Every company shall have a Board of Directors consisting of individuals as directors and shall
+    have--
+
+    (a) a minimum number of three directors in the case of a public company, two directors in the case
+    of a private company, and one director in the case of a One Person Company; and
+
+    (b) a maximum of fifteen directors:
+
+    Provided that a company may appoint more than fifteen directors after passing a special resolution:
+
+    Provided further that such class or classes of companies as may be prescribed, shall have at least
+    one woman director.
+
+    (2) Every company existing on or before the date of commencement of this Act shall within one year
+    from such commencement comply with the requirements of the provisions of sub-section (1).
+
+    [(3) Every company shall have at least one director who stays in India for a total period of not less
+    than one hundred and eighty-two days during the financial year:
+
+    Provided that in case of a newly incorporated company the requirement under this sub-section shall
+    apply proportionately at the end of the financial year in which it is incorporated];'
+  human: null
+- key: E07|Schedule VII of the Companies Act, 2013 lists activities that companies may include in their
+    Corporate Social Responsibility Policies [1].|CA2013:schVII#1
+  sentence: Schedule VII of the Companies Act, 2013 lists activities that companies may include in their
+    Corporate Social Responsibility Policies [1].
+  passage_id: CA2013:schVII#1
+  passage: 'Companies Act, 2013 > Schedule VII
+
+    (See section 135) Activities which may be included by companies in their Corporate Social Responsibility
+    Policies Activities relating to:—
+
+    [(i) eradicating hunger, poverty and malnutrition, [promoting health care including preventive health]
+    and sanitation [Including contribution to the Swatch Bharat Kosh set-up by the Central Government
+    for the promotion of sanitation] and making available safe drinking water;
+
+    (ii) promoting education, including special education and employment enhancing vocation skills especially
+    among children, women, elderly, and the differently abled and livelihood enhancement projects;
+
+    (ii) promoting gender equality, empowering women, setting up homes and hostels for women and orphans;
+    setting up old age homes, day care centres and such other facilities for senior citizens and measures
+    for reducing inequalities faced by socially and economically backward groups;'
+  human: null
+- key: C04|However, Section 149(11) restricts an independent director to a maximum of two consecutive
+    terms [1].|CA2013:s149#12
+  sentence: However, Section 149(11) restricts an independent director to a maximum of two consecutive
+    terms [1].
+  passage_id: CA2013:s149#12
+  passage: 'Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 149:
+    Company to have Board of Directors
+
+    (11) Notwithstanding anything contained in sub-section (10), no independent director shall hold office
+    for more than two consecutive terms, but such independent director shall be eligible for appointment
+    after the expiration of three years of ceasing to become an independent director:
+
+    Provided that an independent director shall not, during the said period of three years, be appointed
+    in or be associated with the company in any other capacity, either directly or indirectly.
+
+    Explanation.-- For the purposes of sub-sections (10) and (11), any tenure of an independent director
+    on the date of commencement of this Act shall not be counted as a term under those sub-sections.
+
+    (12) Notwithstanding anything contained in this Act,--
+
+    shall be held liable, only in respect of such acts of omission or commission by a company which had
+    occurred with his knowledge, attributable through Board processes, and with his consent or connivance
+    or where he had not acted diligently.
+
+    (i) an independent director;
+
+    (ii) a non-executive director not being promoter or key managerial personnel,'
+  human: null
+- key: M05|They are also required to possess appropriate skills, experience, and knowledge in fields such
+    as finance, law, or management, as specified in Rule 5 of the Directors Rules, 2014 [3].|DIR-R2014:r5
+  sentence: They are also required to possess appropriate skills, experience, and knowledge in fields
+    such as finance, law, or management, as specified in Rule 5 of the Directors Rules, 2014 [3].
+  passage_id: DIR-R2014:r5
+  passage: 'Directors Rules, 2014 (as notified 31 Mar 2014; later amendments not applied) > Rule 5: Qualifications
+    of Independent director
+
+    An independent director shall possess appropriate skills, experience and knowledge in one or more
+    fields of finance, law, management, sales, marketing, administration, research, corporate governance,
+    technical operations or other disciplines related to the company''s business.'
+  human: null
+- key: M05|[1][2][3][4][5]|CA2013:schIV#4
+  sentence: '[1][2][3][4][5]'
+  passage_id: CA2013:schIV#4
+  passage: 'Companies Act, 2013 > Schedule IV > III. Duties : The independent directors shall—
+
+    III. Duties : The independent directors shall—
+
+    (1) undertake appropriate induction and regularly update and refresh their skills, knowledge and familiarity
+    with the company;
+
+    (2) seek appropriate clarification or amplification of information and, where necessary, take and
+    follow appropriate professional advice and opinion of outside experts at the expense of the company;
+
+    (3) strive to attend all meetings of the Board of Directors and of the Board committees of which he
+    is a member;
+
+    (4) participate constructively and actively in the committees of the Board in which they are chairpersons
+    or members;
+
+    (5) strive to attend the general meetings of the company;
+
+    (6) where they have concerns about the running of the company or a proposed action, ensure that these
+    are addressed by the Board and, to the extent that they are not resolved, insist that their concerns
+    are recorded in the minutes of the Board meeting;
+
+    (7) keep themselves well informed about the company and the external environment in which it operates;
+
+    (8) not to unfairly obstruct the functioning of an otherwise proper Board or committee of the Board;'
+  human: null
+- key: M04|Under Section 137(1), a company must file its financial statements with the Registrar within
+    thirty days of the date of the annual general meeting [2][3].|CA2013:s137#1
+  sentence: Under Section 137(1), a company must file its financial statements with the Registrar within
+    thirty days of the date of the annual general meeting [2][3].
+  passage_id: CA2013:s137#1
+  passage: 'Companies Act, 2013 > Chapter IX: Accounts of Companies > Section 137: Copy of financial statement
+    to be filed with Registrar
+
+    (1) A copy of the financial statements, including consolidated financial statement, if any, along
+    with all the documents which are required to be or attached to such financial statements under this
+    Act, duly adopted at the annual general meeting of the company, shall be filed with the Registrar
+    within thirty days of the date of annual general meeting in such manner, with such fees or additional
+    fees as may be prescribed ***:
+
+    Provided that where the financial statements under sub-section (1) are not adopted at annual general
+    meeting or adjourned annual general meeting, such unadopted financial statements along with the required
+    documents under sub-section (1) shall be filed with the Registrar within thirty days of the date of
+    annual general meeting and the Registrar shall take them in his records as provisional till the financial
+    statements are filed with him after their adoption in the adjourned annual general meeting for that
+    purpose:'
+  human: null
+- key: P02|This provision allows the director to communicate directly with the Registrar in addition to
+    the company's own notification duties [2].|CA2013:s168#1
+  sentence: This provision allows the director to communicate directly with the Registrar in addition
+    to the company's own notification duties [2].
+  passage_id: CA2013:s168#1
+  passage: 'Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 168:
+    Resignation of director.
+
+    (1) A director may resign from his office by giving a notice in writing to the company and the Board
+    shall on receipt of such notice take note of the same and the company shall intimate the Registrar
+    in such manner, within such time and in such form as may be prescribed and shall also place the fact
+    of such resignation in the report of directors laid in the immediately following general meeting by
+    the company:
+
+    Provided that a [director may also forward] a copy of his resignation along with detailed reasons
+    for the resignation to the Registrar within thirty days of resignation in such manner as may be prescribed.
+
+    (2) The resignation of a director shall take effect from the date on which the notice is received
+    by the company or the date, if any, specified by the director in the notice, whichever is later:
+
+    Provided that the director who has resigned shall be liable even after his resignation for the offences
+    which occurred during his tenure.'
+  human: null
+- key: M04|If a company fails to file on time, Section 137(3) imposes a penalty of ten thousand rupees
+    on the company [1].|CA2013:s137#6
+  sentence: If a company fails to file on time, Section 137(3) imposes a penalty of ten thousand rupees
+    on the company [1].
+  passage_id: CA2013:s137#6
+  passage: 'Companies Act, 2013 > Chapter IX: Accounts of Companies > Section 137: Copy of financial statement
+    to be filed with Registrar
+
+    (3) If a company fails to file the copy of the financial statements under sub-section (1) or sub-section
+    (2), as the case may be, before the expiry of the period specified [therein] the company shall be
+    [liable to a penalty] of [ten thousand rupees and in case of continuing failure, with a further penalty
+    of one hundred rupees for each day during which such failure continues, subject to a maximum of two
+    lakh rupees,] and the managing director and the Chief Financial Officer of the company, if any, and,
+    in the absence of the managing director and the Chief Financial Officer, any other director who is
+    charged by the Board with the responsibility of complying with the provisions of this section, and,
+    in the absence of any such director, all the directors of the company, shall be [shall be liable to
+    a penalty of [ten thousand rupees] and in case of continuing failure, with a further penalty of one
+    hundred rupees for each day after the first during which such failure continues, subject to a maximum
+    of [fifty thousand rupees.]'
+  human: null
+- key: M03|[1][4]|CA2013:s92#4
+  sentence: '[1][4]'
+  passage_id: CA2013:s92#4
+  passage: 'Companies Act, 2013 > Chapter VII: Management and Administration > Section 92: Annual return.
+
+    [(5) If any company fails to file its annual return under sub-section (4), before the expiry of the
+    period specified therein, such company and its every officer who is in default shall be liable to
+    a penalty of [ten thousand rupees] and in case of continuing failure, with a further penalty of one
+    hundred rupees for each day after the first during which such failure continues, subject to a maximum
+    of [two lakh rupees in case of a company and fifty thousand rupees in case of an officer who is an
+    default].]
+
+    (6) If a company secretary in practice certifies the annual return otherwise than in conformity with
+    the requirements of this section or the rules made thereunder, he shall be [liable to a penalty of
+    two lakh rupees].'
+  human: null
+- key: P07|If no annual general meeting is held in a year, the filing deadline is sixty days from the
+    date the meeting should have been held [1].|CA2013:s92#3
+  sentence: If no annual general meeting is held in a year, the filing deadline is sixty days from the
+    date the meeting should have been held [1].
+  passage_id: CA2013:s92#3
+  passage: 'Companies Act, 2013 > Chapter VII: Management and Administration > Section 92: Annual return.
+
+    (2) [The annual return, filed by a listed company or, by a company having such paid-up capital or
+    turnover as may be prescribed shall be certified by a company secretary in practice in the prescribed
+    form, stating that the annual return discloses the facts correctly and adequately and that the company
+    has complied with all the provisions of this Act.
+
+    (3) An extract of the annual return in such form as may be prescribed shall form part of the Board''s
+    report.
+
+    (4) Every company shall file with the Registrar a copy of the annual return, within sixty days from
+    the date on which the annual general meeting is held or where no annual general meeting is held in
+    any year within sixty days from the date on which the annual general meeting should have been held
+    together with the statement specifying the reasons for not holding the annual general meeting, with
+    such fees or additional fees as may be prescribed, ***.'
+  human: null
+- key: M05|This definition further requires that the individual has no pecuniary relationship with the
+    company or its associates, other than remuneration or small transactions, during the two preceding
+    financial years or the current year [4].|CA2013:s149#3
+  sentence: This definition further requires that the individual has no pecuniary relationship with the
+    company or its associates, other than remuneration or small transactions, during the two preceding
+    financial years or the current year [4].
+  passage_id: CA2013:s149#3
+  passage: 'Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 149:
+    Company to have Board of Directors
+
+    (6) An independent director in relation to a company, means a director other than a managing director--
+
+    or a whole-time director or a nominee director,
+
+    (a) who, in the opinion of the Board, is a person of integrity and possesses relevant expertise and
+    experience;
+
+    (b)
+
+    who is or was not a promoter of the company or its holding, subsidiary or associate company;
+
+    (ii) who is not related to promoters or directors in the company, its holding, subsidiary or associate
+    company;
+
+    (c) who has or had no [pecuniary relationship, other than remuneration as such director or having
+    transaction not exceeding ten per cent. of his total income or such amount as may be prescribed,]
+    with the company, its holding, subsidiary or associate company, or their promoters, or directors,
+    during the two immediately preceding financial years or during the current financial year;'
+  human: null
+- key: P03|The form must be digitally certified by a chartered accountant, company secretary, or cost
+    accountant in practice, or by a company secretary in full-time employment or the managing director
+    of the appointing company [1].|DIR-R2014:r9#2
+  sentence: The form must be digitally certified by a chartered accountant, company secretary, or cost
+    accountant in practice, or by a company secretary in full-time employment or the managing director
+    of the appointing company [1].
+  passage_id: DIR-R2014:r9#2
+  passage: 'Directors Rules, 2014 (as notified 31 Mar 2014; later amendments not applied) > Rule 9: Application
+    for allotment of Director Identification Number
+
+    (3)
+
+    The applicant shall download Form DIR-3 from the portal, fill in the required particulars sought therein
+    and sign the form and after attaching copies ofthe following documents, scan and file the entire set
+    of documents electronically—
+
+    (i) photograph;
+
+    (ii) proof of identity;
+
+    (iii) proof of residence;
+
+    (iv) verification by the applicant for applying for allotment of DIN in Form DIRi-4; and
+
+    (v) specimen signature duly verified.
+
+    (b) Form DIR-3 shall be signed and submitted electronically by the applicant using his or her own
+    Digital Signature Certificate and shall be verified digitally by -
+
+    (i) a chartered accountant in practice or a company secretary in practice or a cost accountant in
+    practice; or
+
+    (ii) a company secretary in full time employment of the company or by the managing director or director
+    of the company in which the applicant is to be appointed as director.'
+  human: null
+- key: C05|However, an independent director re-appointed for a second term can only be removed by a special
+    resolution and after being given a reasonable opportunity to be heard [2].|CA2013:s169#1
+  sentence: However, an independent director re-appointed for a second term can only be removed by a special
+    resolution and after being given a reasonable opportunity to be heard [2].
+  passage_id: CA2013:s169#1
+  passage: 'Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 169:
+    Removal of directors
+
+    (1) A company may, by ordinary resolution, remove a director, not being a director appointed by the
+    Tribunal under section 242, before the expiry of the period of his office after giving him a reasonable
+    opportunity of being heard:
+
+    [Provided that an independent director re-appointed for second term under sub-section (10) of section
+    149 shall be removed by the company only by passing a special resolution and after giving him a reasonable
+    opportunity of being heard:]
+
+    [Provided further that] nothing contained in this sub-section shall apply where the company has availed
+    itself of the option given to it under section 163 to appoint not less than two-thirds of the total
+    number of directors according to the principle of proportional representation.
+
+    (2) A special notice shall be required of any resolution, to remove a director under this section,
+    or to appoint somebody in place of a director so removed, at the meeting at which he is removed.'
+  human: null
+- key: E01|Section 164(1) disqualifies a person from appointment as a director if they are of unsound
+    mind, an undischarged insolvent, or have a pending application for insolvency adjudication [1].|CA2013:s164#1
+  sentence: Section 164(1) disqualifies a person from appointment as a director if they are of unsound
+    mind, an undischarged insolvent, or have a pending application for insolvency adjudication [1].
+  passage_id: CA2013:s164#1
+  passage: 'Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 164:
+    Disqualifications for appointment of director.
+
+    (1) A person shall not be eligible for appointment as a director of a company, if --
+
+    (a) he is of unsound mind and stands so declared by a competent court;
+
+    (b) he is an undischarged insolvent;
+
+    (c) he has applied to be adjudicated as an insolvent and his application is pending;
+
+    (d) he has been convicted by a court of any offence, whether involving moral turpitude or otherwise,
+    and sentenced in respect thereof to imprisonment for not less than six months and a period of five
+    years has not elapsed from the date of expiry of the sentence:
+
+    Provided that if a person has been convicted of any offence and sentenced in respect thereof to imprisonment
+    for a period of seven years or more, he shall not be eligible to be appointed as a director in any
+    company;
+
+    (e) an order disqualifying him for appointment as a director has been passed by a court or Tribunal
+    and the order is in force;
+
+    (f) he has not paid any calls in respect of any shares of the company held by him, whether alone or
+    jointly with others, and six months have elapsed from the last day fixed for the payment of the call;'
+  human: null
+- key: M05|[1][2][3][4][5]|DIR-R2014:r5
+  sentence: '[1][2][3][4][5]'
+  passage_id: DIR-R2014:r5
+  passage: 'Directors Rules, 2014 (as notified 31 Mar 2014; later amendments not applied) > Rule 5: Qualifications
+    of Independent director
+
+    An independent director shall possess appropriate skills, experience and knowledge in one or more
+    fields of finance, law, management, sales, marketing, administration, research, corporate governance,
+    technical operations or other disciplines related to the company''s business.'
+  human: null
+- key: E05|Section 35(1) of the LLP Act, 2008 requires every limited liability partnership to file an
+    annual return with the Registrar within sixty days of the closure of its financial year [1].|LLP2008:s35
+  sentence: Section 35(1) of the LLP Act, 2008 requires every limited liability partnership to file an
+    annual return with the Registrar within sixty days of the closure of its financial year [1].
+  passage_id: LLP2008:s35
+  passage: 'LLP Act, 2008 > Chapter VII: Financial Disclosures > Section 35: Annual return.
+
+    (1) Every limited liability partnership shall file an annual return duly authenticated with the Registrar
+    within sixty days of closure of its financial year in such form and manner and accompanied by such
+    fee as may be prescribed.
+
+    [(2) If any limited liability partnership fails to file its annual return under sub-section (1) before
+    the expiry of the period specified therein, such limited liability partnership and its designated
+    partners shall be liable to a penalty of one hundred rupees for each day during which such failure
+    continues, subject to a maximum of one lakh rupees for the limited liability partnership and fifty
+    thousand rupees for designated partners.]'
+  human: null
+- key: E07|The schedule also covers promoting education, gender equality, and empowering women, as well
+    as ensuring environmental sustainability and protecting national heritage [1][2].|CA2013:schVII#1
+  sentence: The schedule also covers promoting education, gender equality, and empowering women, as well
+    as ensuring environmental sustainability and protecting national heritage [1][2].
+  passage_id: CA2013:schVII#1
+  passage: 'Companies Act, 2013 > Schedule VII
+
+    (See section 135) Activities which may be included by companies in their Corporate Social Responsibility
+    Policies Activities relating to:—
+
+    [(i) eradicating hunger, poverty and malnutrition, [promoting health care including preventive health]
+    and sanitation [Including contribution to the Swatch Bharat Kosh set-up by the Central Government
+    for the promotion of sanitation] and making available safe drinking water;
+
+    (ii) promoting education, including special education and employment enhancing vocation skills especially
+    among children, women, elderly, and the differently abled and livelihood enhancement projects;
+
+    (ii) promoting gender equality, empowering women, setting up homes and hostels for women and orphans;
+    setting up old age homes, day care centres and such other facilities for senior citizens and measures
+    for reducing inequalities faced by socially and economically backward groups;'
+  human: null
+- key: C08|If the company fails to spend this amount, the Board must specify the reasons in its report
+    under Section 134(3)(o) [2].|CA2013:s135#3
+  sentence: If the company fails to spend this amount, the Board must specify the reasons in its report
+    under Section 134(3)(o) [2].
+  passage_id: CA2013:s135#3
+  passage: 'Companies Act, 2013 > Chapter IX: Accounts of Companies > Section 135: Corporate Social Responsibility
+
+    (5) The Board of every company referred to in sub-section (1), shall ensure that the company spends,
+    in every financial year, at least two per cent. of the average net profits of the company made during
+    the three immediately preceding financial years, [or where the company has not completed the period
+    of three financial years since its incorporation, during such immediately preceding financial years]
+    in pursuance of its Corporate Social Responsibility Policy:
+
+    Provided that the company shall give preference to the local area and areas around it where it operates,
+    for spending the amount earmarked for Corporate Social Responsibility activities:
+
+    Provided further that if the company fails to spend such amount, the Board shall, in its report made
+    under clause (o) of sub-section (3) of section 134, specify the reasons for not spending the amount
+    [and, unless the unspent amount relates to any ongoing project referred to in sub-section (6), transfer
+    such unspent amount to a Fund specified in Schedule VII, within a period of six months of the expiry
+    of the financial years].'
+  human: null
+- key: E06|Additionally, under Section 8(b), the designated partner is liable for all penalties imposed
+    on the limited liability partnership for any contravention of those provisions [1].|LLP2008:s8
+  sentence: Additionally, under Section 8(b), the designated partner is liable for all penalties imposed
+    on the limited liability partnership for any contravention of those provisions [1].
+  passage_id: LLP2008:s8
+  passage: 'LLP Act, 2008 > Chapter II: Nature of Limited Liability Partnership > Section 8: Liabilities
+    of designated partners.
+
+    Unless expressly provided otherwise in this Act, a designated partner shall be--
+
+    (a) responsible for the doing of all acts, matters and things as are required to be done by the limited
+    liability partnership in respect of compliance of the provisions of this Act including filing of any
+    document, return, statement and the like report pursuant to the provisions of this Act and as may
+    be specified in the limited liability partnership agreement; and
+
+    (b) liable to all penalties imposed on the limited liability partnership for any contravention of
+    those provisions.'
+  human: null
+- key: P04|The applicant must download the form, fill in the changes, attach proof of the changed particulars,
+    and include verification in Form DIR-7, all of which must be scanned and submitted electronically
+    [4].|DIR-R2014:r12#1
+  sentence: The applicant must download the form, fill in the changes, attach proof of the changed particulars,
+    and include verification in Form DIR-7, all of which must be scanned and submitted electronically
+    [4].
+  passage_id: DIR-R2014:r12#1
+  passage: 'Directors Rules, 2014 (as notified 31 Mar 2014; later amendments not applied) > Rule 12: Intimation
+    of changes in particulars specified in DIN application
+
+    (1) Every individual who has been allotted a Director Identification Number under these rules shall,
+    in the event of any change in his particulars as stated in Form DIR-3, intimate such change{s) to
+    the Central Government within a period of thirty days of such change(s) in Form DIR-6 in the following
+    manner, namely;-
+
+    (i) the applicant shall download Form DIR-6 from the porta! and fill in the relevant changes, attach
+    copy of the proof of the changed particulars and verification in the Form DIR-7 all of which shall
+    be scanned and submitted electronically;
+
+    (ii) the form shall be digitally signed by a chartered accountant in practice or a company secretary
+    in practice or a cost accountant in practice;
+
+    (iii) the applicant shall submit the Form DIR-6;
+
+    (2) The Central Government, upon being satisfied, after verification of such changed particulars from
+    the enclosed proofs, shall incorporate the said changes and inform the applicant by way of a letter
+    by post or electronically or in any other mode confirming the effect of such change in the electronic
+    database maintained by the Ministry.'
+  human: null
+- key: E01|Additionally, disqualification applies if a court or tribunal order is in force, if calls on
+    shares remain unpaid for six months, if there is a conviction for related party transactions under
+    Section 188 in the last five years, or if there is non-compliance with Section 152(3) or Section 165(1)
+    [1][3].|CA2013:s164#1
+  sentence: Additionally, disqualification applies if a court or tribunal order is in force, if calls
+    on shares remain unpaid for six months, if there is a conviction for related party transactions under
+    Section 188 in the last five years, or if there is non-compliance with Section 152(3) or Section 165(1)
+    [1][3].
+  passage_id: CA2013:s164#1
+  passage: 'Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 164:
+    Disqualifications for appointment of director.
+
+    (1) A person shall not be eligible for appointment as a director of a company, if --
+
+    (a) he is of unsound mind and stands so declared by a competent court;
+
+    (b) he is an undischarged insolvent;
+
+    (c) he has applied to be adjudicated as an insolvent and his application is pending;
+
+    (d) he has been convicted by a court of any offence, whether involving moral turpitude or otherwise,
+    and sentenced in respect thereof to imprisonment for not less than six months and a period of five
+    years has not elapsed from the date of expiry of the sentence:
+
+    Provided that if a person has been convicted of any offence and sentenced in respect thereof to imprisonment
+    for a period of seven years or more, he shall not be eligible to be appointed as a director in any
+    company;
+
+    (e) an order disqualifying him for appointment as a director has been passed by a court or Tribunal
+    and the order is in force;
+
+    (f) he has not paid any calls in respect of any shares of the company held by him, whether alone or
+    jointly with others, and six months have elapsed from the last day fixed for the payment of the call;'
+  human: null
+- key: F02|The premise that one designated partner is the legal minimum is not correct, as every limited
+    liability partnership must have at least two designated partners [1][2].|LLP2008:schIV#14
+  sentence: The premise that one designated partner is the legal minimum is not correct, as every limited
+    liability partnership must have at least two designated partners [1][2].
+  passage_id: LLP2008:schIV#14
+  passage: 'LLP Act, 2008 > Schedule IV > CONVERSION FROM UNLISTED PUBLIC COMPANY INTO LIMITED LIABILITY
+    PARTNERSHIP
+
+    (iii) the LLP will be a separate legal entity, liable to the full extent of its assets, with the liability
+    of the partners being limited to their agreed contribution in the LLP which may be of tangible or
+    intangible nature or both tangible and intangible in nature. No partner would be liable on account
+    of the independent or unauthorised actions of other partners or their misconduct. The liabilities
+    of the LLP and partners who are found to have acted with intent to defraud creditors or for any fraudulent
+    purpose shall be unlimited for all or any of the debts or other liabilities of the LLP.
+
+    (iv) every LLP shall have at least two partners and shall also have at least two individuals as Designated
+    Partners, of whom at least one shall be resident in India. The duties and obligations of Designated
+    Partners shall be as provided in the law;'
+  human: null
+- key: C11|Section 28(2) of the LLP Act, 2008 explicitly states that a partner shall not be personally
+    liable for the wrongful act or omission of any other partner [1].|LLP2008:s28
+  sentence: Section 28(2) of the LLP Act, 2008 explicitly states that a partner shall not be personally
+    liable for the wrongful act or omission of any other partner [1].
+  passage_id: LLP2008:s28
+  passage: 'LLP Act, 2008 > Chapter V: Extent and Limitation of Liability of Limited Liability Partnership
+    and Partners > Section 28: Extent of liability of partner.
+
+    (1) A partner is not personally liable, directly or indirectly for an obligation referred to in sub-section
+    (3) of section 27 solely by reason of being a partner of the limited liability partnership.
+
+    (2) The provisions of sub-section (3) of section 27 and sub-section (1) of this section shall not
+    affect the personal liability of a partner for his own wrongful act or omission, but a partner shall
+    not be personally liable for the wrongful act or omission of any other partner of the limited liability
+    partnership.'
+  human: null
+- key: C03|This requirement is specified in Section 149(3) of the Companies Act, 2013 [1].|CA2013:s149#1
+  sentence: This requirement is specified in Section 149(3) of the Companies Act, 2013 [1].
+  passage_id: CA2013:s149#1
+  passage: 'Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 149:
+    Company to have Board of Directors
+
+    (1) Every company shall have a Board of Directors consisting of individuals as directors and shall
+    have--
+
+    (a) a minimum number of three directors in the case of a public company, two directors in the case
+    of a private company, and one director in the case of a One Person Company; and
+
+    (b) a maximum of fifteen directors:
+
+    Provided that a company may appoint more than fifteen directors after passing a special resolution:
+
+    Provided further that such class or classes of companies as may be prescribed, shall have at least
+    one woman director.
+
+    (2) Every company existing on or before the date of commencement of this Act shall within one year
+    from such commencement comply with the requirements of the provisions of sub-section (1).
+
+    [(3) Every company shall have at least one director who stays in India for a total period of not less
+    than one hundred and eighty-two days during the financial year:
+
+    Provided that in case of a newly incorporated company the requirement under this sub-section shall
+    apply proportionately at the end of the financial year in which it is incorporated];'
+  human: null
+- key: P01|This notification must be filed within thirty days from the date the company receives the director's
+    notice of resignation [1].|DIR-R2014:r15
+  sentence: This notification must be filed within thirty days from the date the company receives the
+    director's notice of resignation [1].
+  passage_id: DIR-R2014:r15
+  passage: 'Directors Rules, 2014 (as notified 31 Mar 2014; later amendments not applied) > Rule 15: Notice
+    of resignation of direetor
+
+    The company shall within thirty days from the date of receipt of notice of resignation from a director,
+    intimate the Registrar in Form DIR-12 and post the information on its website, if any.'
+  human: null
+- key: C06|Yes, a director's office becomes vacant if he absents himself from all meetings of the Board
+    of Directors held during a period of twelve months, whether or not he sought leave of absence [1].|CA2013:s167#1
+  sentence: Yes, a director's office becomes vacant if he absents himself from all meetings of the Board
+    of Directors held during a period of twelve months, whether or not he sought leave of absence [1].
+  passage_id: CA2013:s167#1
+  passage: 'Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 167:
+    Vacation of office of director.
+
+    (1) The office of a director shall become vacant in case--
+
+    (a) he incurs any of the disqualifications specified in section 164:
+
+    [Provided that where he incurs disqualification under sub-section (2) of section 164, the office of
+    the director shall become vacant in all the companies, other than the company which is in default
+    under that sub-section];
+
+    (b) he absents himself from all the meetings of the Board of Directors held during a period of twelve
+    months with or without seeking leave of absence of the Board;
+
+    (c) he acts in contravention of the provisions of section 184 relating to entering into contracts
+    or arrangements in which he is directly or indirectly interested;
+
+    (d) he fails to disclose his interest in any contract or arrangement in which he is directly or indirectly
+    interested, in contravention of the provisions of section 184;
+
+    (e) he becomes disqualified by an order of a court or the Tribunal;
+
+    (f) he is convicted by a court of any offence, whether involving moral turpitude or otherwise and
+    sentenced in respect thereof to imprisonment for not less than six months:'
+  human: null

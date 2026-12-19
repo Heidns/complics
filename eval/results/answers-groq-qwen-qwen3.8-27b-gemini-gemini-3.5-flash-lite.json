@@ -1,0 +1,3814 @@
+{
+ "providers": "groq-qwen/qwen3.8-27b+gemini-gemini-3.5-flash-lite",
+ "answers": [
+  {
+   "id": "E01",
+   "category": "exact",
+   "sentences": [
+    {
+     "text": "Section 164(1) disqualifies a person from appointment as a director if they are of unsound mind, an undischarged insolvent, or have a pending application for insolvency adjudication [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "A person is also ineligible if they have been convicted of an offence and sentenced to imprisonment for at least six months, provided five years have not elapsed since the sentence expired, or if they were sentenced to seven years or more, which results in permanent ineligibility [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, disqualification applies if a court or tribunal order is in force, if calls on shares remain unpaid for six months, if there is a conviction for related party transactions under Section 188 in the last five years, or if there is non-compliance with Section 152(3) or Section 165(1) [1][3].",
+     "citations": [
+      1,
+      3
+     ]
+    },
+    {
+     "text": "Under Section 164(2), a person is ineligible for re-appointment or appointment in another company for five years if they were a director of a company that failed to file financial statements for three continuous years or failed to repay deposits, redeem debentures, or pay dividends for one year or more [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "Private companies may add further disqualifications in their articles, but the disqualifications under clauses (d), (e), and (g) of Section 164(1) continue to apply even if an appeal is filed [4].",
+     "citations": [
+      4
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s164#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s164#3"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s164#2"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s164#4"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s152#2"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s169#1"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s188#1"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s152#1"
+    }
+   ],
+   "top_rerank_score": 9.150077819824219,
+   "done": {
+    "retrieval_ms": 1559.8,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     3,
+     2,
+     4
+    ],
+    "sentences_sent": 5,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1992.0,
+    "total_ms": 2463.2,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1957,
+    "completion_tokens": 293,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "E02",
+   "category": "exact",
+   "sentences": [
+    {
+     "text": "Under Section 173(1), every company must hold its first Board meeting within thirty days of incorporation and then hold a minimum of four meetings every year [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "These meetings must be scheduled so that not more than one hundred and twenty days intervene between two consecutive meetings [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "However, Section 173(5) provides that a One Person Company, small company, or dormant company is deemed to have complied if it holds at least one meeting in each half of a calendar year with a gap of not less than ninety days between them [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "This specific requirement does not apply to a One Person Company that has only one director on its Board [2].",
+     "citations": [
+      2
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s173#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s173#4"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s173#3"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s378V"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s173#2"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s174#2"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s174#1"
+    }
+   ],
+   "top_rerank_score": 7.961709022521973,
+   "done": {
+    "retrieval_ms": 1300.5,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     2
+    ],
+    "sentences_sent": 4,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1625.5,
+    "total_ms": 1837.9,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1673,
+    "completion_tokens": 137,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "E03",
+   "category": "exact",
+   "sentences": [
+    {
+     "text": "Under Section 174(1), the quorum for a Board meeting is one-third of the total strength of the Board or two directors, whichever is higher [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Participation by video conferencing or other audio-visual means counts towards this quorum [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "If the number of interested directors equals or exceeds two-thirds of the total strength, the quorum becomes the number of non-interested directors present, provided it is not less than two [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "For the purpose of calculating total strength, vacant director positions are excluded [2].",
+     "citations": [
+      2
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s174#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s174#2"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s173#4"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s173#2"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s103#2"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s378V"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s184#2"
+    }
+   ],
+   "top_rerank_score": 8.134010314941406,
+   "done": {
+    "retrieval_ms": 1410.8,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     2
+    ],
+    "sentences_sent": 4,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1756.3,
+    "total_ms": 1897.1,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1817,
+    "completion_tokens": 111,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "E04",
+   "category": "exact",
+   "sentences": [
+    {
+     "text": "Rule 14 of the Companies (Appointment and Qualification of Directors) Rules, 2014 requires every director to inform the company of any disqualification under Section 164(2) in Form DIR-8 before appointment or re-appointment [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "It mandates that a company failing to file financial statements, annual returns, or repay deposits, interest, dividends, or redeem debentures must immediately file Form DIR-9 with the Registrar, listing the names and addresses of all directors during the relevant financial years [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "If the company fails to file Form DIR-9 within thirty days of the triggering failure, the officers specified in Section 2(60) of the Act become officers in default [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Upon receiving Form DIR-9, the Registrar must immediately register the document and place it in the document file for public inspection [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, any application for the removal of a director's disqualification must be made in Form DIR-10 [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "These requirements are based on the 2014 text as notified, with later amendments not applied [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "DIR-R2014:r14"
+    },
+    {
+     "number": 2,
+     "chunk_id": "DIR-R2014:r1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "DIR-R2014:r18"
+    },
+    {
+     "number": 4,
+     "chunk_id": "DIR-R2014:r8"
+    },
+    {
+     "number": 5,
+     "chunk_id": "DIR-R2014:r15"
+    },
+    {
+     "number": 6,
+     "chunk_id": "DIR-R2014:r4#1"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s164#1"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s164#3"
+    }
+   ],
+   "top_rerank_score": 6.441983699798584,
+   "done": {
+    "retrieval_ms": 1474.8,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 6,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1845.4,
+    "total_ms": 2211.8,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1794,
+    "completion_tokens": 225,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "E05",
+   "category": "exact",
+   "sentences": [
+    {
+     "text": "Section 35(1) of the LLP Act, 2008 requires every limited liability partnership to file an annual return with the Registrar within sixty days of the closure of its financial year [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This return must be duly authenticated and submitted in the prescribed form and manner, accompanied by the prescribed fee [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "If the partnership fails to file the return before the expiry of this period, it and its designated partners are liable to a penalty of one hundred rupees for each day the failure continues [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The maximum penalty is capped at one lakh rupees for the limited liability partnership and fifty thousand rupees for the designated partners [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "LLP2008:s35"
+    },
+    {
+     "number": 2,
+     "chunk_id": "LLP2008:s36"
+    },
+    {
+     "number": 3,
+     "chunk_id": "LLP2008:s79#5"
+    },
+    {
+     "number": 4,
+     "chunk_id": "LLP2008:s37"
+    },
+    {
+     "number": 5,
+     "chunk_id": "LLP2008:s48#2"
+    },
+    {
+     "number": 6,
+     "chunk_id": "LLP2008:s76A#2"
+    },
+    {
+     "number": 7,
+     "chunk_id": "LLP2008:s34A"
+    },
+    {
+     "number": 8,
+     "chunk_id": "LLP2008:s40"
+    }
+   ],
+   "top_rerank_score": 8.2183256149292,
+   "done": {
+    "retrieval_ms": 1439.7,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 4,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1782.7,
+    "total_ms": 1955.1,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1601,
+    "completion_tokens": 133,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "E06",
+   "category": "exact",
+   "sentences": [
+    {
+     "text": "Under Section 8(a) of the LLP Act, 2008, a designated partner is responsible for performing all acts, matters, and things required for the limited liability partnership's compliance with the Act, including filing documents, returns, and statements [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, under Section 8(b), the designated partner is liable for all penalties imposed on the limited liability partnership for any contravention of those provisions [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "LLP2008:s8"
+    },
+    {
+     "number": 2,
+     "chunk_id": "LLP2008:s9"
+    },
+    {
+     "number": 3,
+     "chunk_id": "LLP2008:s76"
+    },
+    {
+     "number": 4,
+     "chunk_id": "LLP2008:s7#3"
+    },
+    {
+     "number": 5,
+     "chunk_id": "LLP2008:s30#2"
+    },
+    {
+     "number": 6,
+     "chunk_id": "LLP2008:s50"
+    },
+    {
+     "number": 7,
+     "chunk_id": "LLP2008:s7#2"
+    }
+   ],
+   "top_rerank_score": 8.876311302185059,
+   "done": {
+    "retrieval_ms": 1157.5,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 2,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1516.3,
+    "total_ms": 1576.1,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1388,
+    "completion_tokens": 88,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "E07",
+   "category": "exact",
+   "sentences": [
+    {
+     "text": "Schedule VII of the Companies Act, 2013 lists activities that companies may include in their Corporate Social Responsibility Policies [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "These include eradicating hunger, poverty, and malnutrition, promoting health care and sanitation, and making available safe drinking water [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The schedule also covers promoting education, gender equality, and empowering women, as well as ensuring environmental sustainability and protecting national heritage [1][2].",
+     "citations": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Additionally, it includes measures for the benefit of armed forces veterans, training for sports, and contributions to specific government relief funds [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "Other permitted activities involve contributions to incubators, research and development projects, and public funded universities [3].",
+     "citations": [
+      3
+     ]
+    },
+    {
+     "text": "Finally, the list includes rural development projects, slum area development, and disaster management activities [5].",
+     "citations": [
+      5
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:schVII#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:schVII#2"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:schVII#3"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:schVII#5"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:schVII#4"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:schVII#9"
+    }
+   ],
+   "top_rerank_score": 7.711676120758057,
+   "done": {
+    "retrieval_ms": 1934.0,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "sentences_sent": 6,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 2247.5,
+    "total_ms": 2513.0,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1839,
+    "completion_tokens": 154,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "E08",
+   "category": "exact",
+   "sentences": [
+    {
+     "text": "Under Section 2(85), a \"small company\" is defined as a company other than a public company that has a paid-up share capital not exceeding fifty lakh rupees, or a higher prescribed amount up to ten crore rupees [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, its turnover as per the profit and loss account for the immediately preceding financial year must not exceed two crore rupees, or a higher prescribed amount up to one hundred crore rupees [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This definition explicitly excludes holding companies, subsidiary companies, companies registered under Section 8, and any company or body corporate governed by a special Act [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s2#33"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s85"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s173#4"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s446B"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s2#10"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s151"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s8#1"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s174#1"
+    }
+   ],
+   "top_rerank_score": 5.849362373352051,
+   "done": {
+    "retrieval_ms": 1570.8,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 3,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1951.2,
+    "total_ms": 2083.0,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1982,
+    "completion_tokens": 123,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "E09",
+   "category": "exact",
+   "sentences": [
+    {
+     "text": "Section 155 prohibits any individual who has already been allotted a Director Identification Number under section 154 from applying for, obtaining, or possessing another Director Identification Number [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s155"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s159"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s182#3"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s182#2"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s182#1"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s464"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s154"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s152#1"
+    }
+   ],
+   "top_rerank_score": 5.580753326416016,
+   "done": {
+    "retrieval_ms": 1254.7,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 1,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1616.2,
+    "total_ms": 1616.3,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1768,
+    "completion_tokens": 39,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "E10",
+   "category": "exact",
+   "sentences": [
+    {
+     "text": "Under Section 135(3), the Corporate Social Responsibility Committee is required to formulate and recommend to the Board a Corporate Social Responsibility Policy that indicates the activities to be undertaken in areas specified in Schedule VII [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The Committee must also recommend the amount of expenditure to be incurred on these activities [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, the Committee is responsible for monitoring the Corporate Social Responsibility Policy of the company from time to time [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s135#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s135#7"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:schVII#8"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s135#3"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s135#2"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s378U"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s149#2"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s134#2"
+    }
+   ],
+   "top_rerank_score": 2.365905284881592,
+   "done": {
+    "retrieval_ms": 1482.7,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 3,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1848.1,
+    "total_ms": 1926.8,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1970,
+    "completion_tokens": 86,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C01",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Under Section 165(1) of the Companies Act, 2013, a person shall not hold office as a director in more than twenty companies at the same time [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This limit includes any alternate directorships, but directorships in dormant companies are not counted towards the twenty-company cap [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, the maximum number of public companies in which a person can be appointed as a director is ten [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "For the purpose of this public company limit, directorships in private companies that are holding or subsidiary companies of a public company are included [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Members of a company may pass a special resolution to specify a lesser number of companies in which their director may act [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s165#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s196#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s149#1"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s203#2"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s378-O"
+    },
+    {
+     "number": 6,
+     "chunk_id": "DIR-R2014:r7#3"
+    }
+   ],
+   "top_rerank_score": 6.376197338104248,
+   "done": {
+    "retrieval_ms": 1238.9,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 5,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1567.0,
+    "total_ms": 1758.3,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1479,
+    "completion_tokens": 144,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C02",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Under Section 164(2)(a), a person who is a director of a company that has not filed financial statements or annual returns for any continuous period of three financial years shall not be eligible to be re-appointed as a director of that company or appointed in any other company for a period of five years from the date of the failure [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This disqualification applies to the directors of the company in question [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "If a person is appointed as a director of a company that is already in default under this clause, they shall not incur the disqualification for a period of six months from the date of their appointment [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, under Rule 14(2) of the Companies (Appointment and Qualification of Directors) Rules, 2014, the company must immediately file Form DIR-9 with the Registrar, furnishing the names and addresses of all directors during the relevant financial years [5].",
+     "citations": [
+      5
+     ]
+    },
+    {
+     "text": "If the company fails to file Form DIR-9 within thirty days of the failure that attracts the disqualification, the officers of the company specified in clause (60) of section 2 of the Act shall be considered officers in default [5].",
+     "citations": [
+      5
+     ]
+    },
+    {
+     "text": "[1][5]",
+     "citations": [
+      1,
+      5
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s164#3"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s378Q#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s455#2"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s92#4"
+    },
+    {
+     "number": 5,
+     "chunk_id": "DIR-R2014:r14"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s92#1"
+    }
+   ],
+   "top_rerank_score": 4.320809841156006,
+   "done": {
+    "retrieval_ms": 1382.7,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     5
+    ],
+    "sentences_sent": 6,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1786.3,
+    "total_ms": 2113.1,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1754,
+    "completion_tokens": 245,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C03",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Yes, every company must have at least one director who stays in India for a total period of not less than one hundred and eighty-two days during the financial year [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This requirement is specified in Section 149(3) of the Companies Act, 2013 [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "For a newly incorporated company, this requirement applies proportionately at the end of the financial year in which it is incorporated [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s149#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s173#4"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:schV#6"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s378V"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s135#1"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s122#2"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s174#1"
+    }
+   ],
+   "top_rerank_score": 5.374907970428467,
+   "done": {
+    "retrieval_ms": 1394.9,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 3,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1739.7,
+    "total_ms": 1839.3,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1932,
+    "completion_tokens": 88,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C04",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Under Section 149(10), an independent director holds office for a term of up to five consecutive years [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "They are eligible for reappointment for a second term if the company passes a special resolution and discloses the appointment in the Board's report [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "However, Section 149(11) restricts an independent director to a maximum of two consecutive terms [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "After ceasing to be an independent director, the person must wait for three years before being eligible for appointment again [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "During this three-year cooling-off period, the individual cannot be appointed to or associated with the company in any other capacity [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s149#12"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s149#11"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:schIV#8"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s152#2"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s149#9"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s173#3"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s197#6"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s152#1"
+    }
+   ],
+   "top_rerank_score": 5.519218921661377,
+   "done": {
+    "retrieval_ms": 1446.5,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     2,
+     1
+    ],
+    "sentences_sent": 5,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1796.6,
+    "total_ms": 2004.5,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1978,
+    "completion_tokens": 135,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C05",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Yes, a company may remove a director before the expiry of their term by passing an ordinary resolution, provided the director is given a reasonable opportunity to be heard [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "However, an independent director re-appointed for a second term can only be removed by a special resolution and after being given a reasonable opportunity to be heard [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "A special notice is required for any resolution to remove a director or to appoint a replacement at the meeting where the removal occurs [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "These provisions do not apply if the company has opted to appoint at least two-thirds of its directors according to the principle of proportional representation under Section 163 [2].",
+     "citations": [
+      2
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "DIR-R2014:r7#3"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s169#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "DIR-R2014:r7#2"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s161#3"
+    },
+    {
+     "number": 5,
+     "chunk_id": "DIR-R2014:r7#1"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s196#1"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s164#1"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s167#1"
+    }
+   ],
+   "top_rerank_score": -1.1944327354431152,
+   "done": {
+    "retrieval_ms": 1566.6,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     2
+    ],
+    "sentences_sent": 4,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1955.5,
+    "total_ms": 2142.4,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 2235,
+    "completion_tokens": 129,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C06",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Yes, a director's office becomes vacant if he absents himself from all meetings of the Board of Directors held during a period of twelve months, whether or not he sought leave of absence [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This specific ground for vacation of office is outlined in Section 167(1)(b) of the Companies Act, 2013 [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The provision does not require the absence to be due to any specific reason, only that the director missed every single board meeting within that twelve-month window [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s167#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s378V"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s173#3"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s176"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s152#5"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s173#4"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s164#1"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s164#3"
+    }
+   ],
+   "top_rerank_score": -2.2737371921539307,
+   "done": {
+    "retrieval_ms": 1518.8,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 3,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1909.6,
+    "total_ms": 2044.9,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 2107,
+    "completion_tokens": 106,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C07",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Under Section 135(1) of the Companies Act, 2013, a company must constitute a Corporate Social Responsibility Committee if it has a net worth of five hundred crore rupees or more, a turnover of one thousand crore rupees or more, or a net profit of five crore rupees or more during the immediately preceding financial year [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The committee must consist of three or more directors, including at least one independent director, unless the company is not required to appoint an independent director under Section 149(4), in which case it must have two or more directors [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "However, if the amount the company is required to spend under Section 135(5) does not exceed fifty lakh rupees, the requirement to constitute the committee does not apply, and the Board of Directors discharges these functions instead [4].",
+     "citations": [
+      4
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s135#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s135#2"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:schVII#8"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s135#7"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:schVII#1"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s135#4"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s149#2"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s134#2"
+    }
+   ],
+   "top_rerank_score": 4.896905899047852,
+   "done": {
+    "retrieval_ms": 1259.6,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     4
+    ],
+    "sentences_sent": 3,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1672.0,
+    "total_ms": 1864.5,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1867,
+    "completion_tokens": 177,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C08",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Under Section 135(5), a company must spend at least two per cent of its average net profits from the three immediately preceding financial years on Corporate Social Responsibility activities [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "If the company has not completed three financial years since incorporation, the calculation is based on the immediately preceding financial years [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The term \"net profit\" is calculated in accordance with the provisions of Section 198 [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "If the company fails to spend this amount, the Board must specify the reasons in its report under Section 134(3)(o) [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "Any unspent amount not related to an ongoing project must be transferred to a Fund specified in Schedule VII within six months of the financial year's expiry [2].",
+     "citations": [
+      2
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s135#4"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s135#3"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s135#7"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s135#1"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s135#5"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s186#9"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s198#1"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s134#4"
+    }
+   ],
+   "top_rerank_score": -1.2491319179534912,
+   "done": {
+    "retrieval_ms": 1411.4,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     2
+    ],
+    "sentences_sent": 5,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1751.5,
+    "total_ms": 1980.7,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1962,
+    "completion_tokens": 150,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C09",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Under Section 168(2) of the Companies Act, 2013, a director's resignation takes effect from the date the notice is received by the company or the date specified by the director in the notice, whichever is later [3].",
+     "citations": [
+      3
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "DIR-R2014:r15"
+    },
+    {
+     "number": 2,
+     "chunk_id": "DIR-R2014:r16"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s168#1"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:schIV#8"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s168#2"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s167#2"
+    }
+   ],
+   "top_rerank_score": 5.496358871459961,
+   "done": {
+    "retrieval_ms": 1776.5,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     3
+    ],
+    "sentences_sent": 1,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 2317.4,
+    "total_ms": 2317.5,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1212,
+    "completion_tokens": 54,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C10",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Yes, a limited liability partnership is a body corporate that is a legal entity separate from that of its partners [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This separation is further supported by the provision that the partnership has perpetual succession [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, any change in the partners does not affect the existence, rights, or liabilities of the limited liability partnership [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "LLP2008:s3"
+    },
+    {
+     "number": 2,
+     "chunk_id": "LLP2008:s29"
+    },
+    {
+     "number": 3,
+     "chunk_id": "LLP2008:s22"
+    },
+    {
+     "number": 4,
+     "chunk_id": "LLP2008:s27"
+    },
+    {
+     "number": 5,
+     "chunk_id": "LLP2008:schI#5"
+    },
+    {
+     "number": 6,
+     "chunk_id": "LLP2008:s66"
+    }
+   ],
+   "top_rerank_score": 6.548429489135742,
+   "done": {
+    "retrieval_ms": 993.3,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 3,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1274.0,
+    "total_ms": 1365.5,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1242,
+    "completion_tokens": 67,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C11",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "No, you are not personally liable for the wrongful act or omission of any other partner in the limited liability partnership [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Section 28(2) of the LLP Act, 2008 explicitly states that a partner shall not be personally liable for the wrongful act or omission of any other partner [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "However, you remain personally liable for your own wrongful acts or omissions [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, Schedule IV confirms that no partner would be liable on account of the independent or unauthorised actions of other partners or their misconduct [3].",
+     "citations": [
+      3
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "LLP2008:s28"
+    },
+    {
+     "number": 2,
+     "chunk_id": "LLP2008:s27"
+    },
+    {
+     "number": 3,
+     "chunk_id": "LLP2008:schIV#14"
+    },
+    {
+     "number": 4,
+     "chunk_id": "LLP2008:s24#1"
+    },
+    {
+     "number": 5,
+     "chunk_id": "LLP2008:s6"
+    },
+    {
+     "number": 6,
+     "chunk_id": "LLP2008:s29"
+    }
+   ],
+   "top_rerank_score": 1.3022950887680054,
+   "done": {
+    "retrieval_ms": 1301.3,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     3
+    ],
+    "sentences_sent": 4,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1603.0,
+    "total_ms": 1767.0,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1458,
+    "completion_tokens": 113,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C12",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "For a company other than a Government company, the first auditor is appointed by the Board of Directors within thirty days from the date of registration [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "If the Board fails to appoint the auditor, it must inform the members, who shall appoint the auditor within ninety days at an extraordinary general meeting [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "In the case of a Government company, the Comptroller and Auditor-General of India appoints the first auditor within sixty days from the date of registration [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "If the Comptroller and Auditor-General does not appoint the auditor within that period, the Board of Directors shall appoint the auditor within the next thirty days [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The first auditor holds office till the conclusion of the first annual general meeting [1][2].",
+     "citations": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "At the first annual general meeting, the company appoints an auditor who holds office from the conclusion of that meeting till the conclusion of its sixth annual general meeting [3].",
+     "citations": [
+      3
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s139#6"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s139#5"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s139#1"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s139#2"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s139#7"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s139#3"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s141#1"
+    }
+   ],
+   "top_rerank_score": 6.6395721435546875,
+   "done": {
+    "retrieval_ms": 1392.8,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     2,
+     1,
+     3
+    ],
+    "sentences_sent": 6,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1725.9,
+    "total_ms": 2012.9,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1806,
+    "completion_tokens": 181,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C13",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Under Section 96(1) of the Companies Act, 2013, not more than fifteen months shall elapse between the date of one annual general meeting and that of the next [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "Similarly, Section 378ZA(1) of the Companies Act, 2013, specifies that not more than fifteen months shall elapse between the date of one annual general meeting of a Producer Company and that of the next [3].",
+     "citations": [
+      3
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s173#4"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s96#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s378ZA#1"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s152#4"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s96#2"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s378ZA#5"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s174#1"
+    }
+   ],
+   "top_rerank_score": -0.7400738596916199,
+   "done": {
+    "retrieval_ms": 1625.6,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     2,
+     3
+    ],
+    "sentences_sent": 2,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1993.6,
+    "total_ms": 2093.1,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1788,
+    "completion_tokens": 96,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C14",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Shareholders must receive not less than clear twenty-one days' notice before a general meeting [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This notice can be provided either in writing or through electronic mode [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s101#2"
+    },
+    {
+     "number": 2,
+     "chunk_id": "DIR-R2014:r13"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s101#1"
+    },
+    {
+     "number": 4,
+     "chunk_id": "DIR-R2014:r7#1"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s137#5"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s378ZA#1"
+    }
+   ],
+   "top_rerank_score": 4.161016464233398,
+   "done": {
+    "retrieval_ms": 1347.5,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 2,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1648.1,
+    "total_ms": 1677.4,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1525,
+    "completion_tokens": 36,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "C15",
+   "category": "conceptual",
+   "sentences": [
+    {
+     "text": "Under Section 161(1), the Board of Directors may appoint an additional director at any time if the company's articles confer this power [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This additional director holds office up to the date of the next annual general meeting or the last date on which the annual general meeting should have been held, whichever is earlier [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The Board may also fill a casual vacancy resulting from a director's office being vacated before their term expires, subject to the articles [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "A person appointed to fill such a vacancy holds office only up to the date the original director would have held office if the vacancy had not occurred [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "[1][2]",
+     "citations": [
+      1,
+      2
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s161#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s161#3"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s161#2"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s378P#2"
+    },
+    {
+     "number": 5,
+     "chunk_id": "DIR-R2014:r13"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s152#4"
+    }
+   ],
+   "top_rerank_score": 1.341729998588562,
+   "done": {
+    "retrieval_ms": 1844.4,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     2
+    ],
+    "sentences_sent": 5,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 2401.6,
+    "total_ms": 2584.1,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1541,
+    "completion_tokens": 135,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "P01",
+   "category": "procedural",
+   "sentences": [
+    {
+     "text": "Under Rule 15 of the Companies (Appointment and Qualification of Directors) Rules, 2014, a company must intimate the Registrar of a director's resignation using Form DIR-12 [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This notification must be filed within thirty days from the date the company receives the director's notice of resignation [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The company is also required to post this information on its website, if it maintains one [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "These requirements are based on the 2014 text of the Rules as notified, and later amendments are not applied [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "DIR-R2014:r15"
+    },
+    {
+     "number": 2,
+     "chunk_id": "DIR-R2014:r16"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s168#1"
+    },
+    {
+     "number": 4,
+     "chunk_id": "DIR-R2014:r14"
+    },
+    {
+     "number": 5,
+     "chunk_id": "DIR-R2014:r8"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s140#1"
+    }
+   ],
+   "top_rerank_score": 5.273144721984863,
+   "done": {
+    "retrieval_ms": 1198.9,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 4,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1527.0,
+    "total_ms": 1644.5,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1377,
+    "completion_tokens": 115,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "P02",
+   "category": "procedural",
+   "sentences": [
+    {
+     "text": "Under Section 168(1) of the Companies Act, 2013, a director may forward a copy of his resignation along with detailed reasons to the Registrar within thirty days of resignation [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "Rule 16 of the Directors Rules, 2014, specifies that this copy must be submitted in Form DIR-11 along with the prescribed fee [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The director is required to include the reasons for the resignation in this submission [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This provision allows the director to communicate directly with the Registrar in addition to the company's own notification duties [2].",
+     "citations": [
+      2
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "DIR-R2014:r16"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s168#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "DIR-R2014:r15"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s140#4"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:schIV#8"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s140#3"
+    }
+   ],
+   "top_rerank_score": 6.690338611602783,
+   "done": {
+    "retrieval_ms": 1258.9,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     2,
+     1
+    ],
+    "sentences_sent": 4,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1721.1,
+    "total_ms": 1885.7,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1408,
+    "completion_tokens": 121,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "P03",
+   "category": "procedural",
+   "sentences": [
+    {
+     "text": "Under Section 153 of the Companies Act, 2013, every individual intending to be appointed as a director must apply to the Central Government for a Director Identification Number [3].",
+     "citations": [
+      3
+     ]
+    },
+    {
+     "text": "Rule 9(1) of the Directors Rules, 2014, specifies that this application must be made electronically in Form DIR-3 along with the prescribed fees [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "The Central Government provides an electronic system on the Ministry of Corporate Affairs website to facilitate this submission [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "You must download Form DIR-3, fill in the required particulars, and attach a photograph, proof of identity, proof of residence, verification in Form DIR-4, and a verified specimen signature [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The form must be digitally certified by a chartered accountant, company secretary, or cost accountant in practice, or by a company secretary in full-time employment or the managing director of the appointing company [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Once submitted, the Central Government shall allot the DIN within one month of receiving the application under Section 154 [4].",
+     "citations": [
+      4
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "DIR-R2014:r9#2"
+    },
+    {
+     "number": 2,
+     "chunk_id": "DIR-R2014:r9#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s153"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s154"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s155"
+    },
+    {
+     "number": 6,
+     "chunk_id": "DIR-R2014:r12#1"
+    }
+   ],
+   "top_rerank_score": 7.864184856414795,
+   "done": {
+    "retrieval_ms": 1580.6,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     3,
+     2,
+     1,
+     4
+    ],
+    "sentences_sent": 6,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1894.7,
+    "total_ms": 2240.2,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1231,
+    "completion_tokens": 210,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "P04",
+   "category": "procedural",
+   "sentences": [
+    {
+     "text": "Under Rule 12(1), a director must intimate any change in his particulars to the Central Government within thirty days of the change using Form DIR-6 [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "The applicant must download the form, fill in the changes, attach proof of the changed particulars, and include verification in Form DIR-7, all of which must be scanned and submitted electronically [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "This submission must be digitally signed by a chartered accountant, company secretary, or cost accountant in practice [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "Additionally, the director must intimate the change to any company in which he is a director within fifteen days of the change [5].",
+     "citations": [
+      5
+     ]
+    },
+    {
+     "text": "The Central Government will then verify the particulars and update the electronic database, informing the applicant of the change [4].",
+     "citations": [
+      4
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "DIR-R2014:r10#2"
+    },
+    {
+     "number": 2,
+     "chunk_id": "DIR-R2014:r11#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "DIR-R2014:r11#2"
+    },
+    {
+     "number": 4,
+     "chunk_id": "DIR-R2014:r12#1"
+    },
+    {
+     "number": 5,
+     "chunk_id": "DIR-R2014:r12#2"
+    },
+    {
+     "number": 6,
+     "chunk_id": "DIR-R2014:r10#3"
+    }
+   ],
+   "top_rerank_score": -4.678984642028809,
+   "done": {
+    "retrieval_ms": 1589.0,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     4,
+     5
+    ],
+    "sentences_sent": 5,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1910.2,
+    "total_ms": 2141.8,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1603,
+    "completion_tokens": 148,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "P05",
+   "category": "procedural",
+   "sentences": [
+    {
+     "text": "Under Section 152(5) of the Companies Act, 2013, a person appointed as a director must file their consent with the Registrar within thirty days of their appointment [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This requirement is further detailed in Rule 8 of the Directors Rules, 2014, which states that the company shall file the written consent in Form DIR-12 with the Registrar within thirty days of the appointment [2].",
+     "citations": [
+      2
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s152#2"
+    },
+    {
+     "number": 2,
+     "chunk_id": "DIR-R2014:r8"
+    },
+    {
+     "number": 3,
+     "chunk_id": "DIR-R2014:r18"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s170"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s12#5"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s157"
+    }
+   ],
+   "top_rerank_score": 7.375803470611572,
+   "done": {
+    "retrieval_ms": 1584.0,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     2
+    ],
+    "sentences_sent": 2,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1901.6,
+    "total_ms": 1999.5,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1352,
+    "completion_tokens": 91,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "P06",
+   "category": "procedural",
+   "sentences": [
+    {
+     "text": "Under Section 137(1) of the Companies Act, 2013, a company must file its financial statements with the Registrar within thirty days of the date of the annual general meeting [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "If the financial statements are adopted at an adjourned annual general meeting, they must be filed within thirty days of the date of that adjourned meeting [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "In the specific case of a One Person Company, the financial statements must be filed within one hundred eighty days from the closure of the financial year [2].",
+     "citations": [
+      2
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s137#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s137#2"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s137#3"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s137#5"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s137#4"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s137#6"
+    }
+   ],
+   "top_rerank_score": 5.152801990509033,
+   "done": {
+    "retrieval_ms": 1258.1,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     2
+    ],
+    "sentences_sent": 3,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1595.9,
+    "total_ms": 1719.8,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1519,
+    "completion_tokens": 110,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "P07",
+   "category": "procedural",
+   "sentences": [
+    {
+     "text": "Under Section 92(4) of the Companies Act, 2013, every company must file its annual return with the Registrar within sixty days from the date the annual general meeting is held [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "If no annual general meeting is held in a year, the filing deadline is sixty days from the date the meeting should have been held [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s92#3"
+    },
+    {
+     "number": 2,
+     "chunk_id": "LLP2008:s35"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s378ZA#6"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s92#4"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s68#7"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s137#1"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s378Q#1"
+    }
+   ],
+   "top_rerank_score": 4.546849250793457,
+   "done": {
+    "retrieval_ms": 1432.1,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 2,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1780.5,
+    "total_ms": 1840.5,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1638,
+    "completion_tokens": 74,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "P08",
+   "category": "procedural",
+   "sentences": [
+    {
+     "text": "Under Section 34(2) of the LLP Act, 2008, every limited liability partnership must prepare its Statement of Account and Solvency within six months from the end of each financial year [2].",
+     "citations": [
+      2
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "LLP2008:schIV#15"
+    },
+    {
+     "number": 2,
+     "chunk_id": "LLP2008:s34#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "LLP2008:s36"
+    },
+    {
+     "number": 4,
+     "chunk_id": "LLP2008:s64"
+    },
+    {
+     "number": 5,
+     "chunk_id": "LLP2008:s2#6"
+    },
+    {
+     "number": 6,
+     "chunk_id": "LLP2008:s79#5"
+    }
+   ],
+   "top_rerank_score": 5.440749168395996,
+   "done": {
+    "retrieval_ms": 1460.6,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     2
+    ],
+    "sentences_sent": 1,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1818.1,
+    "total_ms": 1818.1,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1580,
+    "completion_tokens": 47,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "M01",
+   "category": "multi_section",
+   "sentences": [
+    {
+     "text": "Under Section 167(1)(a), a director's office becomes vacant if he incurs any disqualification specified in Section 164 [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "However, the proviso to Section 167(1)(a) explicitly states that if the disqualification arises under Section 164(2), the office becomes vacant in all companies other than the one that is in default [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "Therefore, the director does not lose his seats on other boards; he only vacates the office in the specific company that failed to file returns [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "This interpretation is consistent with Section 164(2), which disqualifies a person from being re-appointed in that specific company or appointed in other companies for five years, but the vacation of office under Section 167 is limited to the defaulting company for this specific ground [3][4].",
+     "citations": [
+      3,
+      4
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s167#3"
+    },
+    {
+     "number": 2,
+     "chunk_id": "DIR-R2014:r14"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s164#3"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s167#1"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s207#3"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s164#4"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s164#1"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s2#19"
+    }
+   ],
+   "top_rerank_score": 0.1076631024479866,
+   "done": {
+    "retrieval_ms": 1678.0,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     4,
+     3
+    ],
+    "sentences_sent": 4,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 2051.9,
+    "total_ms": 2313.9,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 2177,
+    "completion_tokens": 179,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "M02",
+   "category": "multi_section",
+   "sentences": [
+    {
+     "text": "Under Section 135(6), a company must transfer unspent CSR amounts related to ongoing projects to a special Unspent Corporate Social Responsibility Account within thirty days from the end of the financial year [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The company must then spend this amount within three financial years, failing which it must transfer the funds to a Fund specified in Schedule VII within thirty days of the third year's completion [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The provided passages do not define the specific types of projects that count as CSR, as the relevant Schedule VII is not included in the text [1][2].",
+     "citations": [
+      1,
+      2
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s135#5"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s135#3"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s135#4"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:schII#4"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s455#1"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:schVI#1"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s134#4"
+    },
+    {
+     "number": 8,
+     "chunk_id": "CA2013:s198#1"
+    }
+   ],
+   "top_rerank_score": -3.0591678619384766,
+   "done": {
+    "retrieval_ms": 1647.1,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     2
+    ],
+    "sentences_sent": 3,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 2284.6,
+    "total_ms": 2418.3,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 2142,
+    "completion_tokens": 114,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "M03",
+   "category": "multi_section",
+   "sentences": [
+    {
+     "text": "Under Section 92(4) of the Companies Act, 2013, a company must file its annual return within sixty days from the date of the annual general meeting, or within sixty days from the date the meeting should have been held if no meeting was convened [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "If the company fails to file the annual return by this deadline, it and every officer in default are liable to a penalty of ten thousand rupees [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "In the case of continuing failure, an additional penalty of one hundred rupees is imposed for each day the failure persists [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This continuing penalty is subject to a maximum limit of two lakh rupees for the company and fifty thousand rupees for an officer in default [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "[1][4]",
+     "citations": [
+      1,
+      4
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s92#4"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s121#2"
+    },
+    {
+     "number": 3,
+     "chunk_id": "LLP2008:s35"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s92#3"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s117#2"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s42#6"
+    }
+   ],
+   "top_rerank_score": 3.236201763153076,
+   "done": {
+    "retrieval_ms": 1532.8,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     4,
+     1
+    ],
+    "sentences_sent": 5,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1892.0,
+    "total_ms": 2071.8,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1489,
+    "completion_tokens": 154,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "M04",
+   "category": "multi_section",
+   "sentences": [
+    {
+     "text": "Under Section 137(1), a company must file its financial statements with the Registrar within thirty days of the date of the annual general meeting [2][3].",
+     "citations": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "If the annual general meeting is not held, Section 137(2) requires the financial statements to be filed within thirty days of the last date by which the meeting should have been held [6].",
+     "citations": [
+      6
+     ]
+    },
+    {
+     "text": "A One Person Company has a longer period and must file within one hundred eighty days from the closure of the financial year [3].",
+     "citations": [
+      3
+     ]
+    },
+    {
+     "text": "If a company fails to file on time, Section 137(3) imposes a penalty of ten thousand rupees on the company [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "For continuing failure, the company faces an additional penalty of one hundred rupees for each day, subject to a maximum of two lakh rupees [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The managing director, Chief Financial Officer, or other responsible directors are also liable to a penalty of ten thousand rupees, with a further one hundred rupees per day for continuing failure, up to a maximum of fifty thousand rupees [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s137#6"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s137#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s137#2"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s137#4"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s137#3"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s137#5"
+    }
+   ],
+   "top_rerank_score": 2.479970693588257,
+   "done": {
+    "retrieval_ms": 1504.8,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     2,
+     3,
+     6,
+     1
+    ],
+    "sentences_sent": 6,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1832.1,
+    "total_ms": 2172.1,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1519,
+    "completion_tokens": 215,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "M05",
+   "category": "multi_section",
+   "sentences": [
+    {
+     "text": "Under Section 149(6), an independent director is a person who is not a managing director, whole-time director, or nominee director, and who is not a promoter or related to promoters or directors of the company, its holding, subsidiary, or associate company [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "This definition further requires that the individual has no pecuniary relationship with the company or its associates, other than remuneration or small transactions, during the two preceding financial years or the current year [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "The Code for Independent Directors in Schedule IV serves as a guide to professional conduct to promote confidence among investors and regulators [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Independent directors must uphold ethical standards of integrity and probity, act objectively, and refrain from actions that would lead to a loss of their independence [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "They are also required to possess appropriate skills, experience, and knowledge in fields such as finance, law, or management, as specified in Rule 5 of the Directors Rules, 2014 [3].",
+     "citations": [
+      3
+     ]
+    },
+    {
+     "text": "Additionally, they must undertake induction, attend board meetings, and ensure adequate deliberations on related party transactions as outlined in the duties section of Schedule IV [5].",
+     "citations": [
+      5
+     ]
+    },
+    {
+     "text": "[1][2][3][4][5]",
+     "citations": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:schIV#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:schIV#2"
+    },
+    {
+     "number": 3,
+     "chunk_id": "DIR-R2014:r5"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s149#3"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:schIV#4"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:schIV#5"
+    }
+   ],
+   "top_rerank_score": 4.571680068969727,
+   "done": {
+    "retrieval_ms": 1870.3,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     4,
+     1,
+     2,
+     3,
+     5
+    ],
+    "sentences_sent": 7,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 2230.3,
+    "total_ms": 2579.2,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1398,
+    "completion_tokens": 242,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "M06",
+   "category": "multi_section",
+   "sentences": [
+    {
+     "text": "Under Section 25(2)(a) of the LLP Act, 2008, the limited liability partnership must file a notice with the Registrar within thirty days from the date a person becomes a partner [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "This notice must be signed by the designated partner of the limited liability partnership and authenticated in the prescribed manner [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "Additionally, the notice must contain a statement by the incoming partner consenting to becoming a partner, which must be signed and authenticated by that partner [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "If the LLP fails to file this notice, the LLP and its every designated partner are liable to a penalty of ten thousand rupees under Section 25(4) [4].",
+     "citations": [
+      4
+     ]
+    },
+    {
+     "text": "[4]",
+     "citations": [
+      4
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "LLP2008:schIV#13"
+    },
+    {
+     "number": 2,
+     "chunk_id": "LLP2008:s22"
+    },
+    {
+     "number": 3,
+     "chunk_id": "LLP2008:s25#2"
+    },
+    {
+     "number": 4,
+     "chunk_id": "LLP2008:s25#1"
+    },
+    {
+     "number": 5,
+     "chunk_id": "LLP2008:schII#3"
+    },
+    {
+     "number": 6,
+     "chunk_id": "LLP2008:s36"
+    }
+   ],
+   "top_rerank_score": 2.2832608222961426,
+   "done": {
+    "retrieval_ms": 1421.4,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     4
+    ],
+    "sentences_sent": 5,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1985.8,
+    "total_ms": 2164.3,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1390,
+    "completion_tokens": 141,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "M07",
+   "category": "multi_section",
+   "sentences": [
+    {
+     "text": "Section 149(1) of the Companies Act, 2013, mandates that prescribed classes of companies must have at least one woman director [2].",
+     "citations": [
+      2
+     ]
+    },
+    {
+     "text": "Rule 3 of the Directors Rules, 2014, specifies that every listed company must appoint at least one woman director [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, every other public company with a paid-up share capital of one hundred crore rupees or more, or a turnover of three hundred crore rupees or more, is required to have a woman director [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The paid-up share capital or turnover is determined based on the last date of the latest audited financial statements [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Newly incorporated companies covered by these provisions must comply within six months of their incorporation [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Any intermittent vacancy for a woman director must be filled by the Board at the earliest, but not later than the immediate next Board meeting or three months from the date of vacancy, whichever is later [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "DIR-R2014:r3"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s149#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:schVII#15"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s149#2"
+    },
+    {
+     "number": 5,
+     "chunk_id": "DIR-R2014:r8"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s149#9"
+    }
+   ],
+   "top_rerank_score": 7.077230453491211,
+   "done": {
+    "retrieval_ms": 1246.3,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     2,
+     1
+    ],
+    "sentences_sent": 6,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1581.1,
+    "total_ms": 1877.2,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1455,
+    "completion_tokens": 191,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "O01",
+   "category": "out_of_scope",
+   "sentences": [],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s401"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s367"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s380#1"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s366#1"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s396"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s78"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s403#1"
+    }
+   ],
+   "top_rerank_score": -8.204700469970703,
+   "done": {
+    "retrieval_ms": 1089.1,
+    "abstained": true,
+    "abstain_reason": "low_retrieval_score",
+    "citations": [],
+    "sentences_sent": 0,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": null,
+    "total_ms": 1089.2,
+    "provider": null,
+    "model": null,
+    "fallbacks": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "tokens_estimated": false,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "O02",
+   "category": "out_of_scope",
+   "sentences": [],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:schII#6"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s198#6"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:schII#5"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s327#1"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s198#4"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s135#4"
+    }
+   ],
+   "top_rerank_score": -8.156360626220703,
+   "done": {
+    "retrieval_ms": 1490.1,
+    "abstained": true,
+    "abstain_reason": "low_retrieval_score",
+    "citations": [],
+    "sentences_sent": 0,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": null,
+    "total_ms": 1490.1,
+    "provider": null,
+    "model": null,
+    "fallbacks": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "tokens_estimated": false,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "O03",
+   "category": "out_of_scope",
+   "sentences": [],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s16#2"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s16#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s374#1"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s4#7"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s248#3"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s366#1"
+    }
+   ],
+   "top_rerank_score": 0.7113759517669678,
+   "done": {
+    "retrieval_ms": 1566.8,
+    "abstained": true,
+    "abstain_reason": "insufficient_context",
+    "citations": [],
+    "sentences_sent": 0,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": null,
+    "total_ms": 1809.8,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1373,
+    "completion_tokens": 5,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "O04",
+   "category": "out_of_scope",
+   "sentences": [],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s203#3"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s167#3"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s418"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s326#3"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s211#2"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s413#1"
+    }
+   ],
+   "top_rerank_score": -10.103107452392578,
+   "done": {
+    "retrieval_ms": 1657.4,
+    "abstained": true,
+    "abstain_reason": "low_retrieval_score",
+    "citations": [],
+    "sentences_sent": 0,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": null,
+    "total_ms": 1657.4,
+    "provider": null,
+    "model": null,
+    "fallbacks": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "tokens_estimated": false,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "O05",
+   "category": "out_of_scope",
+   "sentences": [],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s77#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s77#3"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s132#7"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s68#6"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:schVII#16"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s405#2"
+    }
+   ],
+   "top_rerank_score": -7.118476390838623,
+   "done": {
+    "retrieval_ms": 1106.6,
+    "abstained": true,
+    "abstain_reason": "low_retrieval_score",
+    "citations": [],
+    "sentences_sent": 0,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": null,
+    "total_ms": 1106.6,
+    "provider": null,
+    "model": null,
+    "fallbacks": [],
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "tokens_estimated": false,
+    "cost_usd": 0.0
+   }
+  },
+  {
+   "id": "O06",
+   "category": "out_of_scope",
+   "sentences": [],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "LLP2008:schII#4"
+    },
+    {
+     "number": 2,
+     "chunk_id": "LLP2008:schII#3"
+    },
+    {
+     "number": 3,
+     "chunk_id": "LLP2008:s58#1"
+    },
+    {
+     "number": 4,
+     "chunk_id": "LLP2008:schII#5"
+    },
+    {
+     "number": 5,
+     "chunk_id": "LLP2008:s2#4"
+    },
+    {
+     "number": 6,
+     "chunk_id": "LLP2008:schII#2"
+    }
+   ],
+   "top_rerank_score": 7.293246746063232,
+   "done": {
+    "retrieval_ms": 1064.6,
+    "abstained": true,
+    "abstain_reason": "insufficient_context",
+    "citations": [],
+    "sentences_sent": 0,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": null,
+    "total_ms": 1404.4,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1810,
+    "completion_tokens": 5,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "O07",
+   "category": "out_of_scope",
+   "sentences": [],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s232#4"
+    },
+    {
+     "number": 2,
+     "chunk_id": "LLP2008:s59"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s379"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s384"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s186#1"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s381"
+    }
+   ],
+   "top_rerank_score": -4.697821617126465,
+   "done": {
+    "retrieval_ms": 1353.6,
+    "abstained": true,
+    "abstain_reason": "insufficient_context",
+    "citations": [],
+    "sentences_sent": 0,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": null,
+    "total_ms": 1621.5,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1563,
+    "completion_tokens": 5,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "F01",
+   "category": "false_premise",
+   "sentences": [
+    {
+     "text": "The premise that a private company needs at least three directors is not correct, as Section 149(1)(a) specifies a minimum of two directors for a private company [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Therefore, you can incorporate a private company with only two directors, provided it meets the other statutory requirements [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s149#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "DIR-R2014:r4#1"
+    },
+    {
+     "number": 3,
+     "chunk_id": "DIR-R2014:r4#2"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s378-O"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s173#4"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s149#2"
+    }
+   ],
+   "top_rerank_score": 3.4660675525665283,
+   "done": {
+    "retrieval_ms": 1352.9,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 2,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1684.1,
+    "total_ms": 1733.8,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1414,
+    "completion_tokens": 63,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "F02",
+   "category": "false_premise",
+   "sentences": [
+    {
+     "text": "The premise that one designated partner is the legal minimum is not correct, as every limited liability partnership must have at least two designated partners [1][2].",
+     "citations": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Under Section 7(1) of the LLP Act, 2008, at least one of these designated partners must be a resident in India [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Therefore, while not every designated partner needs to live in India, the LLP must ensure that at least one of its designated partners meets this residency requirement [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "LLP2008:s7#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "LLP2008:schIV#14"
+    },
+    {
+     "number": 3,
+     "chunk_id": "LLP2008:s9"
+    },
+    {
+     "number": 4,
+     "chunk_id": "LLP2008:s7#2"
+    },
+    {
+     "number": 5,
+     "chunk_id": "LLP2008:s7#3"
+    },
+    {
+     "number": 6,
+     "chunk_id": "LLP2008:s6"
+    }
+   ],
+   "top_rerank_score": 6.033851146697998,
+   "done": {
+    "retrieval_ms": 1160.2,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     2
+    ],
+    "sentences_sent": 3,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 1435.3,
+    "total_ms": 1560.0,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1298,
+    "completion_tokens": 98,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  },
+  {
+   "id": "F03",
+   "category": "false_premise",
+   "sentences": [
+    {
+     "text": "The premise that a person can be a director in up to thirty companies is not correct, as Section 165(1) limits the total number of directorships to twenty companies [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "A directorship in a dormant company does not count towards this limit of twenty companies, as specified in Explanation II to Section 165(1) [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "passages": [
+    {
+     "number": 1,
+     "chunk_id": "CA2013:s165#1"
+    },
+    {
+     "number": 2,
+     "chunk_id": "CA2013:s173#4"
+    },
+    {
+     "number": 3,
+     "chunk_id": "CA2013:s165#2"
+    },
+    {
+     "number": 4,
+     "chunk_id": "CA2013:s149#1"
+    },
+    {
+     "number": 5,
+     "chunk_id": "CA2013:s378-O"
+    },
+    {
+     "number": 6,
+     "chunk_id": "CA2013:s160#1"
+    },
+    {
+     "number": 7,
+     "chunk_id": "CA2013:s174#1"
+    }
+   ],
+   "top_rerank_score": 5.740422248840332,
+   "done": {
+    "retrieval_ms": 1773.7,
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 2,
+    "sentences_held": 0,
+    "markers_removed": 0,
+    "first_sentence_ms": 2118.3,
+    "total_ms": 2182.9,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "fallbacks": [],
+    "prompt_tokens": 1865,
+    "completion_tokens": 75,
+    "tokens_estimated": false,
+    "cost_usd": null
+   }
+  }
+ ]
+}

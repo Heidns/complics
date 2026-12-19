@@ -45,6 +45,8 @@ CONFIGS = [
     RetrievalConfig("bm25+dense", {"bm25": 1.0, "dense": 1.0}, rerank=False),
     RetrievalConfig("exact+bm25+dense", {"exact": 3.0, "bm25": 1.0, "dense": 1.0}, rerank=False),
     RetrievalConfig("bm25+dense+rerank", {"bm25": 1.0, "dense": 1.0}, rerank=True),
+    # ADR 0003: what the API serves when no query embedding is available.
+    RetrievalConfig("exact+bm25+rerank", {"exact": 3.0, "bm25": 1.0}, rerank=True),
     RetrievalConfig(
         "exact+bm25+dense+rerank@15",
         {"exact": 3.0, "bm25": 1.0, "dense": 1.0},
