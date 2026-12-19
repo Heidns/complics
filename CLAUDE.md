@@ -24,6 +24,30 @@ plan doc it links to.
   OpenAI-compatible client.
 - Never commit `.env` or secrets.
 
+## Decisions in force (owner)
+- Query embeddings: Gemini `gemini-embedding-001` @768; past the free daily cap show the
+  "busy" message (`EMBED_CAP_POLICY=busy`, ADR 0003). The `bm25` policy stays behind the flag.
+- Each question is answered on its own (no chat history to the LLM). The UI says so.
+- Groq cost per query is reported as unknown (no official per-model price found); tokens are
+  reported instead.
+- Defaults: 5 questions/min per IP (burst 3), 150 LLM answers/day across providers.
+
+## Measuring
+- Report only numbers from committed runs in `eval/results/` (or a linked CI run).
+- The CI retrieval gate baseline is `eval/baseline/retrieval.json`; gate 1's threshold is
+  `eval/baseline/gates.json` (re-tune with `evaluation tune-gates` after retrieval changes).
+- Groq's free tier is 100 requests/day: answer-eval runs are cached per question; use
+  `--fresh` only on purpose.
+- The container must stay at or under 400 MB at 10 concurrent requests (CI `memory` job).
+
+## Deploy
+- API on Render from `render.yaml`; web on Cloudflare Pages from `apps/web` (`VITE_API_URL`).
+  See `docs/deploy.md`. Secrets live only in Render, Pages and GitHub Actions secrets.
+- After a new answer-eval run, rebuild the saved example answers with
+  `scripts/build_example_answers.py`.
+
 ## Commands
 - `make lint`, `make test`, `make dev` from the repo root.
 - Without make: `cd apps/api && uv run pytest`, `cd apps/web && pnpm test`.
+- Browser checks: `cd apps/web && pnpm build && pnpm e2e` (Playwright + axe, mocked API).
+- Evals (from `apps/api`): `uv run python -m complics_api.evaluation retrieval|gate|tune-gates|answers`.

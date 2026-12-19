@@ -307,7 +307,7 @@ def version(request: Request) -> dict[str, Any]:
     inputs = s.store.con.execute("SELECT value FROM meta WHERE key = 'inputs_sha256'").fetchone()
     return {
         "version": __version__,
-        "git_sha": os.environ.get("GIT_SHA", "dev"),
+        "git_sha": os.environ.get("GIT_SHA") or os.environ.get("RENDER_GIT_COMMIT", "dev"),
         "index_inputs_sha256": inputs[0] if inputs else None,
         "embedder": s.embedder_name,
         "llm_providers": [p.name for p in s.llm.providers],

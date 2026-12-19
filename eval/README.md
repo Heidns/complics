@@ -57,3 +57,16 @@ uv run python -m complics_api.evaluation answers --judge   # needs GROQ_API_KEY 
   sentence is faithful if any of its cited passages supports it.
 - **Hand labels**: `eval/judge/pairs.yaml` holds 30 sampled pairs with `human: null`. Fill
   them in (`yes` / `no`) and rerun with `--judge` to get judge–human agreement.
+
+## Embedder choice (2026-12-19)
+Production uses Gemini `gemini-embedding-001` at 768 dimensions (Ollama can't run on the
+free host). Both embedders were measured on the same 43 answerable golden questions:
+
+| Embedder | dense alone R@10 / MRR | final pipeline R@10 / MRR |
+| --- | --- | --- |
+| Ollama nomic-embed-text | 0.849 / 0.631 | 1.000 / 0.883 |
+| Gemini gemini-embedding-001 (768) | 0.988 / 0.977 | 0.988 / 0.895 |
+
+The CI gate (`eval/baseline/retrieval.json`) and the gate-1 threshold
+(`eval/baseline/gates.json`) are now tuned on the Gemini run. The Ollama files stay for
+comparison.

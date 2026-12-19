@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 
 const stats = {
   documents: [
@@ -39,7 +40,7 @@ async function mockApi(page: Page, stream: string) {
   );
 }
 
-test("landing → example question → cited answer → expand the source", async ({ page }) => {
+test("landing → typed question → streamed cited answer → expand the source", async ({ page }) => {
   await mockApi(
     page,
     sse([
@@ -51,7 +52,8 @@ test("landing → example question → cited answer → expand the source", asyn
   await page.goto("/");
   await expect(page.getByText("1 Sept 2026")).toBeVisible();
   await expect(page.getByText("Not legal advice.")).toBeVisible();
-  await page.getByRole("button", { name: example }).click();
+  await page.getByLabel("Your question").fill("How many directorships can one person hold?");
+  await page.getByRole("button", { name: "Ask" }).click();
   await expect(page.getByText("One person can be a director of at most twenty companies.")).toBeVisible();
   await page.getByRole("button", { name: "Source 1: Companies Act, 2013, Section 165" }).click();
   await expect(page.getByText(/more than twenty companies/)).toBeVisible();
@@ -87,10 +89,31 @@ for (const colorScheme of ["light", "dark"] as const) {
       ]),
     );
     await page.goto("/");
-    await page.getByRole("button", { name: example }).click();
+    await page.getByLabel("Your question").fill("How many directorships can one person hold?");
+    await page.getByRole("button", { name: "Ask" }).click();
     await page.getByRole("button", { name: /^Source 1:/ }).click();
     await expect(page.getByText(/more than twenty companies/)).toBeVisible();
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 }
+
+test("saved example answers work while the API is asleep, under the production CSP", async ({ page }) => {
+  const violations: string[] = [];
+  page.on("console", (m) => {
+    if (/Content Security Policy/i.test(m.text())) violations.push(m.text());
+  });
+  const csp = readFileSync("public/_headers", "utf-8").match(/Content-Security-Policy: (.+)/)?.[1] ?? "";
+  expect(csp).toContain("default-src 'self'");
+  await page.route("**/api/**", (r) => r.abort()); // the API is asleep
+  await page.route("http://localhost:4173/", async (r) => {
+    const resp = await r.fetch();
+    await r.fulfill({ response: resp, headers: { ...resp.headers(), "content-security-policy": csp } });
+  });
+  await page.goto("/");
+  await expect(page.getByText(/Waking the server/)).toBeVisible();
+  await page.getByRole("button", { name: example }).click();
+  await expect(page.getByText(/Saved answer from the evaluation run/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Source 1:/ }).first()).toBeVisible();
+  expect(violations).toEqual([]);
+});

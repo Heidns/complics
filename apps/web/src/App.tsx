@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Answer, type TurnState } from "./components/Answer.tsx";
 import { AskForm } from "./components/AskForm.tsx";
 import { Landing } from "./components/Landing.tsx";
-import { ApiError, getJSON, streamQuery, type Stats } from "./lib/api.ts";
+import { ApiError, getJSON, getSavedExamples, streamQuery, type SavedAnswer, type Stats } from "./lib/api.ts";
 import { getSessionId } from "./lib/session.ts";
 import { useServer } from "./lib/useServer.ts";
 import { useTheme } from "./lib/useTheme.ts";
@@ -14,8 +14,22 @@ export default function App() {
   const [examples, setExamples] = useState<string[] | null>(null);
   const [turns, setTurns] = useState<TurnState[]>([]);
   const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState<Map<string, SavedAnswer>>(new Map());
   const sessionId = useRef(getSessionId());
   const bottom = useRef<HTMLDivElement>(null);
+
+  // Saved examples and stats come from a static file, so the landing page and the
+  // example answers work while the API is still waking up.
+  useEffect(() => {
+    const ctrl = new AbortController();
+    void getSavedExamples(ctrl.signal).then((data) => {
+      if (!data) return;
+      setSaved(new Map(data.answers.map((a) => [a.question, a])));
+      setStats((s) => s ?? data.stats);
+      setExamples((e) => e ?? data.answers.map((a) => a.question));
+    });
+    return () => ctrl.abort();
+  }, []);
 
   useEffect(() => {
     if (server !== "ready") return;
@@ -23,13 +37,28 @@ export default function App() {
     getJSON<Stats>("/stats", ctrl.signal).then(setStats, () => undefined);
     getJSON<{ questions: string[] }>("/examples", ctrl.signal).then(
       (r) => setExamples(r.questions),
-      () => setExamples([]),
+      () => setExamples((e) => e ?? []),
     );
     return () => ctrl.abort();
   }, [server]);
 
   function update(id: string, change: (t: TurnState) => TurnState) {
     setTurns((all) => all.map((t) => (t.id === id ? change(t) : t)));
+  }
+
+  function showSaved(answer: SavedAnswer) {
+    const id = `t${Date.now().toString(36)}`;
+    setTurns((all) => [
+      ...all,
+      { id, question: answer.question, sources: answer.sources, sentences: answer.sentences, done: answer.done, openPassage: null, saved: true },
+    ]);
+    requestAnimationFrame(() => bottom.current?.scrollIntoView?.({ behavior: "smooth" }));
+  }
+
+  function askExample(question: string) {
+    const answer = saved.get(question);
+    if (answer) showSaved(answer);
+    else void ask(question);
   }
 
   async function ask(question: string) {
@@ -93,7 +122,12 @@ export default function App() {
         )}
 
         {turns.length === 0 ? (
-          <Landing stats={stats} examples={examples} onAsk={(q) => void ask(q)} disabled={!ready || busy} />
+          <Landing
+            stats={stats}
+            examples={examples}
+            onAsk={askExample}
+            isDisabled={(q) => busy || (!ready && !saved.has(q))}
+          />
         ) : (
           <div className="space-y-10">
             {turns.map((t) => (

@@ -1,6 +1,6 @@
 {
-  "embedder": "ollama:nomic-embed-text",
+  "embedder": "gemini:gemini-embedding-001@768",
   "config": "exact+bm25+dense+rerank",
-  "recall@10": 1.0,
-  "mrr": 0.8837
+  "recall@10": 0.9884,
+  "mrr": 0.8953
 }

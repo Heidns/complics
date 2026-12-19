@@ -3,7 +3,7 @@ loading, and peak over 3 rounds of 10 concurrent questions (fake LLM, cached que
 embeddings). Run from apps/api: uv run python ../../scripts/memprofile.py
 """
 import asyncio, os, sys, threading, time
-os.environ.update(LLM_PROVIDERS="fake", EMBEDDER="none", EMBEDDINGS_NAME="ollama:nomic-embed-text")
+os.environ.update(LLM_PROVIDERS="fake", EMBEDDER="none", EMBEDDINGS_NAME="gemini:gemini-embedding-001@768")
 import psutil, yaml
 proc = psutil.Process()
 peak = [0]

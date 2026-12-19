@@ -21,7 +21,8 @@ RUN rm -rf .venv && uv sync --locked --no-default-groups --no-editable
 FROM python:3.12-slim
 RUN useradd --create-home --uid 10001 app
 ENV COMPLICS_ROOT=/srv PATH=/srv/apps/api/.venv/bin:$PATH PYTHONUNBUFFERED=1 \
-    RERANK_THREADS=1 RERANK_MAX_CONCURRENT=1 MALLOC_ARENA_MAX=2 PORT=8000
+    RERANK_THREADS=1 RERANK_MAX_CONCURRENT=1 MALLOC_ARENA_MAX=2 PORT=8000 \
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 RAYON_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 WORKDIR /srv/apps/api
 COPY --from=build /srv/apps/api/.venv ./.venv
 COPY --from=build /srv/data/build /srv/data/build
@@ -32,4 +33,5 @@ COPY eval/baseline /srv/eval/baseline
 COPY eval/cache /srv/eval/cache
 USER app
 EXPOSE 8000
-CMD ["sh", "-c", "uvicorn complics_api.main:app --host 0.0.0.0 --port ${PORT} --workers 1"]
+# exec: uvicorn is PID 1, so it gets signals and its peak RSS is /proc/1/status VmHWM.
+CMD ["sh", "-c", "exec uvicorn complics_api.main:app --host 0.0.0.0 --port ${PORT} --workers 1"]
