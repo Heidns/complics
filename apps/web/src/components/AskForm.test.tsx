@@ -12,6 +12,13 @@ describe("AskForm", () => {
     expect(box).toHaveValue("");
   });
 
+  it("says that each question is answered on its own", () => {
+    render(<AskForm onAsk={vi.fn()} disabled={false} />);
+    expect(screen.getByLabelText("Your question")).toHaveAccessibleDescription(
+      /Each question is answered on its own\. For a follow-up, name the Act and section\./,
+    );
+  });
+
   it("blocks questions over 1,000 characters", async () => {
     render(<AskForm onAsk={vi.fn()} disabled={false} />);
     await userEvent.click(screen.getByLabelText("Your question"));

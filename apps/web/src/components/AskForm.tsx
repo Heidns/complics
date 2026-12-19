@@ -51,9 +51,14 @@ export function AskForm({ onAsk, disabled }: Props) {
           Ask
         </button>
       </div>
-      <p id="question-help" className={`text-right text-xs ${tooLong ? "text-red-700 dark:text-red-300" : "text-slate-600 dark:text-slate-400"}`}>
-        {text.length.toLocaleString("en-IN")} / {MAX_CHARS.toLocaleString("en-IN")} characters
-      </p>
+      <div id="question-help" className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs">
+        <p className="text-slate-600 dark:text-slate-400">
+          Each question is answered on its own. For a follow-up, name the Act and section.
+        </p>
+        <p className={tooLong ? "text-red-700 dark:text-red-300" : "text-slate-600 dark:text-slate-400"}>
+          {text.length.toLocaleString("en-IN")} / {MAX_CHARS.toLocaleString("en-IN")} characters
+        </p>
+      </div>
     </form>
   );
 }
