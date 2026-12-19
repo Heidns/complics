@@ -31,6 +31,8 @@ class Passage:
     chunk_id: str
     label: str
     text: str
+    citation: str = ""  # e.g. "Companies Act, 2013, Section 164"
+    source_url: str = ""  # official source (India Code section page or rules PDF)
 
 
 def build_messages(question: str, passages: list[Passage]) -> list[dict[str, str]]:

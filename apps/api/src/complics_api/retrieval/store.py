@@ -36,6 +36,13 @@ class IndexStore:
         self.by_id = {c.id: c for c in self.chunks}
         self.by_rowid = {c.rowid: c for c in self.chunks}
         self.node_ids = {r[0] for r in self.con.execute("SELECT id FROM nodes")}
+        self.node_meta: dict[str, tuple[str, str]] = {
+            r[0]: (r[1] or "", r[2] or "")
+            for r in self.con.execute(
+                "SELECT id, label, source_url FROM nodes WHERE kind IN ('section', 'rule', "
+                "'schedule')"
+            )
+        }
         self.chunks_by_node: dict[str, list[str]] = {}
         self.nodes_by_chunk: dict[str, list[str]] = {}
         for chunk_id, node_id in self.con.execute(

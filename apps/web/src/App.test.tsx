@@ -1,9 +1,75 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import App from "./App.tsx";
+import { done, sources, sseResponse, stats } from "./test/fixtures.ts";
+
+const examples = ["In how many companies can one person be a director at the same time?"];
+
+function mockApi(stream: () => Response) {
+  const calls: { url: string; body?: string }[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, init?: RequestInit) => {
+      calls.push({ url, body: init?.body as string | undefined });
+      if (url.endsWith("/health")) return Response.json({ status: "ok", version: "t" });
+      if (url.endsWith("/stats")) return Response.json(stats);
+      if (url.endsWith("/examples")) return Response.json({ questions: examples });
+      if (url.endsWith("/query/stream")) return stream();
+      return new Response("not found", { status: 404 });
+    }),
+  );
+  return calls;
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe("App", () => {
-  it("renders the product name", () => {
+  it("shows live stats, example questions and the disclaimers on the landing page", async () => {
+    mockApi(() => sseResponse([]));
     render(<App />);
-    expect(screen.getByRole("heading", { name: "CompliCS" })).toBeInTheDocument();
+    expect(await screen.findByText("1 Sept 2026")).toBeInTheDocument();
+    expect(screen.getByText("Directors Rules, 2014: 31 Mar 2014 text")).toBeInTheDocument();
+    expect(screen.getByText("4,955")).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: examples[0] })).toBeInTheDocument();
+    expect(screen.getByText(/Not legal advice/)).toBeInTheDocument();
+    expect(screen.getByText(/third-party AI services/)).toBeInTheDocument();
+  });
+
+  it("streams an answer for an example question and sends the tab's session id", async () => {
+    const calls = mockApi(() =>
+      sseResponse([
+        ["sources", sources],
+        ["sentence", { text: "One person can be a director of at most twenty companies [1].", citations: [1] }],
+        ["done", done()],
+      ]),
+    );
+    render(<App />);
+    await userEvent.click(await screen.findByRole("button", { name: examples[0] }));
+    expect(await screen.findByText(/at most twenty companies\./)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Source 1/ })).toBeInTheDocument();
+    const body = JSON.parse(calls.find((c) => c.url.endsWith("/query/stream"))?.body ?? "{}") as {
+      session_id?: string;
+    };
+    expect(body.session_id).toBe(sessionStorage.getItem("complics.session"));
+  });
+
+  it("shows a friendly message on rate limiting", async () => {
+    mockApi(
+      () => new Response(JSON.stringify({ detail: "slow" }), { status: 429, headers: { "Retry-After": "12" } }),
+    );
+    render(<App />);
+    await waitFor(() => expect(screen.getByRole("button", { name: examples[0] })).toBeEnabled());
+    await userEvent.type(screen.getByLabelText("Your question"), "What is a small company?{Enter}");
+    expect(await screen.findByRole("alert")).toHaveTextContent("wait 12 seconds");
+  });
+
+  it("toggles the theme", async () => {
+    mockApi(() => sseResponse([]));
+    render(<App />);
+    const before = document.documentElement.classList.contains("dark");
+    await userEvent.click(screen.getByRole("button", { name: /Switch to (dark|light) theme/ }));
+    expect(document.documentElement.classList.contains("dark")).toBe(!before);
   });
 });

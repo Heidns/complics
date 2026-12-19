@@ -14,6 +14,7 @@ from typing import Any, Literal
 
 import structlog
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -77,7 +78,7 @@ def build_state() -> State:
     )
     cache = EmbeddingCache(
         embedder,
-        seed_files=[ROOT / "data" / "examples" / "seed.json"],
+        seed_files=[],
         query_cache_files=cache_files,
         on_unavailable=os.environ.get("EMBED_CAP_POLICY", "busy"),
     )
@@ -119,6 +120,19 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
 
 
 app = FastAPI(title="CompliCS API", version=__version__, lifespan=lifespan)
+# Only the frontend's origin may call the API from a browser (comma-separated list).
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        o.strip()
+        for o in os.environ.get("CORS_ORIGINS", "http://localhost:5173").split(",")
+        if o.strip()
+    ],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "X-Session-Id", "X-Request-Id"],
+    expose_headers=["X-Request-Id", "Retry-After"],
+)
+EXAMPLES = ROOT / "data" / "examples" / "questions.json"
 
 
 @app.middleware("http")
@@ -150,6 +164,9 @@ class Health(BaseModel):
 
 class QueryIn(BaseModel):
     question: str = Field(min_length=3, max_length=MAX_QUESTION_CHARS)
+    # Per-browser-tab id. It groups a tab's questions in logs and traces; each
+    # question is still answered on its own (no chat history is sent to the LLM).
+    session_id: str | None = Field(default=None, max_length=64, pattern=r"^[A-Za-z0-9-]+$")
 
 
 @app.get("/health")
@@ -197,6 +214,7 @@ async def _run(s: State, question: str) -> AsyncIterator[Event]:
 @app.post("/query")
 async def query(body: QueryIn, request: Request) -> dict[str, Any]:
     s = _admit(request)
+    structlog.contextvars.bind_contextvars(session_id=body.session_id)
     result: dict[str, Any] = {"sentences": []}
     async for event in _run(s, body.question):
         if event.kind == "sources":
@@ -214,6 +232,7 @@ async def query(body: QueryIn, request: Request) -> dict[str, Any]:
 @app.post("/query/stream")
 async def query_stream(body: QueryIn, request: Request) -> StreamingResponse:
     s = _admit(request)
+    log.info("question", session_id=body.session_id, chars=len(body.question))
 
     async def gen() -> AsyncIterator[str]:
         collected: dict[str, Any] = {"sentences": []}
@@ -245,12 +264,23 @@ def _trace_view(result: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+@app.get("/examples")
+def examples(request: Request) -> dict[str, list[str]]:
+    """Example questions whose query embedding is cached (they never use the quota)."""
+    s = _state(request)
+    data: dict[str, Any] = json.loads(EXAMPLES.read_text(encoding="utf-8"))
+    questions: list[str] = data["questions"]
+    if s.store.embeddings is not None and s.cache.embedder is not None:
+        questions = [q for q in questions if s.cache.cached(q)]
+    return {"questions": questions}
+
+
 @app.get("/stats")
 def stats(request: Request) -> dict[str, Any]:
     s = _state(request)
     docs = [
-        {"doc_id": r[0], "title": r[1], "law_as_of": r[2]}
-        for r in s.store.con.execute("SELECT doc_id, title, law_as_of FROM documents")
+        {"doc_id": r[0], "title": r[1], "short_title": r[2], "law_as_of": r[3]}
+        for r in s.store.con.execute("SELECT doc_id, title, short_title, law_as_of FROM documents")
     ]
     return {
         "documents": docs,

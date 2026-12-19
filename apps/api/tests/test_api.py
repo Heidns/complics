@@ -100,3 +100,30 @@ def test_stats_and_version(client: TestClient) -> None:
     version = client.get("/version").json()
     assert version["llm_providers"] == ["fake"]
     assert json.dumps(version)
+
+
+def test_examples_and_passage_citations(client: TestClient) -> None:
+    examples = client.get("/examples").json()["questions"]
+    assert len(examples) >= 3
+    body = client.post("/query", json={"question": examples[1], "session_id": "tab-123"}).json()
+    first = body["passages"][0]
+    assert first["citation"].startswith(("Companies Act, 2013, ", "LLP Act, 2008, "))
+    assert first["source_url"].startswith("https://indiacode.gov.in/")
+
+
+def test_cors_allows_only_the_configured_origin(client: TestClient) -> None:
+    ok = client.options(
+        "/query",
+        headers={"Origin": "http://localhost:5173", "Access-Control-Request-Method": "POST"},
+    )
+    assert ok.headers.get("access-control-allow-origin") == "http://localhost:5173"
+    bad = client.options(
+        "/query",
+        headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "POST"},
+    )
+    assert "access-control-allow-origin" not in bad.headers
+
+
+def test_session_id_is_validated(client: TestClient) -> None:
+    r = client.post("/query", json={"question": "quorum section 174", "session_id": "a b<"})
+    assert r.status_code == 422
