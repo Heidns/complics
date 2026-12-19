@@ -2,10 +2,8 @@
 
 Usage: python scripts/memtest.py <container-name> [base-url]
 The container runs under a hard 512 MB limit (an OOM kill fails the requests). This
-script fails (exit 1) if the server process's peak resident memory (VmHWM of PID 1)
-exceeds 400 MB. It also prints the cgroup's memory.peak, which additionally counts
-reclaimable page cache (the image files read from disk) and so varies by runner:
-333-417 MB across the first five CI runs while the process itself was ~250 MB.
+script fails (exit 1) if either the container's peak memory (cgroup memory.peak) or the
+server process's peak resident memory (VmHWM of PID 1) exceeds 400 MB.
 LLM_PROVIDERS=fake, so this measures our process, not the remote LLM.
 """
 
@@ -73,9 +71,9 @@ def main() -> int:
     print(f"latency p50 {latencies[len(latencies) // 2]:.2f}s, "
           f"p95 {latencies[int(0.95 * (len(latencies) - 1))]:.2f}s")
     print(f"server process peak RSS (VmHWM): {hwm_mb:.0f} MB (limit {LIMIT_MB} MB); now {rss_mb:.0f} MB")
-    print(f"cgroup memory.peak incl. page cache: {cgroup_peak_mb:.0f} MB (hard limit 512 MB); "
+    print(f"cgroup memory.peak: {cgroup_peak_mb:.0f} MB (limit {LIMIT_MB} MB, hard limit 512 MB); "
           f"now anon {int(stat['anon']) / 2**20:.0f} MB, file cache {int(stat['file']) / 2**20:.0f} MB")
-    peak_mb = hwm_mb
+    peak_mb = max(hwm_mb, cgroup_peak_mb)
     return 0 if peak_mb <= LIMIT_MB else 1
 
 
