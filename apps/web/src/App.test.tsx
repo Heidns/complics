@@ -73,3 +73,34 @@ describe("App", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(!before);
   });
 });
+
+describe("App with the API asleep", () => {
+  it("shows stats and a saved example answer from the static file without calling the API", async () => {
+    const saved = {
+      stats,
+      answers: [
+        {
+          question: examples[0],
+          sources,
+          sentences: [{ text: "At most twenty companies [1].", citations: [1] }],
+          done: done(),
+        },
+      ],
+    };
+    const urls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        urls.push(url);
+        if (url === "/example-answers.json") return Response.json(saved);
+        throw new TypeError("Failed to fetch"); // the API is still waking up
+      }),
+    );
+    render(<App />);
+    expect(await screen.findByText("1 Sept 2026")).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("button", { name: examples[0] }));
+    expect(screen.getByText(/At most twenty companies\./)).toBeInTheDocument();
+    expect(screen.getByText(/Saved answer from the evaluation run/)).toBeInTheDocument();
+    expect(urls.some((u) => u.endsWith("/query/stream"))).toBe(false);
+  });
+});

@@ -4,7 +4,7 @@ interface Props {
   stats: Stats | null;
   examples: string[] | null; // null while loading
   onAsk: (q: string) => void;
-  disabled: boolean;
+  isDisabled: (q: string) => boolean;
 }
 
 function formatDate(iso: string): string {
@@ -24,7 +24,7 @@ function lawAsOf(stats: Stats): { value: string; note: string } {
   };
 }
 
-export function Landing({ stats, examples, onAsk, disabled }: Props) {
+export function Landing({ stats, examples, onAsk, isDisabled }: Props) {
   const asOf = stats ? lawAsOf(stats) : null;
   return (
     <section className="space-y-8">
@@ -65,7 +65,7 @@ export function Landing({ stats, examples, onAsk, disabled }: Props) {
               <li key={q}>
                 <button
                   type="button"
-                  disabled={disabled}
+                  disabled={isDisabled(q)}
                   onClick={() => onAsk(q)}
                   className="h-full w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-800 shadow-sm transition hover:border-indigo-400 hover:bg-indigo-50 focus-visible:outline-2 focus-visible:outline-indigo-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:bg-slate-800"
                 >

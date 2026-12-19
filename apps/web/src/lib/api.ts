@@ -107,3 +107,26 @@ export async function* streamQuery(
     }
   }
 }
+
+export interface SavedAnswer {
+  question: string;
+  sources: SourcesEvent;
+  sentences: SentenceEvent[];
+  done: DoneEvent;
+}
+
+export interface SavedExamples {
+  stats: Stats;
+  answers: SavedAnswer[];
+}
+
+/** Static file next to the site: works while the API is asleep. */
+export async function getSavedExamples(signal?: AbortSignal): Promise<SavedExamples | null> {
+  try {
+    const resp = await fetch("/example-answers.json", { signal });
+    if (!resp.ok) return null;
+    return (await resp.json()) as SavedExamples;
+  } catch {
+    return null;
+  }
+}

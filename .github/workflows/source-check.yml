@@ -2,7 +2,9 @@ name: Monthly source check
 
 # Re-download every source in data/manifest.yaml. If India Code has changed a text,
 # re-parse and open a pull request with the diff of data/parsed and the parse report,
-# so an amendment is reviewed before it reaches the index.
+# so an amendment is reviewed before it reaches the index. The PR also says whether the
+# committed embeddings still match the chunks and whether the retrieval gate passes.
+# The Directors' Rules come from a local PDF (not in CI); their committed parse is kept.
 on:
   schedule:
     - cron: "17 3 1 * *" # 03:17 UTC on the 1st of each month
@@ -33,6 +35,30 @@ jobs:
         run: uv run pytest
         continue-on-error: true
         id: tests
+      - name: Rebuild the index and compare chunks with the committed embeddings
+        id: embeddings
+        run: |
+          uv run python -m complics_api.ingest index
+          uv run python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, sqlite3
+          from complics_api.ingest.paths import BUILD, EMBEDDINGS
+          con = sqlite3.connect(BUILD / "index.sqlite")
+          chunks = {r[0]: r[1] for r in con.execute("SELECT id, text FROM chunks")}
+          ids = json.loads((EMBEDDINGS / "gemini-gemini-embedding-001-768" / "ids.json").read_text())
+          missing = sorted(set(chunks) - set(ids))
+          stale = sorted(set(ids) - set(chunks))
+          print(f"status={'match' if not missing and not stale else 'mismatch'}")
+          print(f"detail={len(missing)} new chunk ids, {len(stale)} removed")
+          PY
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: reranker-${{ hashFiles('apps/api/src/complics_api/retrieval/rerank.py') }}
+      - run: uv run python -m complics_api.retrieval fetch-models
+      - name: Retrieval gate on the new parse
+        id: gate
+        continue-on-error: true
+        run: uv run python -m complics_api.evaluation gate
       - name: Open a pull request if anything changed
         uses: peter-evans/create-pull-request@v7
         with:
@@ -44,7 +70,13 @@ jobs:
             `data/manifest.yaml` (see the new `sha256` values).
 
             Review the diff of `data/parsed/` and `data/parse_baseline.json` before merging.
-            Tests on the new parse: **${{ steps.tests.outcome }}**.
+            - Tests on the new parse: **${{ steps.tests.outcome }}**.
+            - Committed embeddings vs new chunks: **${{ steps.embeddings.outputs.status }}**
+              (${{ steps.embeddings.outputs.detail }}). Text changes inside an existing chunk
+              keep its id: re-embed if a changed section matters
+              (`python -m complics_api.retrieval embed --embedder gemini:gemini-embedding-001`,
+              about 1,437 texts, two days of free quota).
+            - Retrieval gate: **${{ steps.gate.outcome }}**.
           add-paths: |
             data/manifest.yaml
             data/parsed/**

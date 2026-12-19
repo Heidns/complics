@@ -11,6 +11,8 @@ export interface TurnState {
   done?: DoneEvent;
   error?: string;
   openPassage: number | null;
+  /** Answer loaded from the saved example file rather than streamed live. */
+  saved?: boolean;
 }
 
 const ABSTAIN: Record<AbstainReason, string> = {
@@ -130,7 +132,12 @@ export function Answer({ turn, onOpen }: Props) {
         </section>
       )}
 
-      {done && !done.abstained && (
+      {turn.saved && (
+        <p className="text-xs text-slate-600 dark:text-slate-400">
+          Saved answer from the evaluation run, shown instantly. Ask your own question for a live answer.
+        </p>
+      )}
+      {done && !done.abstained && !turn.saved && (
         <p className="text-xs text-slate-600 dark:text-slate-400">
           {(done.total_ms / 1000).toFixed(1)} s · {done.prompt_tokens + done.completion_tokens} tokens
           {done.provider ? ` · ${done.provider}` : ""}

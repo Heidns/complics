@@ -1,0 +1,49 @@
+# Render Blueprint for the CompliCS API (https://render.com/docs/blueprint-spec).
+# Create it once from the Render dashboard: New > Blueprint > this repository.
+# Secrets are marked sync: false, so Render asks for them when the Blueprint is created
+# and they are never stored in this file.
+services:
+  - type: web
+    name: complics-api
+    runtime: docker
+    plan: free # 512 MB RAM, sleeps after 15 minutes without traffic
+    region: singapore # closest Render region to India
+    branch: main
+    autoDeploy: true
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      # LLM providers, tried in order (Groq first; Gemini when Groq is rate limited).
+      - key: LLM_PROVIDERS
+        value: groq,gemini
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      # Query embeddings: must match the committed document embeddings.
+      - key: EMBEDDER
+        value: gemini:gemini-embedding-001
+      # Past Gemini's daily embedding cap: friendly "busy" message (ADR 0003).
+      - key: EMBED_CAP_POLICY
+        value: busy
+      # The Cloudflare Pages URL of the frontend, e.g. https://complics.pages.dev
+      - key: CORS_ORIGINS
+        sync: false
+      - key: RATE_PER_MIN
+        value: "5"
+      - key: RATE_BURST
+        value: "3"
+      - key: LLM_DAILY_BUDGET
+        value: "150"
+      - key: LOG_LEVEL
+        value: INFO
+      # Optional tracing; leave empty to turn it off.
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false

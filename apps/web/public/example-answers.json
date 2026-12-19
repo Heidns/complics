@@ -1,0 +1,642 @@
+{
+ "note": "Saved answers from the committed answer-eval run; regenerate with scripts/build_example_answers.py.",
+ "source": "eval/results/answers-groq-qwen-qwen3.8-27b-gemini-gemini-3.5-flash-lite.json",
+ "stats": {
+  "documents": [
+   {
+    "doc_id": "CA2013",
+    "title": "The Companies Act, 2013",
+    "short_title": "Companies Act, 2013",
+    "law_as_of": "2026-09-01"
+   },
+   {
+    "doc_id": "LLP2008",
+    "title": "The Limited Liability Partnership Act, 2008",
+    "short_title": "LLP Act, 2008",
+    "law_as_of": "2026-09-01"
+   },
+   {
+    "doc_id": "DIR-R2014",
+    "title": "The Companies (Appointment and Qualification of Directors) Rules, 2014",
+    "short_title": "Directors Rules, 2014",
+    "law_as_of": "2014-03-31"
+   }
+  ],
+  "chunks": 1437,
+  "citable_nodes": 4955,
+  "law_as_of": "2014-03-31"
+ },
+ "answers": [
+  {
+   "question": "In how many companies can one person be a director at the same time?",
+   "sources": {
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "CA2013:s165#1",
+      "label": "Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 165: Number of directorships.",
+      "text": "(1) No person, after the commencement of this Act, shall hold office as a director, including any alternate directorship, in more than twenty companies at the same time:\nProvided that the maximum number of public companies in which a person can be appointed as a director shall not exceed ten.\n[Explanation I ].-- For reckoning the limit of public companies in which a person can be appointed as director, directorship in private companies that are either holding or subsidiary company of a public company shall be included.\n[Explanation II.-- For reckoning the limit of directorships of twenty companies, the directorship in a dormant company shall not be included.]\n(2) Subject to the provisions of sub-section (1), the members of a company may, by special resolution, specify any lesser number of companies in which a director of the company may act as directors.",
+      "citation": "Companies Act, 2013, Section 165",
+      "source_url": "https://indiacode.gov.in/items/199f3f21-bf35-4924-b0bf-364e34e14a31"
+     },
+     {
+      "number": 2,
+      "chunk_id": "CA2013:s196#1",
+      "label": "Companies Act, 2013 > Chapter XIII: Appointment and Remuneration of Managerial Personnel > Section 196: Appointment of managing director, whole-time director or manager.",
+      "text": "(1) No company shall appoint or employ at the same time a managing director and a manager.\n(2) No company shall appoint or re-appoint any person as its managing director, whole-time director or manager for a term exceeding five years at a time:\nProvided that no re-appointment shall be made earlier than one year before the expiry of his term.",
+      "citation": "Companies Act, 2013, Section 196",
+      "source_url": "https://indiacode.gov.in/items/edddb10c-723b-4a17-8691-be2abbd02eb5"
+     },
+     {
+      "number": 3,
+      "chunk_id": "CA2013:s149#1",
+      "label": "Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 149: Company to have Board of Directors",
+      "text": "(1) Every company shall have a Board of Directors consisting of individuals as directors and shall have--\n(a) a minimum number of three directors in the case of a public company, two directors in the case of a private company, and one director in the case of a One Person Company; and\n(b) a maximum of fifteen directors:\nProvided that a company may appoint more than fifteen directors after passing a special resolution:\nProvided further that such class or classes of companies as may be prescribed, shall have at least one woman director.\n(2) Every company existing on or before the date of commencement of this Act shall within one year from such commencement comply with the requirements of the provisions of sub-section (1).\n[(3) Every company shall have at least one director who stays in India for a total period of not less than one hundred and eighty-two days during the financial year:\nProvided that in case of a newly incorporated company the requirement under this sub-section shall apply proportionately at the end of the financial year in which it is incorporated];",
+      "citation": "Companies Act, 2013, Section 149",
+      "source_url": "https://indiacode.gov.in/items/55edce91-640d-4de6-9124-7862d769011b"
+     },
+     {
+      "number": 4,
+      "chunk_id": "CA2013:s203#2",
+      "label": "Companies Act, 2013 > Chapter XIII: Appointment and Remuneration of Managerial Personnel > Section 203: Appointment of key managerial personnel.",
+      "text": "(3) A whole-time key managerial personnel shall not hold office in more than one company except in its subsidiary company at the same time:\nProvided that nothing contained in this sub-section shall disentitle a key managerial personnel from being a director of any company with the permission of the Board:\nProvided further that whole-time key managerial personnel holding office in more than one company at the same time on the date of commencement of this Act, shall, within a period of six months from such commencement, choose one company, in which he wishes to continue to hold the office of key managerial personnel:\nProvided also that a company may appoint or employ a person as its managing director, if he is the managing director or manager of one, and of not more than one, other company and such appointment or employment is made or approved by a resolution passed at a meeting of the Board with the consent of all the directors present at the meeting and of which meeting, and of the resolution to be moved thereat, specific notice has been given to all the directors then in India.",
+      "citation": "Companies Act, 2013, Section 203",
+      "source_url": "https://indiacode.gov.in/items/4cf6b25b-33d3-4ca8-bba4-07e50a8b48c0"
+     },
+     {
+      "number": 5,
+      "chunk_id": "CA2013:s378-O",
+      "label": "Companies Act, 2013 > Section 378-O: Number of directors.",
+      "text": "[Every Producer Company shall have at least five and not more than fifteen directors:\nProvided that in the case of an inter-State co-operative society incorporated as a Producer Company, such company may have more than fifteen directors for a period of one year from the date of its incorporation as a Producer Company.]",
+      "citation": "Companies Act, 2013, Section 378-O",
+      "source_url": "https://indiacode.gov.in/items/74cd9e0d-4117-4c06-ba77-2f1335fcc6bc"
+     },
+     {
+      "number": 6,
+      "chunk_id": "DIR-R2014:r7#3",
+      "label": "Directors Rules, 2014 (as notified 31 Mar 2014; later amendments not applied) > Rule 7: Small shareholders' director",
+      "text": "(7) A person appointed as small shareholders' director shall vacate the office if-\n(a) the director incurs any of the disqualifications specified in section 164;\n(b)the office ofthe director becomes vacant in pursuanceof section 167;\n(c) the director ceases to meet the criteria of independence as provided in sub-section (6) of section 149.\n(8) No person shall hold the position of small shareholders' director in more than two companies at the same time:\nProvided that the second company in which he has been appointed shall not be in a business which is competing or is in conflict with the business ofthe first company.\n(9) A small shareholders' director shall not, for a period of three years from the date on which he ceases to hold office as a small shareholders' director in a company, be appointed in or be associated with such company in any other capacity, either directly or indirectly.",
+      "citation": "Directors Rules, 2014, Rule 7",
+      "source_url": "https://indiacode.gov.in/items/6e2b4470-b815-4200-9d26-6efc1ef051c0"
+     }
+    ],
+    "top_rerank_score": 6.376197338104248,
+    "dense": true
+   },
+   "sentences": [
+    {
+     "text": "Under Section 165(1) of the Companies Act, 2013, a person shall not hold office as a director in more than twenty companies at the same time [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This limit includes any alternate directorships, but directorships in dormant companies are not counted towards the twenty-company cap [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, the maximum number of public companies in which a person can be appointed as a director is ten [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "For the purpose of this public company limit, directorships in private companies that are holding or subsidiary companies of a public company are included [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Members of a company may pass a special resolution to specify a lesser number of companies in which their director may act [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "done": {
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 5,
+    "sentences_held": 0,
+    "first_sentence_ms": 1567.0,
+    "total_ms": 1758.3,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "prompt_tokens": 1479,
+    "completion_tokens": 144
+   }
+  },
+  {
+   "question": "What is the quorum for a Board meeting under section 174?",
+   "sources": {
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "CA2013:s174#1",
+      "label": "Companies Act, 2013 > Chapter XII: Meetings of Board and Its Powers > Section 174: Quorum for meetings of Board",
+      "text": "(1) The quorum for a meeting of the Board of Directors of a company hall be one-third of its total strength or two directors, whichever is higher, and the participation of the directors by video conferencing or by other audio visual means shall also be counted for the purposes of quorum under this sub-section.\n(2) The continuing directors may act notwithstanding any vacancy in the Board; but, if and so long as their number is reduced below the quorum fixed by the Act for a meeting of the Board, the continuing directors or director may act for the purpose of increasing the number of directors to that fixed for the quorum, or of summoning a general meeting of the company and for no other purpose.\n(3) Where at any time the number of interested directors exceeds or is equal to two-thirds of the total strength of the Board of Directors, the number of directors who are not interested directors and present at the meeting, being not less than two, shall be the quorum during such time.\nExplanation.-- For the purposes of this sub-section, \"interested director\" means a director within the meaning of sub-section (2) of section 184.",
+      "citation": "Companies Act, 2013, Section 174",
+      "source_url": "https://indiacode.gov.in/items/4c016dc2-9159-4ce3-a8a6-f2bb13a63be8"
+     },
+     {
+      "number": 2,
+      "chunk_id": "CA2013:s174#2",
+      "label": "Companies Act, 2013 > Chapter XII: Meetings of Board and Its Powers > Section 174: Quorum for meetings of Board",
+      "text": "(4) Where a meeting of the Board could not be held for want of quorum, then, unless the articles of the company otherwise provide, the meeting shall automatically stand adjourned to the same day at the same time and place in the next week or if that day is a national holiday, till the next succeeding day, which is not a national holiday, at the same time and place.\nExplanation.-- For the purposes of this section,--\n(i) any fraction of a number shall be rounded off as one;\n(ii) \"total strength\" shall not include directors whose places are vacant.",
+      "citation": "Companies Act, 2013, Section 174",
+      "source_url": "https://indiacode.gov.in/items/4c016dc2-9159-4ce3-a8a6-f2bb13a63be8"
+     },
+     {
+      "number": 3,
+      "chunk_id": "CA2013:s173#4",
+      "label": "Companies Act, 2013 > Chapter XII: Meetings of Board and Its Powers > Section 173: Meetings of Board.",
+      "text": "(5) A One Person Company, small company and dormant company shall be deemed to have complied with the provisions of this section if at least one meeting of the Board of Directors has been conducted in each half of a calendar year and the gap between the two meetings is not less than ninety days:\nProvided that nothing contained in this sub-section and in section 174 shall apply to One Person Company in which there is only one director on its Board of Directors.",
+      "citation": "Companies Act, 2013, Section 173",
+      "source_url": "https://indiacode.gov.in/items/a76ddb7a-d256-4584-b077-12b5ee386593"
+     },
+     {
+      "number": 4,
+      "chunk_id": "CA2013:s173#2",
+      "label": "Companies Act, 2013 > Chapter XII: Meetings of Board and Its Powers > Section 173: Meetings of Board.",
+      "text": "(2) The participation of directors in a meeting of the Board may be either in person or through video conferencing or other audio visual means, as may be prescribed, which are capable of recording and recognising the participation of the directors and of recording and storing the proceedings of such meetings along with date and time:\nProvided that the Central Government may, by notification, specify such matters which shall not be dealt with in a meeting through video conferencing or other audio visual means.\n[Provided further that where there is quorum in a meeting through physical presence of directors, any other director may participate through video conferencing or other audio visual means in such meeting on any matter specified under the first proviso.]",
+      "citation": "Companies Act, 2013, Section 173",
+      "source_url": "https://indiacode.gov.in/items/a76ddb7a-d256-4584-b077-12b5ee386593"
+     },
+     {
+      "number": 5,
+      "chunk_id": "CA2013:s103#2",
+      "label": "Companies Act, 2013 > Chapter VII: Management and Administration > Section 103: Quorum for meetings",
+      "text": "(2) If the quorum is not present within half-an-hour from the time appointed for holding a meeting of the company--\n(a) the meeting shall stand adjourned to the same day in the next week at the same time and place, or to such other date and such other time and place as the Board may determine; or\n(b) the meeting, if called by requisitionists under section 100, shall stand cancelled:\nProvided that in case of an adjourned meeting or of a change of day, time or place of meeting under clause (a), the company shall give not less than three days notice to the members either individually or by publishing an advertisement in the newspapers (one in English and one in vernacular language) which is in circulation at the place where the registered office of the company is situated.\n(3) If at the adjourned meeting also, a quorum is not present within half-an-hour from the time appointed for holding meeting, the members present shall be the quorum.",
+      "citation": "Companies Act, 2013, Section 103",
+      "source_url": "https://indiacode.gov.in/items/bfdb54a7-b1e5-4b36-a04d-7383fe0eff6b"
+     },
+     {
+      "number": 6,
+      "chunk_id": "CA2013:s378V",
+      "label": "Companies Act, 2013 > Chapter XXIA: Producer Companies > Section 378V: Meetings of Board and quorum.",
+      "text": "[(1) A meeting of the Board shall be held not less than once in every three months and at least four such meetings shall be held in every year.\n(2) Notice of every meeting of the Board of Directors shall be given in writing to every director for the time being in India, and at his usual address in India to every other director.\n(3) The Chief Executive shall give notice as aforesaid not less than seven days prior to the date of the meeting of the Board and if he fails to do so, he shall be liable to a penalty of five thousand rupees:\nProvided that a meeting of the Board may be called at shorter notice and the reasons thereof shall be recorded in writing by the Board.\n(4) The quorum for a meeting of the Board shall be one-third of the total strength of directors, subject to a minimum of three.\n(5) Save as provided in the articles, directors including the co-opted director, may be paid such fees and allowances for attendance at the meetings of the Board, as may be decided by the Members in the general meeting.]",
+      "citation": "Companies Act, 2013, Section 378V",
+      "source_url": "https://indiacode.gov.in/items/f3fa593a-4e52-4d4e-a544-ea628ad99568"
+     },
+     {
+      "number": 7,
+      "chunk_id": "CA2013:s184#2",
+      "label": "Companies Act, 2013 > Chapter XII: Meetings of Board and Its Powers > Section 184: Disclosure of interest by director.",
+      "text": "(2) Every director of a company who is in any way, whether directly or indirectly, concerned or interested in a contract or arrangement or proposed contract or arrangement entered into or to be entered into--\n(a) with a body corporate in which such director or such director in association with any other director, holds more than two per cent. shareholding of that body corporate, or is a promoter, manager, Chief Executive Officer of that body corporate; or\n(b) with a firm or other entity in which, such director is a partner, owner or member, as the case may be,\nshall disclose the nature of his concern or interest at the meeting of the Board in which the contract or arrangement is discussed and shall not participate in such meeting:\nProvided that where any director who is not so concerned or interested at the time of entering into such contract or arrangement, he shall, if he becomes concerned or interested after the contract or arrangement is entered into, disclose his concern or interest forthwith when he becomes concerned or interested or at the first meeting of the Board held after he becomes so concerned or interested.",
+      "citation": "Companies Act, 2013, Section 184",
+      "source_url": "https://indiacode.gov.in/items/64d730bd-1652-4ccf-81d4-f546248bc4d0"
+     }
+    ],
+    "top_rerank_score": 8.134010314941406,
+    "dense": true
+   },
+   "sentences": [
+    {
+     "text": "Under Section 174(1), the quorum for a Board meeting is one-third of the total strength of the Board or two directors, whichever is higher [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Participation by video conferencing or other audio-visual means counts towards this quorum [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "If the number of interested directors equals or exceeds two-thirds of the total strength, the quorum becomes the number of non-interested directors present, provided it is not less than two [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "For the purpose of calculating total strength, vacant director positions are excluded [2].",
+     "citations": [
+      2
+     ]
+    }
+   ],
+   "done": {
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     2
+    ],
+    "sentences_sent": 4,
+    "sentences_held": 0,
+    "first_sentence_ms": 1756.3,
+    "total_ms": 1897.1,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "prompt_tokens": 1817,
+    "completion_tokens": 111
+   }
+  },
+  {
+   "question": "Which form does a company file to tell the Registrar that a director has resigned, and how fast?",
+   "sources": {
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "DIR-R2014:r15",
+      "label": "Directors Rules, 2014 (as notified 31 Mar 2014; later amendments not applied) > Rule 15: Notice of resignation of direetor",
+      "text": "The company shall within thirty days from the date of receipt of notice of resignation from a director, intimate the Registrar in Form DIR-12 and post the information on its website, if any.",
+      "citation": "Directors Rules, 2014, Rule 15",
+      "source_url": "https://indiacode.gov.in/items/6e2b4470-b815-4200-9d26-6efc1ef051c0"
+     },
+     {
+      "number": 2,
+      "chunk_id": "DIR-R2014:r16",
+      "label": "Directors Rules, 2014 (as notified 31 Mar 2014; later amendments not applied) > Rule 16: Copy of resignation of director to be forwarded by him",
+      "text": ".Where a director resigns from his office, he shall wttlin a period of thirty days from the date of resignation, forward to the Registrar a copy of his resignation along with reasons for the resignation in Form DIR-11 along with the fee as provided in the Companies (Registration Offices and Few)",
+      "citation": "Directors Rules, 2014, Rule 16",
+      "source_url": "https://indiacode.gov.in/items/6e2b4470-b815-4200-9d26-6efc1ef051c0"
+     },
+     {
+      "number": 3,
+      "chunk_id": "CA2013:s168#1",
+      "label": "Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 168: Resignation of director.",
+      "text": "(1) A director may resign from his office by giving a notice in writing to the company and the Board shall on receipt of such notice take note of the same and the company shall intimate the Registrar in such manner, within such time and in such form as may be prescribed and shall also place the fact of such resignation in the report of directors laid in the immediately following general meeting by the company:\nProvided that a [director may also forward] a copy of his resignation along with detailed reasons for the resignation to the Registrar within thirty days of resignation in such manner as may be prescribed.\n(2) The resignation of a director shall take effect from the date on which the notice is received by the company or the date, if any, specified by the director in the notice, whichever is later:\nProvided that the director who has resigned shall be liable even after his resignation for the offences which occurred during his tenure.",
+      "citation": "Companies Act, 2013, Section 168",
+      "source_url": "https://indiacode.gov.in/items/a6a7bf32-cabe-4b39-883d-b7790eea611b"
+     },
+     {
+      "number": 4,
+      "chunk_id": "DIR-R2014:r14",
+      "label": "Directors Rules, 2014 (as notified 31 Mar 2014; later amendments not applied) > Rule 14: Disqualification of directors under sob",
+      "text": "section (2) of section 164.-\n(1) Every director shall inform to the company concerned about his disqualification under sub-section (2) of section 164, if any, in Form DIR-8 before he is appointed or re-appointed.\n(2) Whenever a company fails to file the financial statements or annual returns, or fails to repay any deposit, interest, dividend, or fails to redeem its debentures, as specified in sub-section (2) of section 164, the company shall Immediately file Form DIR-9, to the Registrar furnishing therein the names and addresses of all the directors of the company during the relevant financial years.\n(3) When a company fails to file the Form DIR-9 within a period of thirty days of the failure that would attract the disqualification under sub-section (2) of section 164, officers of the company specified in clause (60) of section 2 of the Act shall be the officers in default.\n(4) Upon receipt of the Form DIR-9 under sub-rule (2), the Registrar shall immediately register the document and place it in the document file for public inspection.\n(5) Any application for removal of disqualification of directors shall be made in Form DIR-10.",
+      "citation": "Directors Rules, 2014, Rule 14",
+      "source_url": "https://indiacode.gov.in/items/6e2b4470-b815-4200-9d26-6efc1ef051c0"
+     },
+     {
+      "number": 5,
+      "chunk_id": "DIR-R2014:r8",
+      "label": "Directors Rules, 2014 (as notified 31 Mar 2014; later amendments not applied) > Rule 8: Consent to act as director",
+      "text": "Every person who has been appointed to hold the office of a director shall on or before the appointment furnish to the company a consent in writing to act as such in Form DIR-2:\nProvided that the company shall, within thirty days ofthe appointment of a director, file such consent with the Registrar in Form DIR-12 along with the fee as provided in the Companies (Registration Offices and Fees) Rules, 2014.",
+      "citation": "Directors Rules, 2014, Rule 8",
+      "source_url": "https://indiacode.gov.in/items/6e2b4470-b815-4200-9d26-6efc1ef051c0"
+     },
+     {
+      "number": 6,
+      "chunk_id": "CA2013:s140#1",
+      "label": "Companies Act, 2013 > Chapter X: Audit and Auditors > Section 140: Removal, resignation of auditor and giving of special notice.",
+      "text": "(1) The auditor appointed under section 139 may be removed from his office before the expiry of his term only by a special resolution of the company, after obtaining the previous approval of the Central Government in that behalf in the prescribed manner:\nProvided that before taking any action under this sub-section, the auditor concerned shall be given a reasonable opportunity of being heard.\n(2) The auditor who has resigned from the company shall file within a period of thirty days from the date of resignation, a statement in the prescribed form with the company and the Registrar, and in case of companies referred to in sub-section (5) of section 139, the auditor shall also file such statement with the Comptroller and Auditor-General of India, indicating the reasons and other facts as may be relevant with regard to his resignation.",
+      "citation": "Companies Act, 2013, Section 140",
+      "source_url": "https://indiacode.gov.in/items/42852bc1-16ba-4c1a-8818-a452938306e3"
+     }
+    ],
+    "top_rerank_score": 5.273144721984863,
+    "dense": true
+   },
+   "sentences": [
+    {
+     "text": "Under Rule 15 of the Companies (Appointment and Qualification of Directors) Rules, 2014, a company must intimate the Registrar of a director's resignation using Form DIR-12 [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "This notification must be filed within thirty days from the date the company receives the director's notice of resignation [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The company is also required to post this information on its website, if it maintains one [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "These requirements are based on the 2014 text of the Rules as notified, and later amendments are not applied [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "done": {
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 4,
+    "sentences_held": 0,
+    "first_sentence_ms": 1527.0,
+    "total_ms": 1644.5,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "prompt_tokens": 1377,
+    "completion_tokens": 115
+   }
+  },
+  {
+   "question": "Am I personally on the hook if another partner in my LLP does something wrong?",
+   "sources": {
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "LLP2008:s28",
+      "label": "LLP Act, 2008 > Chapter V: Extent and Limitation of Liability of Limited Liability Partnership and Partners > Section 28: Extent of liability of partner.",
+      "text": "(1) A partner is not personally liable, directly or indirectly for an obligation referred to in sub-section (3) of section 27 solely by reason of being a partner of the limited liability partnership.\n(2) The provisions of sub-section (3) of section 27 and sub-section (1) of this section shall not affect the personal liability of a partner for his own wrongful act or omission, but a partner shall not be personally liable for the wrongful act or omission of any other partner of the limited liability partnership.",
+      "citation": "LLP Act, 2008, Section 28",
+      "source_url": "https://indiacode.gov.in/items/0278e980-4f42-4f52-8f2e-37bc8e79ef2c"
+     },
+     {
+      "number": 2,
+      "chunk_id": "LLP2008:s27",
+      "label": "LLP Act, 2008 > Chapter V: Extent and Limitation of Liability of Limited Liability Partnership and Partners > Section 27: Extent of liability of limited liability partnership.",
+      "text": "(1) A limited liability partnership is not bound by anything done by a partner in dealing with a person if--\n(a) the partner in fact has no authority to act for the limited liability partnership in doing a particular act; and\n(b) the person knows that he has no authority or does not know or believe him to be a partner of the limited liability partnership.\n(2) The limited liability partnership is liable if a partner of a limited liability partnership is liable to any person as a result of a wrongful act or omission on his part in the course of the business of the limited liability partnership or with its authority.\n(3) An obligation of the limited liability partnership whether arising in contract or otherwise, shall be solely the obligation of the limited liability partnership.\n(4) The liabilities of the limited liability partnership shall be met out of the property of the limited liability partnership.",
+      "citation": "LLP Act, 2008, Section 27",
+      "source_url": "https://indiacode.gov.in/items/cab79c5a-8608-4d08-835e-842b9ec15e8c"
+     },
+     {
+      "number": 3,
+      "chunk_id": "LLP2008:schIV#14",
+      "label": "LLP Act, 2008 > Schedule IV > CONVERSION FROM UNLISTED PUBLIC COMPANY INTO LIMITED LIABILITY PARTNERSHIP",
+      "text": "(iii) the LLP will be a separate legal entity, liable to the full extent of its assets, with the liability of the partners being limited to their agreed contribution in the LLP which may be of tangible or intangible nature or both tangible and intangible in nature. No partner would be liable on account of the independent or unauthorised actions of other partners or their misconduct. The liabilities of the LLP and partners who are found to have acted with intent to defraud creditors or for any fraudulent purpose shall be unlimited for all or any of the debts or other liabilities of the LLP.\n(iv) every LLP shall have at least two partners and shall also have at least two individuals as Designated Partners, of whom at least one shall be resident in India. The duties and obligations of Designated Partners shall be as provided in the law;",
+      "citation": "LLP Act, 2008, Schedule IV",
+      "source_url": "https://indiacode.gov.in/act/cd2202d9-0e72-408b-8ae3-d86e2dfaf968/sections"
+     },
+     {
+      "number": 4,
+      "chunk_id": "LLP2008:s24#1",
+      "label": "LLP Act, 2008 > Chapter IV: Partners and Their Relations > Section 24: Cessation of partnership interest.",
+      "text": "(1) A person may cease to be a partner of a limited liability partnership in accordance with an agreement with the other partners or, in the absence of agreement with the other partners as to cessation of being a partner, by giving a notice in writing of not less than thirty days to the other partners of his intention to resign as partner.\n(2) A person shall cease to be a partner of a limited liability partnership--\n(a) on his death or dissolution of the limited liability partnership; or\n(b) if he is declared to be of unsound mind by a competent court; or\n(c) if he has applied to be adjudged as an insolvent or declared as an insolvent.",
+      "citation": "LLP Act, 2008, Section 24",
+      "source_url": "https://indiacode.gov.in/items/b467d55a-8e00-4c3d-8ac8-8526b59a95c7"
+     },
+     {
+      "number": 5,
+      "chunk_id": "LLP2008:s6",
+      "label": "LLP Act, 2008 > Chapter II: Nature of Limited Liability Partnership > Section 6: Minimum number of partners.",
+      "text": "(1) Every limited liability partnership shall have at least two partners.\n(2) If at any time the number of partners of a limited liability partnership is reduced below two and the limited liability partnership carries on business for more than six months while the number is so reduced, the person, who is the only partner of the limited liability partnership during the time that it so carries on business after those six months and has the knowledge of the fact that it is carrying on business with him alone, shall be liable personally for the obligations of the limited liability partnership incurred during that period.",
+      "citation": "LLP Act, 2008, Section 6",
+      "source_url": "https://indiacode.gov.in/items/04f05032-1399-4369-a534-4699e6f67e66"
+     },
+     {
+      "number": 6,
+      "chunk_id": "LLP2008:s29",
+      "label": "LLP Act, 2008 > Chapter V: Extent and Limitation of Liability of Limited Liability Partnership and Partners > Section 29: Holding out.",
+      "text": "(1) Any person, who by words spoken or written or by conduct, represents himself, or knowingly permits himself to be represented to be a partner in a limited liability partnership is liable to any person who has on the faith of any such representation given credit to the limited liability partnership, whether the person representing himself or represented to be a partner does or does not know that the representation has reached the person so giving credit:\nProvided that where any credit is received by the limited liability partnership as a result of such representation, the limited liability partnership shall, without prejudice to the liability of the person so representing himself or represented to be a partner, be liable to the extent of credit received by it or any financial benefit derived thereon.\n(2) Where after a partner's death the business is continued in the same limited liability partnership name, the continued use of that name or of the deceased partner's name as a part thereof shall not of itself make his legal representative or his estate liable for any act of the limited liability partnership done after his death.",
+      "citation": "LLP Act, 2008, Section 29",
+      "source_url": "https://indiacode.gov.in/items/8e1c816e-09c3-493b-a5cc-124c3568fa47"
+     }
+    ],
+    "top_rerank_score": 1.3022950887680054,
+    "dense": true
+   },
+   "sentences": [
+    {
+     "text": "No, you are not personally liable for the wrongful act or omission of any other partner in the limited liability partnership [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Section 28(2) of the LLP Act, 2008 explicitly states that a partner shall not be personally liable for the wrongful act or omission of any other partner [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "However, you remain personally liable for your own wrongful acts or omissions [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "Additionally, Schedule IV confirms that no partner would be liable on account of the independent or unauthorised actions of other partners or their misconduct [3].",
+     "citations": [
+      3
+     ]
+    }
+   ],
+   "done": {
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     3
+    ],
+    "sentences_sent": 4,
+    "sentences_held": 0,
+    "first_sentence_ms": 1603.0,
+    "total_ms": 1767.0,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "prompt_tokens": 1458,
+    "completion_tokens": 113
+   }
+  },
+  {
+   "question": "Which companies have to set up a corporate social responsibility committee?",
+   "sources": {
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "CA2013:s135#1",
+      "label": "Companies Act, 2013 > Chapter IX: Accounts of Companies > Section 135: Corporate Social Responsibility",
+      "text": "(1) Every company having net worth of rupees five hundred crore or more, or turnover of rupees one thousand crore or more or a net profit of rupees five crore or more during [the immediately preceding financial year] shall constitute a Corporate Social Responsibility Committee of the Board consisting of three or more directors, out of which at least one director shall be an independent director:\n[Provided that where a company is not required to appoint an independent director under sub-section (4) of section 149, it shall have in its Corporate Social Responsibility Committee two or more directors.]\n(2) The Board's report under sub-section (3) of section 134 shall disclose the composition of the Corporate Social Responsibility Committee.\n(3) The Corporate Social Responsibility Committee shall,--\n(a) formulate and recommend to the Board, a Corporate Social Responsibility Policy which shall indicate the activities to be undertaken by the company [in areas or subject, specified in Schedule VII];\n(b) recommend the amount of expenditure to be incurred on the activities referred to in clause (a); and\n(c) monitor the Corporate Social Responsibility Policy of the company from time to time.",
+      "citation": "Companies Act, 2013, Section 135",
+      "source_url": "https://indiacode.gov.in/items/844b5729-0925-4d9c-a9ea-8ba9e43b83b7"
+     },
+     {
+      "number": 2,
+      "chunk_id": "CA2013:s135#2",
+      "label": "Companies Act, 2013 > Chapter IX: Accounts of Companies > Section 135: Corporate Social Responsibility",
+      "text": "(4) The Board of every company referred to in sub-section (1) shall,--\n(a) after taking into account the recommendations made by the Corporate Social Responsibility Committee, approve the Corporate Social Responsibility Policy for the company and disclose contents of such Policy in its report and also place it on the company's website, if any, in such manner as may be prescribed; and\n(b) ensure that the activities as are included in Corporate Social Responsibility Policy of the company are undertaken by the company.",
+      "citation": "Companies Act, 2013, Section 135",
+      "source_url": "https://indiacode.gov.in/items/844b5729-0925-4d9c-a9ea-8ba9e43b83b7"
+     },
+     {
+      "number": 3,
+      "chunk_id": "CA2013:schVII#8",
+      "label": "Companies Act, 2013 > Schedule VII",
+      "text": "(b) Corporate Social Responsibility (CSR) Committee of the Board proposed in addition to other Committees of the Board viz Audit Committee, Nomination and Remuneration and Stakeholders Relationship Committee. These committees shall have IDs/non-executive directors to bring more independence in Board functioning and for protection of interests of minority shareholders.\n(c) Definition of “promoter” also included along with his liability in certain cases.\n(d) Provisions in respect of vigil mechanism (whistle blowing) proposed to enable a company to evolve a process to encourage ethical corporate behaviour, while rewarding employees for their integrity and for providing valuable information to the management on deviant practices. \\\n(e) The Central Government has been empowered to prescribe restrictions in respect of layers of subsidiaries for any class or classes of companies.\n(f) New provisions suggested for allowing re-opening of accounts in certain cases with due safeguards.\n(iv) Additional Disclosure Norms:",
+      "citation": "Companies Act, 2013, Schedule VII",
+      "source_url": "https://indiacode.gov.in/act/f5bbbf6b-4247-400f-80fa-38c605132a8f/sections"
+     },
+     {
+      "number": 4,
+      "chunk_id": "CA2013:s135#7",
+      "label": "Companies Act, 2013 > Chapter IX: Accounts of Companies > Section 135: Corporate Social Responsibility",
+      "text": "[(9) Where the amount to be spent by a company under sub-section (5) does not exceed fifty lakh rupees, the requirement under sub-section (1) for constitution of the Corporate Social Responsibility Committee shall not be applicable and the functions of such Committee provided under this section shall, in such cases, be discharged by the Board of Directors of such company.]",
+      "citation": "Companies Act, 2013, Section 135",
+      "source_url": "https://indiacode.gov.in/items/844b5729-0925-4d9c-a9ea-8ba9e43b83b7"
+     },
+     {
+      "number": 5,
+      "chunk_id": "CA2013:schVII#1",
+      "label": "Companies Act, 2013 > Schedule VII",
+      "text": "(See section 135) Activities which may be included by companies in their Corporate Social Responsibility Policies Activities relating to:—\n[(i) eradicating hunger, poverty and malnutrition, [promoting health care including preventive health] and sanitation [Including contribution to the Swatch Bharat Kosh set-up by the Central Government for the promotion of sanitation] and making available safe drinking water;\n(ii) promoting education, including special education and employment enhancing vocation skills especially among children, women, elderly, and the differently abled and livelihood enhancement projects;\n(ii) promoting gender equality, empowering women, setting up homes and hostels for women and orphans; setting up old age homes, day care centres and such other facilities for senior citizens and measures for reducing inequalities faced by socially and economically backward groups;",
+      "citation": "Companies Act, 2013, Schedule VII",
+      "source_url": "https://indiacode.gov.in/act/f5bbbf6b-4247-400f-80fa-38c605132a8f/sections"
+     },
+     {
+      "number": 6,
+      "chunk_id": "CA2013:s135#4",
+      "label": "Companies Act, 2013 > Chapter IX: Accounts of Companies > Section 135: Corporate Social Responsibility",
+      "text": "(5) The Board of every company referred to in sub-section (1), shall ensure that the company spends, in every financial year, at least two per cent. of the average net profits of the company made during the three immediately preceding financial years, [or where the company has not completed the period of three financial years since its incorporation, during such immediately preceding financial years] in pursuance of its Corporate Social Responsibility Policy:\n[Provided also that if the company spends an amount in excess of the requirements provided under this sub-section, such company may set off such excess amount against the requirement to spend under this sub-section for such number of succeeding financial years and in such manner, as may be prescribed.]\n[Explanation.--For the purposes of this section \"net profit\" shall not include such sums as may be prescribed, and shall be calculated in accordance with the provisions of section 198.]",
+      "citation": "Companies Act, 2013, Section 135",
+      "source_url": "https://indiacode.gov.in/items/844b5729-0925-4d9c-a9ea-8ba9e43b83b7"
+     },
+     {
+      "number": 7,
+      "chunk_id": "CA2013:s149#2",
+      "label": "Companies Act, 2013 > Chapter XI: Appointment and Qualifications of Directors > Section 149: Company to have Board of Directors",
+      "text": "(4) Every listed public company shall have at least one-third of the total number of directors as independent directors and the Central Government may prescribe the minimum number of independent directors in case of any class or classes of public companies.\nExplanation.-- For the purposes of this sub-section, any fraction contained in such one-third number shall be rounded off as one.\n(5) Every company existing on or before the date of commencement of this Act shall, within one year from such commencement or from the date of notification of the rules in this regard as may be applicable, comply with the requirements of the provisions of sub-section (4).",
+      "citation": "Companies Act, 2013, Section 149",
+      "source_url": "https://indiacode.gov.in/items/55edce91-640d-4de6-9124-7862d769011b"
+     },
+     {
+      "number": 8,
+      "chunk_id": "CA2013:s134#2",
+      "label": "Companies Act, 2013 > Chapter IX: Accounts of Companies > Section 134: Financial statement, Board‘s report, etc.",
+      "text": "(3) There shall be attached to statements laid before a company in general meeting, a report by its Board of Directors, which shall include--\n[(a) the web address, if any, where annual return referred to in sub-section (3) of section 92 has been placed;]\n(b) number of meetings of the Board;\n(c) Directors Responsibility Statement;\n[(ca) details in respect of frauds reported by auditors under sub-section (12) of section 143 other than those which are reportable to the Central Government;]\n(d) a statement on declaration given by independent directors under sub-section (6) of section 149;\n(e) in case of a company covered under sub-section (1) of section 178, companys policy on directors appointment and remuneration including criteria for determining qualifications, positive attributes, independence of a director and other matters provided under sub-section (3) of section 178;\n(f) explanations or comments by the Board on every qualification, reservation or adverse remark or disclaimer made--\n(i) by the auditor in his report; and\n(ii) by the company secretary in practice in his secretarial audit report;\n(g) particulars of loans, guarantees or investments under section 186;",
+      "citation": "Companies Act, 2013, Section 134",
+      "source_url": "https://indiacode.gov.in/items/ec5eb20c-0034-41da-93d5-05ea77cc4e8c"
+     }
+    ],
+    "top_rerank_score": 4.896905899047852,
+    "dense": true
+   },
+   "sentences": [
+    {
+     "text": "Under Section 135(1) of the Companies Act, 2013, a company must constitute a Corporate Social Responsibility Committee if it has a net worth of five hundred crore rupees or more, a turnover of one thousand crore rupees or more, or a net profit of five crore rupees or more during the immediately preceding financial year [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "The committee must consist of three or more directors, including at least one independent director, unless the company is not required to appoint an independent director under Section 149(4), in which case it must have two or more directors [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "However, if the amount the company is required to spend under Section 135(5) does not exceed fifty lakh rupees, the requirement to constitute the committee does not apply, and the Board of Directors discharges these functions instead [4].",
+     "citations": [
+      4
+     ]
+    }
+   ],
+   "done": {
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1,
+     4
+    ],
+    "sentences_sent": 3,
+    "sentences_held": 0,
+    "first_sentence_ms": 1672.0,
+    "total_ms": 1864.5,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "prompt_tokens": 1867,
+    "completion_tokens": 177
+   }
+  },
+  {
+   "question": "How many days after the AGM does a company have to file its annual return?",
+   "sources": {
+    "passages": [
+     {
+      "number": 1,
+      "chunk_id": "CA2013:s92#3",
+      "label": "Companies Act, 2013 > Chapter VII: Management and Administration > Section 92: Annual return.",
+      "text": "(2) [The annual return, filed by a listed company or, by a company having such paid-up capital or turnover as may be prescribed shall be certified by a company secretary in practice in the prescribed form, stating that the annual return discloses the facts correctly and adequately and that the company has complied with all the provisions of this Act.\n(3) An extract of the annual return in such form as may be prescribed shall form part of the Board's report.\n(4) Every company shall file with the Registrar a copy of the annual return, within sixty days from the date on which the annual general meeting is held or where no annual general meeting is held in any year within sixty days from the date on which the annual general meeting should have been held together with the statement specifying the reasons for not holding the annual general meeting, with such fees or additional fees as may be prescribed, ***.",
+      "citation": "Companies Act, 2013, Section 92",
+      "source_url": "https://indiacode.gov.in/items/63ce393f-5f51-409f-9def-908d3e5653fe"
+     },
+     {
+      "number": 2,
+      "chunk_id": "LLP2008:s35",
+      "label": "LLP Act, 2008 > Chapter VII: Financial Disclosures > Section 35: Annual return.",
+      "text": "(1) Every limited liability partnership shall file an annual return duly authenticated with the Registrar within sixty days of closure of its financial year in such form and manner and accompanied by such fee as may be prescribed.\n[(2) If any limited liability partnership fails to file its annual return under sub-section (1) before the expiry of the period specified therein, such limited liability partnership and its designated partners shall be liable to a penalty of one hundred rupees for each day during which such failure continues, subject to a maximum of one lakh rupees for the limited liability partnership and fifty thousand rupees for designated partners.]",
+      "citation": "LLP Act, 2008, Section 35",
+      "source_url": "https://indiacode.gov.in/items/6c66e5f8-4669-45bb-9508-f9f6f3e755fe"
+     },
+     {
+      "number": 3,
+      "chunk_id": "CA2013:s378ZA#6",
+      "label": "Companies Act, 2013 > Chapter XXIA: Producer Companies > Section 378ZA: Annual general meetings.",
+      "text": "(10) The proceedings of every annual general meeting alongwith the report of the Board of Directors, the audited balance-sheet and the profit and loss account shall be filed with the Registrar within sixty days of the date on which the annual general meeting is held, with an annual return alongwith the filing fees as applicable under the Act.\n(11) In the case where a Producer Company is formed by Producer Institutions, such Institutions shall be represented in the general body through the Chairman or the Chief Executive thereof who shall be competent to act on its behalf:\nProvided that a Producer Institution shall not be represented if such Institution is in default or failure referred to in clauses (d) to (f) of sub-section (1) of section 378Q.]",
+      "citation": "Companies Act, 2013, Section 378ZA",
+      "source_url": "https://indiacode.gov.in/items/506770b0-ac46-4ed2-b6a5-4c0799dfddc7"
+     },
+     {
+      "number": 4,
+      "chunk_id": "CA2013:s92#4",
+      "label": "Companies Act, 2013 > Chapter VII: Management and Administration > Section 92: Annual return.",
+      "text": "[(5) If any company fails to file its annual return under sub-section (4), before the expiry of the period specified therein, such company and its every officer who is in default shall be liable to a penalty of [ten thousand rupees] and in case of continuing failure, with a further penalty of one hundred rupees for each day after the first during which such failure continues, subject to a maximum of [two lakh rupees in case of a company and fifty thousand rupees in case of an officer who is an default].]\n(6) If a company secretary in practice certifies the annual return otherwise than in conformity with the requirements of this section or the rules made thereunder, he shall be [liable to a penalty of two lakh rupees].",
+      "citation": "Companies Act, 2013, Section 92",
+      "source_url": "https://indiacode.gov.in/items/63ce393f-5f51-409f-9def-908d3e5653fe"
+     },
+     {
+      "number": 5,
+      "chunk_id": "CA2013:s68#7",
+      "label": "Companies Act, 2013 > Chapter IV: Share Capital and Debentures > Section 68: Power of company to purchase its own securities.",
+      "text": "(10) A company shall, after the completion of the buy-back under this section, file with the Registrar and the Securities and Exchange Board a return containing such particulars relating to the buy-back within thirty days of such completion, as may be prescribed:\nProvided that no return shall be filed with the Securities and Exchange Board by a company whose shares are not listed on any recognised stock exchange.",
+      "citation": "Companies Act, 2013, Section 68",
+      "source_url": "https://indiacode.gov.in/items/1a7696b3-d9e6-45ac-bbb7-67c626781b8b"
+     },
+     {
+      "number": 6,
+      "chunk_id": "CA2013:s137#1",
+      "label": "Companies Act, 2013 > Chapter IX: Accounts of Companies > Section 137: Copy of financial statement to be filed with Registrar",
+      "text": "(1) A copy of the financial statements, including consolidated financial statement, if any, along with all the documents which are required to be or attached to such financial statements under this Act, duly adopted at the annual general meeting of the company, shall be filed with the Registrar within thirty days of the date of annual general meeting in such manner, with such fees or additional fees as may be prescribed ***:\nProvided that where the financial statements under sub-section (1) are not adopted at annual general meeting or adjourned annual general meeting, such unadopted financial statements along with the required documents under sub-section (1) shall be filed with the Registrar within thirty days of the date of annual general meeting and the Registrar shall take them in his records as provisional till the financial statements are filed with him after their adoption in the adjourned annual general meeting for that purpose:",
+      "citation": "Companies Act, 2013, Section 137",
+      "source_url": "https://indiacode.gov.in/items/7d916706-e74b-4300-a269-01aec80df66c"
+     },
+     {
+      "number": 7,
+      "chunk_id": "CA2013:s378Q#1",
+      "label": "Companies Act, 2013 > Chapter XXIA: Producer Companies > Section 378Q: Vacation of office by directors.",
+      "text": "[(1) The office of the director of a Producer Company shall become vacant if,--\n(a) he is convicted by a court of any offence involving moral turpitude and sentenced in respect thereof to imprisonment for not less than six months;\n(b) the Producer Company, in which he is a director, has made a default in repayment of any advances or loans taken from any company or institution or any other person and such default continues for ninety days;\n(c) he has made a default in repayment of any advances or loans taken from the Producer Company in which he is a director;\n(d) the Producer Company, in which he is a director--\n(i) has not filed the annual accounts and annual return for any continuous three financial years; or\n(ii) has failed to, repay its deposit or withheld price or patronage bonus or interest thereon on due date, or pay dividend and such failure continues for one year or more;\n(e) default is made in holding election for the office of director, in the Producer Company in which he is a director, in accordance with the provisions of this Act and articles;",
+      "citation": "Companies Act, 2013, Section 378Q",
+      "source_url": "https://indiacode.gov.in/items/1b3bd141-e611-4282-9417-15b7f21887ec"
+     }
+    ],
+    "top_rerank_score": 4.546849250793457,
+    "dense": true
+   },
+   "sentences": [
+    {
+     "text": "Under Section 92(4) of the Companies Act, 2013, every company must file its annual return with the Registrar within sixty days from the date the annual general meeting is held [1].",
+     "citations": [
+      1
+     ]
+    },
+    {
+     "text": "If no annual general meeting is held in a year, the filing deadline is sixty days from the date the meeting should have been held [1].",
+     "citations": [
+      1
+     ]
+    }
+   ],
+   "done": {
+    "abstained": false,
+    "abstain_reason": null,
+    "citations": [
+     1
+    ],
+    "sentences_sent": 2,
+    "sentences_held": 0,
+    "first_sentence_ms": 1780.5,
+    "total_ms": 1840.5,
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "prompt_tokens": 1638,
+    "completion_tokens": 74
+   }
+  }
+ ]
+}
