@@ -58,6 +58,10 @@ class EmbeddingCache:
                 for text, vec in json.loads(path.read_text(encoding="utf-8")).items():
                     self.seed[normalise(text)] = np.asarray(vec, dtype=np.float32)
 
+    def cached(self, question: str) -> bool:
+        key = normalise(question)
+        return QueryCache.key(question) in self.hashed or key in self.seed or key in self.lru
+
     async def embed(self, question: str) -> Vector | None:
         """None when no embedding is available (quota spent, provider down)."""
         key = normalise(question)

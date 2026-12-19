@@ -63,6 +63,10 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+      - name: Playwright smoke + axe accessibility (mocked API)
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm e2e
 
   memory:
     name: memory (container, 512 MB, 10 concurrent)

@@ -1,0 +1,11 @@
+{
+  "note": "Example questions on the landing page. They come from the golden set, so their query embeddings are in eval/cache and never use the daily embedding quota (ADR 0003).",
+  "questions": [
+    "In how many companies can one person be a director at the same time?",
+    "What is the quorum for a Board meeting under section 174?",
+    "Which form does a company file to tell the Registrar that a director has resigned, and how fast?",
+    "Am I personally on the hook if another partner in my LLP does something wrong?",
+    "Which companies have to set up a corporate social responsibility committee?",
+    "How many days after the AGM does a company have to file its annual return?"
+  ]
+}

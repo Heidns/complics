@@ -31,3 +31,9 @@ Stay on the free tier.
 - Revisit if traffic grows: enabling billing is a settings change, no code change.
 - The corpus is embedded offline over two days of quota (`embed` resumes and fails fast
   on the daily limit).
+
+## Past the cap (decided 2026-12-19)
+The owner chose the busy message: `EMBED_CAP_POLICY=busy` (default) answers "busy, try
+again tomorrow" for new questions once the daily quota is spent; cached and example
+questions keep working. `EMBED_CAP_POLICY=bm25` (answer from exact + BM25 only,
+Recall@10 0.965 vs 1.000) stays available behind the flag but is not used.

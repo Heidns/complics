@@ -148,7 +148,8 @@ class Answerer:
         for i, cid in enumerate(chosen, start=1):
             c = store.by_id[cid]
             text = c.text if len(c.text) <= PASSAGE_CHARS else c.text[:PASSAGE_CHARS] + " ..."
-            out.append(Passage(i, cid, c.heading, text))
+            citation, url = store.node_meta.get(c.section_id, (c.heading.split(" > ")[-1], ""))
+            out.append(Passage(i, cid, c.heading, text, citation, url))
         return out
 
     @staticmethod
