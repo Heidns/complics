@@ -1,9 +1,12 @@
 """Memory test: 10 concurrent questions against the container, then read peak memory.
 
 Usage: python scripts/memtest.py <container-name> [base-url]
-Fails (exit 1) if the container's peak memory exceeds 400 MB. The container runs with
-LLM_PROVIDERS=fake, so this measures our process (index, embeddings, reranker, server),
-not the remote LLM.
+The container runs under a hard 512 MB limit (an OOM kill fails the requests). This
+script fails (exit 1) if the server process's peak resident memory (VmHWM of PID 1)
+exceeds 400 MB. It also prints the cgroup's memory.peak, which additionally counts
+reclaimable page cache (the image files read from disk) and so varies by runner:
+333-417 MB across the first five CI runs while the process itself was ~250 MB.
+LLM_PROVIDERS=fake, so this measures our process, not the remote LLM.
 """
 
 from __future__ import annotations
@@ -53,16 +56,26 @@ def main() -> int:
             for status, seconds in pool.map(lambda q: post(base, q), batch):
                 assert status == 200, status
                 latencies.append(seconds)
-    peak = subprocess.run(
-        ["docker", "exec", container, "cat", "/sys/fs/cgroup/memory.peak"],
-        capture_output=True, text=True, check=True,
-    ).stdout.strip()
-    peak_mb = int(peak) / 2**20
+    def read(path: str) -> str:
+        return subprocess.run(
+            ["docker", "exec", container, "cat", path], capture_output=True, text=True, check=True
+        ).stdout
+
+    status = dict(
+        line.split(":", 1) for line in read("/proc/1/status").splitlines() if ":" in line
+    )
+    hwm_mb = int(status["VmHWM"].split()[0]) / 1024
+    rss_mb = int(status["VmRSS"].split()[0]) / 1024
+    cgroup_peak_mb = int(read("/sys/fs/cgroup/memory.peak")) / 2**20
+    stat = dict(line.split() for line in read("/sys/fs/cgroup/memory.stat").splitlines())
     latencies.sort()
-    print(f"requests: {len(latencies)} at concurrency {CONCURRENCY}")
+    print(f"requests: {len(latencies)} at concurrency {CONCURRENCY}, all 200")
     print(f"latency p50 {latencies[len(latencies) // 2]:.2f}s, "
           f"p95 {latencies[int(0.95 * (len(latencies) - 1))]:.2f}s")
-    print(f"peak memory: {peak_mb:.0f} MB (limit {LIMIT_MB} MB)")
+    print(f"server process peak RSS (VmHWM): {hwm_mb:.0f} MB (limit {LIMIT_MB} MB); now {rss_mb:.0f} MB")
+    print(f"cgroup memory.peak incl. page cache: {cgroup_peak_mb:.0f} MB (hard limit 512 MB); "
+          f"now anon {int(stat['anon']) / 2**20:.0f} MB, file cache {int(stat['file']) / 2**20:.0f} MB")
+    peak_mb = hwm_mb
     return 0 if peak_mb <= LIMIT_MB else 1
 
 
