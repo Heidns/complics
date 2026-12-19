@@ -1,18 +1,18 @@
 {
-  "rerank_threshold": -5.03,
+  "rerank_threshold": -4.84,
   "max_held_share": 0.5,
-  "tuned_on": "eval/results/retrieval-ollama-nomic-embed-text.json (exact+bm25+dense+rerank)",
+  "tuned_on": "eval/results/retrieval-gemini-gemini-embedding-001-768.json (exact+bm25+dense+rerank)",
   "rule": "lowest answerable top rerank score minus 0.3",
-  "lowest_answerable": -4.727,
+  "lowest_answerable": -4.543,
   "out_of_scope_caught_by_gate1": [
     "O01",
     "O02",
     "O04",
-    "O05"
+    "O05",
+    "O07"
   ],
   "out_of_scope_passed_to_llm": [
     "O03",
-    "O06",
-    "O07"
+    "O06"
   ]
 }

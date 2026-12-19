@@ -89,7 +89,7 @@ jobs:
         # since CI has no API keys. The reranker is the real int8 cross-encoder.
         run: |
           docker run -d --name api --memory 512m --memory-swap 512m -p 8000:8000 \
-            -e LLM_PROVIDERS=fake -e EMBEDDER=none -e EMBEDDINGS_NAME=ollama:nomic-embed-text \
+            -e LLM_PROVIDERS=fake -e EMBEDDER=none -e EMBEDDINGS_NAME=gemini:gemini-embedding-001@768 \
             -e RATE_PER_MIN=10000 -e RATE_BURST=10000 complics-api:ci
       - uses: actions/setup-python@v5
         with:
