@@ -142,4 +142,5 @@ cd apps/web && pnpm e2e   # Playwright smoke + axe (mocked API)
 
 ## Deploy
 Render (API) and Cloudflare Pages (web), both on free plans. See
-[docs/deploy.md](docs/deploy.md).
+[docs/deploy.md](docs/deploy.md) and the step-by-step
+[accounts checklist](docs/accounts-checklist.md).
