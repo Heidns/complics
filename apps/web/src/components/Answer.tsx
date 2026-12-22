@@ -47,6 +47,7 @@ export function Answer({ turn, onCite, onShowSources }: Props) {
   const passages = sources?.passages ?? [];
   const byNumber = new Map(passages.map((p) => [p.number, p]));
   const withSources = showsSources(turn);
+  const uncited = uncitedSections(turn);
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -168,9 +169,10 @@ export function Answer({ turn, onCite, onShowSources }: Props) {
             {sources && !sources.dense && done?.abstain_reason !== "busy" && (
               <p className="text-xs text-dim">Reduced mode: answered with keyword search only.</p>
             )}
-            {withSources && done && uncitedSections(turn).length > 0 && (
-              <p className="text-xs text-dim">
-                <span>Also retrieved, not used in this answer:</span> {uncitedSections(turn).join("; ")}
+            {done && !done.abstained && withSources && uncited.length > 0 && (
+              <p className="text-xs leading-relaxed text-dim">
+                <span className="font-medium text-muted">Also retrieved, not used in this answer:</span>{" "}
+                {uncited.join("; ")}. Check them if your situation may fall under them.
               </p>
             )}
           </div>
