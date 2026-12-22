@@ -1,14 +1,105 @@
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/dm-serif-display/400.css";
+@import "@fontsource/dm-serif-display/400-italic.css";
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Design tokens. Light values here, dark values under .dark below. Text colours are
+   chosen to meet WCAG AA contrast on their backgrounds (the e2e axe check). */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-passage: Georgia, "Times New Roman", serif;
+
+  --color-page: #f8fafb;
+  --color-surface: #ffffff;
+  --color-sunken: #f1f5f9;
+  --color-line: rgb(148 163 184 / 0.22);
+  --color-line-strong: rgb(148 163 184 / 0.35);
+
+  --color-ink: #0f172a;
+  --color-ink-2: #1e293b;
+  --color-body: #334155;
+  --color-muted: #475569;
+  --color-dim: #556378;
+
+  --color-accent: #036b50;
+  --color-accent-fill: #047857;
+  --color-accent-fill-hover: #065f46;
+  --color-sky: #0369a1;
+  --color-violet: #6d28d9;
+  --color-warn: #b45309;
+  --color-danger: #b91c1c;
+
+  --animate-fade-up: fade-up 0.6s ease both;
+  --animate-fade-in: fade-in 0.25s ease both;
+}
+
+.dark {
+  --color-page: #060d1a;
+  --color-surface: #0d1628;
+  --color-sunken: #09101f;
+  --color-line: rgb(148 163 184 / 0.12);
+  --color-line-strong: rgb(148 163 184 / 0.2);
+
+  --color-ink: #f8fafc;
+  --color-ink-2: #f1f5f9;
+  --color-body: #cbd5e1;
+  --color-muted: #a3b1c4;
+  --color-dim: #8a97ab;
+
+  --color-accent: #34d399;
+  --color-accent-fill: #047857;
+  --color-accent-fill-hover: #059669;
+  --color-sky: #7dd3fc;
+  --color-violet: #c4b5fd;
+  --color-warn: #fcd34d;
+  --color-danger: #fca5a5;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 html {
-  background: var(--color-white);
+  background: var(--color-page);
+  color: var(--color-body);
 }
-html.dark {
-  background: var(--color-slate-950);
+
+.brand-gradient {
+  background-image: linear-gradient(135deg, #10b981, #0ea5e9);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
 }

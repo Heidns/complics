@@ -31,6 +31,10 @@ function sse(events: [string, unknown][]): string {
   return events.map(([e, d]) => `event: ${e}\ndata: ${JSON.stringify(d)}\n\n`).join("");
 }
 
+async function openWorkspace(page: Page) {
+  await page.getByRole("button", { name: /Open the workspace/ }).first().click();
+}
+
 async function mockApi(page: Page, stream: string) {
   await page.route("**/api/health", (r) => r.fulfill({ json: { status: "ok", version: "e2e" } }));
   await page.route("**/api/stats", (r) => r.fulfill({ json: stats }));
@@ -52,6 +56,7 @@ test("landing → typed question → streamed cited answer → expand the source
   await page.goto("/");
   await expect(page.getByText("1 Sept 2026")).toBeVisible();
   await expect(page.getByText("Not legal advice.")).toBeVisible();
+  await openWorkspace(page);
   await page.getByLabel("Your question").fill("How many directorships can one person hold?");
   await page.getByRole("button", { name: "Ask" }).click();
   await expect(page.getByText("One person can be a director of at most twenty companies.")).toBeVisible();
@@ -72,6 +77,7 @@ test("busy state when the daily limit is spent", async ({ page }) => {
     ]),
   );
   await page.goto("/");
+  await openWorkspace(page);
   await page.getByLabel("Your question").fill("A brand new question about charges");
   await page.getByRole("button", { name: "Ask" }).click();
   await expect(page.getByText(/today's free limit/)).toBeVisible();
@@ -79,7 +85,8 @@ test("busy state when the daily limit is spent", async ({ page }) => {
 
 for (const colorScheme of ["light", "dark"] as const) {
   test(`no accessibility violations in the answered chat (${colorScheme})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme });
+    // Reduced motion: axe must see final colours, not text mid fade-in.
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await mockApi(
       page,
       sse([
@@ -89,6 +96,9 @@ for (const colorScheme of ["light", "dark"] as const) {
       ]),
     );
     await page.goto("/");
+    const landing = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+    expect(landing.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+    await openWorkspace(page);
     await page.getByLabel("Your question").fill("How many directorships can one person hold?");
     await page.getByRole("button", { name: "Ask" }).click();
     await page.getByRole("button", { name: /^Source 1:/ }).click();
@@ -112,6 +122,7 @@ test("saved example answers work while the API is asleep, under the production C
   });
   await page.goto("/");
   await expect(page.getByText(/Waking the server/)).toBeVisible();
+  await openWorkspace(page);
   await page.getByRole("button", { name: example }).click();
   await expect(page.getByText(/Saved answer from the evaluation run/)).toBeVisible();
   await expect(page.getByRole("button", { name: /^Source 1:/ }).first()).toBeVisible();

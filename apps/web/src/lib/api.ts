@@ -35,6 +35,8 @@ export interface DoneEvent {
   citations: number[];
   sentences_sent: number;
   sentences_held: number;
+  /** Of those, held because they stated a number their cited passage does not. */
+  sentences_held_numbers?: number;
   first_sentence_ms: number | null;
   total_ms: number;
   provider: string | null;
