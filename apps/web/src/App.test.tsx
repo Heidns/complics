@@ -21,6 +21,12 @@ function mockApi(stream: () => Response) {
   return calls;
 }
 
+async function openWorkspace() {
+  const [button] = screen.getAllByRole("button", { name: /Open the workspace/ });
+  if (!button) throw new Error("no Open the workspace button");
+  await userEvent.click(button);
+}
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });
@@ -32,9 +38,10 @@ describe("App", () => {
     expect(await screen.findByText("1 Sept 2026")).toBeInTheDocument();
     expect(screen.getByText("Directors Rules, 2014: 31 Mar 2014 text")).toBeInTheDocument();
     expect(screen.getByText("4,955")).toBeInTheDocument();
-    expect(await screen.findByRole("button", { name: examples[0] })).toBeInTheDocument();
     expect(screen.getByText(/Not legal advice/)).toBeInTheDocument();
     expect(screen.getByText(/third-party AI services/)).toBeInTheDocument();
+    await openWorkspace();
+    expect(await screen.findByRole("button", { name: examples[0] })).toBeInTheDocument();
   });
 
   it("streams an answer for an example question and sends the tab's session id", async () => {
@@ -46,9 +53,13 @@ describe("App", () => {
       ]),
     );
     render(<App />);
+    await openWorkspace();
     await userEvent.click(await screen.findByRole("button", { name: examples[0] }));
     expect(await screen.findByText(/at most twenty companies\./)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Source 1/ })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /Source 1/ }));
+    const pane = screen.getByRole("complementary", { name: "Sources" });
+    expect(pane).toHaveTextContent(/more than twenty companies/);
+    expect(screen.getByRole("link", { name: /official text on India Code/ })).toBeInTheDocument();
     const body = JSON.parse(calls.find((c) => c.url.endsWith("/query/stream"))?.body ?? "{}") as {
       session_id?: string;
     };
@@ -60,9 +71,40 @@ describe("App", () => {
       () => new Response(JSON.stringify({ detail: "slow" }), { status: 429, headers: { "Retry-After": "12" } }),
     );
     render(<App />);
+    await openWorkspace();
     await waitFor(() => expect(screen.getByRole("button", { name: examples[0] })).toBeEnabled());
     await userEvent.type(screen.getByLabelText("Your question"), "What is a small company?{Enter}");
     expect(await screen.findByRole("alert")).toHaveTextContent("wait 12 seconds");
+  });
+
+  it("on a wide screen, opens the sources pane for a cited answer but never for an abstention", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("min-width"), media: query }));
+    let abstain = true;
+    mockApi(() =>
+      abstain
+        ? sseResponse([
+            ["sources", sources],
+            ["done", done({ abstained: true, abstain_reason: "low_retrieval_score", citations: [] })],
+          ])
+        : sseResponse([
+            ["sources", sources],
+            ["sentence", { text: "At most twenty companies [1].", citations: [1] }],
+            ["done", done()],
+          ]),
+    );
+    render(<App />);
+    await openWorkspace();
+    const box = await screen.findByLabelText("Your question");
+    await waitFor(() => expect(screen.getByRole("button", { name: examples[0] })).toBeEnabled());
+    await userEvent.type(box, "an unrelated question{Enter}");
+    expect(await screen.findByText(/so I won't guess/)).toBeInTheDocument();
+    expect(screen.queryByRole("complementary", { name: "Sources" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /View \d+ sources/ })).not.toBeInTheDocument();
+
+    abstain = false;
+    await waitFor(() => expect(box).toBeEnabled());
+    await userEvent.type(box, "How many directorships?{Enter}");
+    expect(await screen.findByRole("complementary", { name: "Sources" })).toBeInTheDocument();
   });
 
   it("toggles the theme", async () => {
@@ -98,8 +140,10 @@ describe("App with the API asleep", () => {
     );
     render(<App />);
     expect(await screen.findByText("1 Sept 2026")).toBeInTheDocument();
+    expect(screen.getByText(/At most twenty companies\./)).toBeInTheDocument(); // the preview card
+    await openWorkspace();
     await userEvent.click(await screen.findByRole("button", { name: examples[0] }));
-    expect(screen.getByText(/At most twenty companies\./)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: examples[0] })).toBeInTheDocument();
     expect(screen.getByText(/Saved answer from the evaluation run/)).toBeInTheDocument();
     expect(urls.some((u) => u.endsWith("/query/stream"))).toBe(false);
   });

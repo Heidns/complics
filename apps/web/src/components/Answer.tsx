@@ -1,7 +1,9 @@
+import { CheckCheck, ChevronRight, Copy, FileText, MessageSquare, Scale, Shield } from "lucide-react";
+import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import rehypeSanitize from "rehype-sanitize";
 import type { AbstainReason, DoneEvent, SentenceEvent, SourcesEvent } from "../lib/api.ts";
-import { CitationCard } from "./CitationCard.tsx";
+import { answerAsText, paragraphs, showsSources, uncitedSections } from "../lib/turn.ts";
 
 export interface TurnState {
   id: string;
@@ -33,116 +35,186 @@ function stripMarkers(text: string): string {
 
 interface Props {
   turn: TurnState;
-  onOpen: (turnId: string, n: number | null) => void;
+  /** A citation chip was pressed: open passage n of this turn in the sources pane. */
+  onCite: (n: number) => void;
+  /** Show this turn's passages in the sources pane. */
+  onShowSources: () => void;
 }
 
-export function Answer({ turn, onOpen }: Props) {
+export function Answer({ turn, onCite, onShowSources }: Props) {
   const { done, sources } = turn;
   const streaming = !done && !turn.error;
-  const cited = new Set(turn.sentences.flatMap((s) => s.citations));
   const passages = sources?.passages ?? [];
   const byNumber = new Map(passages.map((p) => [p.number, p]));
+  const withSources = showsSources(turn);
+  const uncited = uncitedSections(turn);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
+  function copy() {
+    void navigator.clipboard?.writeText(answerAsText(turn)).then(() => setCopied(true));
+  }
   return (
-    <article className="space-y-4" aria-labelledby={`${turn.id}-q`}>
-      <h2
-        id={`${turn.id}-q`}
-        className="rounded-lg bg-slate-100 px-4 py-3 text-base font-medium text-slate-900 dark:bg-slate-800 dark:text-slate-100"
-      >
-        {turn.question}
-      </h2>
-
-      <div aria-live="polite" aria-busy={streaming} className="space-y-3">
-        {turn.error && (
-          <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-red-900 dark:border-red-800 dark:bg-red-950/50 dark:text-red-200">
-            {turn.error}
-          </p>
-        )}
-        {streaming && turn.sentences.length === 0 && (
-          <p className="text-slate-600 dark:text-slate-400">
-            {sources ? "Checking the passages and writing a cited answer…" : "Searching the Acts…"}
-          </p>
-        )}
-        {turn.sentences.length > 0 && (
-          <div className="leading-7 text-slate-900 dark:text-slate-100">
-            {turn.sentences.map((s, i) => (
-              <span key={i}>
-                <ReactMarkdown
-                  rehypePlugins={[rehypeSanitize]}
-                  components={{ p: ({ children }) => <>{children}</> }}
-                >
-                  {stripMarkers(s.text)}
-                </ReactMarkdown>
-                {s.citations.map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => onOpen(turn.id, turn.openPassage === n ? null : n)}
-                    aria-label={`Source ${n}: ${byNumber.get(n)?.citation ?? ""}`}
-                    aria-expanded={turn.openPassage === n}
-                    className="mx-0.5 inline-flex h-5 min-w-5 -translate-y-0.5 items-center justify-center rounded bg-indigo-600 px-1 align-middle text-xs font-semibold text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-indigo-500"
-                  >
-                    {n}
-                  </button>
-                ))}{" "}
-              </span>
-            ))}
-          </div>
-        )}
-        {done?.abstained && done.abstain_reason && (
-          <p
-            className={`rounded-lg border px-4 py-3 ${
-              done.abstain_reason === "busy" || done.abstain_reason === "provider_error"
-                ? "border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100"
-                : "border-slate-300 bg-slate-50 text-slate-800 dark:border-slate-600 dark:bg-slate-800/60 dark:text-slate-200"
-            }`}
-          >
-            {ABSTAIN[done.abstain_reason]}
-          </p>
-        )}
-        {done && done.sentences_held > 0 && !done.abstained && (
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            {done.sentences_held} unsupported {done.sentences_held === 1 ? "sentence" : "sentences"} hidden
-            (no valid citation).
-          </p>
-        )}
-        {sources && !sources.dense && done?.abstain_reason !== "busy" && (
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Reduced mode: answered with keyword search only.
-          </p>
-        )}
+    <article className="mx-auto max-w-[760px] space-y-5" aria-labelledby={`${turn.id}-q`}>
+      {/* The question */}
+      <div className="flex animate-fade-in flex-row-reverse gap-3">
+        <span
+          aria-hidden="true"
+          className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-sky/25 bg-sky/10"
+        >
+          <MessageSquare size={13} className="text-sky" />
+        </span>
+        <h2
+          id={`${turn.id}-q`}
+          className="max-w-full rounded-[10px] border border-sky/15 bg-sky/5 px-4 py-3 text-sm font-normal leading-relaxed text-ink-2"
+        >
+          {turn.question}
+        </h2>
       </div>
 
-      {passages.length > 0 && (
-        <section aria-label="Sources">
-          <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400">
-            Sources
-          </h3>
-          <ol className="space-y-2">
-            {passages.map((p) => (
-              <CitationCard
-                key={p.number}
-                passage={p}
-                turnId={turn.id}
-                cited={cited.has(p.number)}
-                open={turn.openPassage === p.number}
-                onToggle={() => onOpen(turn.id, turn.openPassage === p.number ? null : p.number)}
+      {/* The answer */}
+      <div className="flex animate-fade-in gap-3">
+        <span aria-hidden="true" className="brand-gradient flex size-7 shrink-0 items-center justify-center rounded-full">
+          <Scale size={13} color="#fff" />
+        </span>
+        <div className="min-w-0 flex-1 rounded-xl border border-line bg-surface px-5 py-[18px]">
+          <div className="mb-3 flex items-center gap-1.5 border-b border-line pb-2.5">
+            {streaming ? (
+              <span
+                aria-hidden="true"
+                className="size-2 animate-spin rounded-full border-[1.5px] border-accent border-t-transparent"
               />
-            ))}
-          </ol>
-        </section>
-      )}
+            ) : (
+              <Shield aria-hidden="true" size={11} className="text-accent" />
+            )}
+            <span className="text-[10px] font-semibold tracking-wider text-accent">
+              {done?.abstained ? "NO ANSWER" : turn.saved ? "SAVED EXAMPLE ANSWER" : "CITED ANSWER"}
+            </span>
+            {withSources && (
+              <span className="ml-auto text-[10px] text-dim">{passages.length} passages retrieved</span>
+            )}
+          </div>
 
-      {turn.saved && (
-        <p className="text-xs text-slate-600 dark:text-slate-400">
-          Saved answer from the evaluation run, shown instantly. Ask your own question for a live answer.
-        </p>
-      )}
-      {done && !done.abstained && !turn.saved && (
-        <p className="text-xs text-slate-600 dark:text-slate-400">
-          {(done.total_ms / 1000).toFixed(1)} s · {done.prompt_tokens + done.completion_tokens} tokens
-          {done.provider ? ` · ${done.provider}` : ""}
-        </p>
-      )}
+          <div aria-live="polite" aria-busy={streaming} className="space-y-3">
+            {turn.error && (
+              <p role="alert" className="rounded-lg border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger">
+                {turn.error}
+              </p>
+            )}
+            {streaming && turn.sentences.length === 0 && (
+              <div>
+                <p className="mb-3 text-[11px] text-accent">
+                  {sources ? "Checking the passages and writing a cited answer…" : "Searching the Acts…"}
+                </p>
+                <div aria-hidden="true" className="space-y-2">
+                  {["w-full", "w-4/5", "w-11/12", "w-3/5"].map((w, i) => (
+                    <div
+                      key={w}
+                      className={`h-3 animate-pulse rounded bg-line ${w} ${["", "[animation-delay:0.1s]", "[animation-delay:0.2s]", "[animation-delay:0.3s]"][i]}`}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+            {turn.sentences.length > 0 && (
+              <div className="space-y-3 text-[14.5px] leading-7 text-body [&_strong]:font-semibold [&_strong]:text-ink-2">
+                {paragraphs(turn.sentences).map((para, pi) => (
+                  <p key={pi} data-testid="answer-paragraph">
+                    {para.map((s, i) => (
+                      <span key={i}>
+                        <ReactMarkdown
+                          rehypePlugins={[rehypeSanitize]}
+                          components={{ p: ({ children }) => <>{children}</> }}
+                        >
+                          {stripMarkers(s.text)}
+                        </ReactMarkdown>
+                        {s.citations.map((n) => (
+                          <button
+                            key={n}
+                            type="button"
+                            onClick={() => onCite(n)}
+                            aria-label={`Source ${n}: ${byNumber.get(n)?.citation ?? ""}`}
+                            aria-expanded={turn.openPassage === n}
+                            className="mx-0.5 inline-flex h-5 min-w-5 -translate-y-0.5 items-center justify-center rounded bg-accent-fill px-1 align-middle text-xs font-semibold text-white hover:bg-accent-fill-hover focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
+                          >
+                            {n}
+                          </button>
+                        ))}{" "}
+                      </span>
+                    ))}
+                  </p>
+                ))}
+              </div>
+            )}
+            {done?.abstained && done.abstain_reason && (
+              <p
+                className={`rounded-lg border px-4 py-3 text-sm ${
+                  done.abstain_reason === "busy" || done.abstain_reason === "provider_error"
+                    ? "border-warn/30 bg-warn/5 text-warn"
+                    : "border-line-strong bg-sunken text-body"
+                }`}
+              >
+                {ABSTAIN[done.abstain_reason]}
+              </p>
+            )}
+            {done && done.sentences_held > 0 && !done.abstained && (
+              <p className="text-xs text-dim">
+                {done.sentences_held} unsupported {done.sentences_held === 1 ? "sentence" : "sentences"} hidden
+                (no valid citation).
+              </p>
+            )}
+            {sources && !sources.dense && done?.abstain_reason !== "busy" && (
+              <p className="text-xs text-dim">Reduced mode: answered with keyword search only.</p>
+            )}
+            {done && !done.abstained && withSources && uncited.length > 0 && (
+              <p className="text-xs leading-relaxed text-dim">
+                <span className="font-medium text-muted">Also retrieved, not used in this answer:</span>{" "}
+                {uncited.join("; ")}. Check them if your situation may fall under them.
+              </p>
+            )}
+          </div>
+
+          {withSources && (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onShowSources}
+              className="inline-flex items-center gap-1.5 rounded-md border border-sky/20 bg-sky/5 px-3 py-1 text-[11.5px] text-sky transition hover:bg-sky/10 focus-visible:outline-2 focus-visible:outline-sky"
+            >
+              <FileText aria-hidden="true" size={11} /> View {passages.length} sources{" "}
+              <ChevronRight aria-hidden="true" size={10} />
+            </button>
+            {done && (
+              <button
+                type="button"
+                onClick={copy}
+                className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1 text-[11.5px] transition focus-visible:outline-2 focus-visible:outline-accent ${
+                  copied ? "border-accent/30 bg-accent/10 text-accent" : "border-line-strong text-muted hover:text-body"
+                }`}
+              >
+                {copied ? <CheckCheck aria-hidden="true" size={11} /> : <Copy aria-hidden="true" size={11} />}
+                {copied ? "Copied" : "Copy answer"}
+              </button>
+            )}
+            </div>
+          )}
+
+          {turn.saved && (
+            <p className="mt-3 text-[11px] text-dim">
+              Saved answer from the evaluation run, shown instantly. Ask your own question for a live answer.
+            </p>
+          )}
+          {done && !done.abstained && !turn.saved && (
+            <p className="mt-3 text-[11px] text-dim">
+              {(done.total_ms / 1000).toFixed(1)} s · {done.prompt_tokens + done.completion_tokens} tokens
+              {done.provider ? ` · ${done.provider}` : ""}
+            </p>
+          )}
+        </div>
+      </div>
     </article>
   );
 }
