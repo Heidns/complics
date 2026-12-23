@@ -11,9 +11,9 @@ of guessing.
 > **Not legal advice.** CompliCS explains the text of the law and can be wrong or out of
 > date.
 
-<!-- Demo GIF: record the landing page → example question → cited answer → expand a
-     source, save it as docs/demo.gif (under ~5 MB) and uncomment the next line. -->
-<!-- ![CompliCS demo](docs/demo.gif) -->
+![CompliCS demo: a saved example answer, then the section it cites](docs/demo.gif)
+
+*Shows a saved example answer from the evaluation run. Live answers take longer.*
 
 | Light | Dark |
 | --- | --- |

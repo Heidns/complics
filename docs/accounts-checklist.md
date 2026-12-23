@@ -81,8 +81,3 @@ command you can run in PowerShell instead.
 3. In Render, open **complics-api**, then **Environment**. Set `LANGFUSE_PUBLIC_KEY` and
    `LANGFUSE_SECRET_KEY`, then save and deploy. For a region other than the default EU
    cloud, also add `LANGFUSE_HOST`.
-
-## 6. Demo GIF (optional)
-Record the landing page, then an example question, then expanding a source. Save it as
-`docs/demo.gif`, under about 5 MB, and uncomment the image line near the top of
-`README.md`.
