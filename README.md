@@ -6,6 +6,8 @@ carries a citation to the section it comes from. A sentence without a valid cita
 never shown. When the law it holds doesn't answer the question, CompliCS says so instead
 of guessing.
 
+**Live site: [complics.pages.dev](https://complics.pages.dev)**
+
 > **Not legal advice.** CompliCS explains the text of the law and can be wrong or out of
 > date.
 
@@ -114,6 +116,9 @@ See [`eval/results/memory-ci.md`](eval/results/memory-ci.md) for the CI run.
   A perfect score on 7 out-of-scope questions is not a guarantee.
 - **The first visit after a quiet spell is slow.** The free API host sleeps; the site
   says so and serves the example answers meanwhile.
+- **Live answers are slower than the evaluation timings.** Those were measured on a laptop.
+  On Render's small free CPU, reranking 30 passages takes most of the time. The count stays
+  at 30 to keep retrieval quality (owner's decision, 2026-12-23).
 - **Not legal advice.**
 
 ## Layout
