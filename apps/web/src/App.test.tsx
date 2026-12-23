@@ -11,7 +11,7 @@ function mockApi(stream: () => Response) {
     "fetch",
     vi.fn(async (url: string, init?: RequestInit) => {
       calls.push({ url, body: init?.body as string | undefined });
-      if (url.endsWith("/health")) return Response.json({ status: "ok", version: "t" });
+      if (url.endsWith("/version")) return Response.json({ version: "t" });
       if (url.endsWith("/stats")) return Response.json(stats);
       if (url.endsWith("/examples")) return Response.json({ questions: examples });
       if (url.endsWith("/query/stream")) return stream();

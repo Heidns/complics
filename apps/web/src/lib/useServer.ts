@@ -3,8 +3,9 @@ import { API_URL } from "./api.ts";
 
 export type ServerState = "checking" | "waking" | "ready" | "down";
 
-/** Pings /health until the server answers. Free hosting sleeps when idle and can take
- *  up to a minute to start, so a slow first answer shows a "waking" message. */
+/** Pings the server until it answers. Free hosting sleeps when idle and can take up to a
+ *  minute to start, so a slow first answer shows a "waking" message.
+ *  Uses /version, not /health: ad blockers with EasyPrivacy block onrender.com/health. */
 export function useServer(timeoutMs = 90_000, retryMs = 3_000): ServerState {
   const [state, setState] = useState<ServerState>("checking");
   useEffect(() => {
@@ -16,7 +17,7 @@ export function useServer(timeoutMs = 90_000, retryMs = 3_000): ServerState {
     async function ping(): Promise<void> {
       while (!stopped) {
         try {
-          const resp = await fetch(`${API_URL}/health`);
+          const resp = await fetch(`${API_URL}/version`);
           if (resp.ok) {
             if (!stopped) setState("ready");
             return;
