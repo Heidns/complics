@@ -36,7 +36,7 @@ async function openWorkspace(page: Page) {
 }
 
 async function mockApi(page: Page, stream: string) {
-  await page.route("**/api/health", (r) => r.fulfill({ json: { status: "ok", version: "e2e" } }));
+  await page.route("**/api/version", (r) => r.fulfill({ json: { version: "e2e" } }));
   await page.route("**/api/stats", (r) => r.fulfill({ json: stats }));
   await page.route("**/api/examples", (r) => r.fulfill({ json: { questions: [example] } }));
   await page.route("**/api/query/stream", (r) =>

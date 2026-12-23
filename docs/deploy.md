@@ -10,7 +10,7 @@ current free-tier terms before you start.
 ```mermaid
 flowchart LR
   U[Browser] -->|static files, saved example answers| P[Cloudflare Pages<br/>apps/web/dist]
-  U -->|/health, /stats, /query/stream SSE| R[Render free web service<br/>Docker, 512 MB]
+  U -->|/version, /stats, /query/stream SSE| R[Render free web service<br/>Docker, 512 MB]
   R -->|chat completions| G[Groq]
   R -->|fallback chat + query embeddings| M[Gemini API]
   R -. optional traces .-> L[Langfuse]
@@ -47,7 +47,8 @@ The frontend variable is `VITE_API_URL` (read in `apps/web/src/lib/api.ts`).
 ## Cold starts and keep-warm
 Render's free plan stops the service after about 15 minutes without traffic. The next
 visit waits for it to start, which can take up to a minute. The site handles this:
-- It shows "Waking the server" while it pings `/health`.
+- It shows "Waking the server" while it pings `/version`. It doesn't ping `/health`, because
+  the EasyPrivacy ad-block list blocks `onrender.com/health`.
 - The landing-page numbers and the six example answers come from a static file
   (`apps/web/public/example-answers.json`), so they work while the API sleeps.
 
