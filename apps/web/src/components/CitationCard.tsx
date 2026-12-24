@@ -1,6 +1,8 @@
-import { CheckCheck, ChevronDown, Copy, ExternalLink, Hash } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown, Copy, ExternalLink } from "lucide-react";
+import { useEffect, useRef } from "react";
 import type { Passage } from "../lib/api.ts";
+import { scrollBehavior } from "../lib/motion.ts";
+import { COPY_FAILED, useCopy } from "../lib/useCopy.ts";
 
 interface Props {
   passage: Passage;
@@ -10,94 +12,78 @@ interface Props {
   cited: boolean;
 }
 
-const PREVIEW_CHARS = 160;
-
 export function CitationCard({ passage, open, onToggle, turnId, cited }: Props) {
   const ref = useRef<HTMLLIElement>(null);
-  const [copied, setCopied] = useState(false);
+  const [copyState, copy] = useCopy();
   const bodyId = `${turnId}-passage-${passage.number}`;
   useEffect(() => {
-    if (open) ref.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
-  }, [open]);
-  useEffect(() => {
-    if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 2000);
+    if (!open) return;
+    // Once the previous passage has folded away, so the position is final.
+    const t = setTimeout(() => ref.current?.scrollIntoView?.({ block: "start", behavior: scrollBehavior() }), 360);
     return () => clearTimeout(t);
-  }, [copied]);
+  }, [open]);
 
-  function copy() {
-    void navigator.clipboard?.writeText(`${passage.citation}\n\n${passage.text}`).then(() => setCopied(true));
-  }
-
-  const path = passage.label.split(" > ").slice(1).join(" › ");
-  const preview =
-    passage.text.length > PREVIEW_CHARS ? `${passage.text.slice(0, PREVIEW_CHARS).trimEnd()}…` : passage.text;
+  const heading = passage.label.split(" > ").slice(1).at(-1)?.replace(/^(Section|Rule|Schedule) [\w-]+: /, "");
   return (
     <li
       ref={ref}
-      className={`rounded-[10px] border text-sm transition-colors ${
-        open ? "border-accent/40 bg-accent/5" : "border-line-strong bg-surface"
-      }`}
+      className={`scroll-mt-2 rounded-lg transition-colors duration-300 ${open ? "bg-surface" : "hover:bg-line"}`}
     >
-      <div className="flex items-start gap-1 px-3.5 pt-3">
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={open}
-          aria-controls={bodyId}
-          className="flex min-w-0 flex-1 items-start gap-2 rounded text-left focus-visible:outline-2 focus-visible:outline-accent"
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={bodyId}
+        className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-left"
+      >
+        <span
+          className={`inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-[5px] text-xs font-semibold ${
+            cited ? "bg-accent-fill text-white" : "bg-line text-muted"
+          }`}
         >
-          <span
-            className={`mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded text-[10px] font-bold ${
-              cited ? "bg-accent-fill text-white" : "bg-slate-400/15 text-muted"
-            }`}
-          >
-            {passage.number}
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-xs font-semibold text-ink-2">{passage.citation}</span>
-            {path && (
-              <span className="mt-0.5 flex items-start gap-1 text-[11px] text-dim">
-                <Hash aria-hidden="true" size={9} className="mt-[3px] shrink-0" />
-                <span>{path}</span>
-              </span>
-            )}
-          </span>
-          <ChevronDown
-            aria-hidden="true"
-            size={14}
-            className={`mt-0.5 shrink-0 text-dim transition-transform ${open ? "rotate-180" : ""}`}
-          />
-        </button>
-        <button
-          type="button"
-          onClick={copy}
-          aria-label={copied ? `Passage ${passage.number} copied` : `Copy passage ${passage.number}`}
-          className={`shrink-0 rounded p-1 focus-visible:outline-2 focus-visible:outline-accent ${copied ? "text-accent" : "text-dim hover:text-body"}`}
-        >
-          {copied ? <CheckCheck aria-hidden="true" size={13} /> : <Copy aria-hidden="true" size={13} />}
-        </button>
-      </div>
-      <div id={bodyId} className="mx-3.5 mt-2 border-t border-line pb-3 pt-2">
-        {open ? (
-          <>
-            <p className="whitespace-pre-line font-passage text-[13px] leading-relaxed text-body">{passage.text}</p>
-            {passage.source_url && (
-              <a
-                href={passage.source_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 text-xs text-accent underline underline-offset-2 hover:opacity-80"
+          {passage.number}
+        </span>
+        <span className="min-w-0 flex-1 leading-snug">
+          <span className="block text-sm font-medium text-ink">{passage.citation}</span>
+          {heading && <span className="mt-0.5 block text-[13px] text-dim">{heading}</span>}
+        </span>
+        <ChevronDown
+          aria-hidden="true"
+          size={15}
+          className={`mt-0.5 shrink-0 text-dim transition-transform duration-300 ease-fluid ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      <div id={bodyId} aria-hidden={!open} className="fold" data-open={open ? "" : undefined}>
+        <div>
+          <div className="px-4 pb-4 pt-0.5">
+            <p className="whitespace-pre-line font-law text-[15px] leading-[1.65] text-body">{passage.text}</p>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[13px]">
+              {passage.source_url && (
+                <a
+                  href={passage.source_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-accent underline underline-offset-4 hover:no-underline"
+                >
+                  Read the official text on India Code
+                  <ExternalLink aria-hidden="true" size={12} />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => copy(`${passage.citation}\n\n${passage.text}`)}
+                className="inline-flex items-center gap-1.5 rounded-full py-1 font-medium text-muted hover:text-ink"
               >
-                Read the official text on India Code
-                <ExternalLink aria-hidden="true" size={11} />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            )}
-          </>
-        ) : (
-          <p className="font-passage text-[11.5px] leading-relaxed text-dim">“{preview}”</p>
-        )}
+                {copyState === "copied" ? <Check aria-hidden="true" size={13} /> : <Copy aria-hidden="true" size={13} />}
+                <span aria-live="polite">
+                  {copyState === "copied" ? "Copied" : copyState === "failed" ? COPY_FAILED : "Copy"}
+                </span>
+                {copyState === "idle" && <span className="sr-only"> passage {passage.number}</span>}
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </li>
   );

@@ -6,7 +6,7 @@ export function formatDate(iso: string): string {
     : d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
-/** Whether a media query matches; false where matchMedia is missing (tests). */
+/** Whether a media query matches now; false where matchMedia is missing (tests). */
 export function matches(query: string): boolean {
   return window.matchMedia?.(query).matches ?? false;
 }

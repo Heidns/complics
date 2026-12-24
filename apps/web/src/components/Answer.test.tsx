@@ -81,8 +81,8 @@ describe("Answer", () => {
 
   it("explains an abstention honestly and offers no sources for it", () => {
     show({ ...base, sources, done: done({ abstained: true, abstain_reason: "low_retrieval_score", citations: [] }) });
-    expect(screen.getByText(/so I won't guess/)).toBeInTheDocument();
-    expect(screen.getByText("NO ANSWER")).toBeInTheDocument();
+    expect(screen.getByText(/may belong to a different area of law/)).toBeInTheDocument();
+    expect(screen.getByText("No answer")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /View \d+ sources/ })).not.toBeInTheDocument();
     expect(screen.queryByText(/passages retrieved/)).not.toBeInTheDocument();
   });

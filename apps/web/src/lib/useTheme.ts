@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
 export type Theme = "light" | "dark";
 const KEY = "complics.theme";
@@ -15,7 +15,8 @@ function initial(): Theme {
 
 export function useTheme(): [Theme, () => void] {
   const [theme, setTheme] = useState<Theme>(initial);
-  useEffect(() => {
+  // Before paint, so a dark page never flashes light.
+  useLayoutEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     document.documentElement.style.colorScheme = theme;
     try {

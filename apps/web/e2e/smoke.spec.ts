@@ -32,7 +32,7 @@ function sse(events: [string, unknown][]): string {
 }
 
 async function openWorkspace(page: Page) {
-  await page.getByRole("button", { name: /Open the workspace/ }).first().click();
+  await page.getByRole("link", { name: /Open the workspace/ }).first().click();
 }
 
 async function mockApi(page: Page, stream: string) {
@@ -54,7 +54,7 @@ test("landing → typed question → streamed cited answer → expand the source
     ]),
   );
   await page.goto("/");
-  await expect(page.getByText("1 Sept 2026")).toBeVisible();
+  await expect(page.getByText("1 Sept 2026").first()).toBeVisible();
   await expect(page.getByText("Not legal advice.")).toBeVisible();
   await openWorkspace(page);
   await page.getByLabel("Your question").fill("How many directorships can one person hold?");

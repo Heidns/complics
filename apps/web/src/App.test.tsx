@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App.tsx";
 import { done, sources, sseResponse, stats } from "./test/fixtures.ts";
@@ -22,12 +22,13 @@ function mockApi(stream: () => Response) {
 }
 
 async function openWorkspace() {
-  const [button] = screen.getAllByRole("button", { name: /Open the workspace/ });
-  if (!button) throw new Error("no Open the workspace button");
+  const [button] = screen.getAllByRole("link", { name: /Open the workspace/ });
+  if (!button) throw new Error("no Open the workspace link");
   await userEvent.click(button);
 }
 
 afterEach(() => {
+  window.history.replaceState(null, "", "/");
   vi.unstubAllGlobals();
 });
 
@@ -35,8 +36,8 @@ describe("App", () => {
   it("shows live stats, example questions and the disclaimers on the landing page", async () => {
     mockApi(() => sseResponse([]));
     render(<App />);
-    expect(await screen.findByText("1 Sept 2026")).toBeInTheDocument();
-    expect(screen.getByText("Directors Rules, 2014: 31 Mar 2014 text")).toBeInTheDocument();
+    expect(await screen.findAllByText("1 Sept 2026")).toHaveLength(2);
+    expect(screen.getByText("31 Mar 2014").closest("li")).toHaveTextContent("Directors Rules, 2014");
     expect(screen.getByText("4,955")).toBeInTheDocument();
     expect(screen.getByText(/Not legal advice/)).toBeInTheDocument();
     expect(screen.getByText(/third-party AI services/)).toBeInTheDocument();
@@ -64,6 +65,22 @@ describe("App", () => {
       session_id?: string;
     };
     expect(body.session_id).toBe(sessionStorage.getItem("complics.session"));
+  });
+
+  it("carries a question typed on the landing page into the workspace and asks it", async () => {
+    const calls = mockApi(() =>
+      sseResponse([
+        ["sources", sources],
+        ["sentence", { text: "Twenty [1].", citations: [1] }],
+        ["done", done()],
+      ]),
+    );
+    render(<App />);
+    await screen.findAllByRole("button", { name: "Ask" });
+    await userEvent.type(screen.getByLabelText("Type a company law question"), "How many directorships?{Enter}");
+    expect(await screen.findByRole("heading", { name: "How many directorships?" })).toBeInTheDocument();
+    expect(await screen.findByText("Twenty.")).toBeInTheDocument();
+    expect(calls.filter((c) => c.url.endsWith("/query/stream"))).toHaveLength(1);
   });
 
   it("shows a friendly message on rate limiting", async () => {
@@ -97,7 +114,7 @@ describe("App", () => {
     const box = await screen.findByLabelText("Your question");
     await waitFor(() => expect(screen.getByRole("button", { name: examples[0] })).toBeEnabled());
     await userEvent.type(box, "an unrelated question{Enter}");
-    expect(await screen.findByText(/so I won't guess/)).toBeInTheDocument();
+    expect(await screen.findByText(/may belong to a different area of law/)).toBeInTheDocument();
     expect(screen.queryByRole("complementary", { name: "Sources" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /View \d+ sources/ })).not.toBeInTheDocument();
 
@@ -105,6 +122,41 @@ describe("App", () => {
     await waitFor(() => expect(box).toBeEnabled());
     await userEvent.type(box, "How many directorships?{Enter}");
     expect(await screen.findByRole("complementary", { name: "Sources" })).toBeInTheDocument();
+  });
+
+  it("puts the workspace in the URL, and Home and Back return to the landing page", async () => {
+    mockApi(() => sseResponse([]));
+    render(<App />);
+    await openWorkspace();
+    expect(window.location.search).toBe("?view=workspace");
+    await userEvent.type(screen.getByLabelText("Your question"), "half a thought");
+    await userEvent.click(screen.getByRole("link", { name: "Home" }));
+    expect(await screen.findByLabelText("Type a company law question")).toBeInTheDocument();
+    expect(window.location.search).toBe("");
+    await openWorkspace();
+    expect(screen.getByLabelText("Your question")).toHaveValue("half a thought");
+    act(() => window.history.back());
+    expect(await screen.findByLabelText("Type a company law question")).toBeInTheDocument();
+  });
+
+  it("can undo New question", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("min-width"), media: query }));
+    mockApi(() =>
+      sseResponse([
+        ["sources", sources],
+        ["sentence", { text: "Twenty [1].", citations: [1] }],
+        ["done", done()],
+      ]),
+    );
+    render(<App />);
+    await openWorkspace();
+    await userEvent.click(await screen.findByRole("button", { name: examples[0] }));
+    expect(await screen.findByText("Twenty.")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "New question" }));
+    expect(screen.queryByText("Twenty.")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Cleared 1 question.");
+    await userEvent.click(screen.getByRole("button", { name: "Undo" }));
+    expect(screen.getByText("Twenty.")).toBeInTheDocument();
   });
 
   it("toggles the theme", async () => {
@@ -124,7 +176,7 @@ describe("App with the API asleep", () => {
         {
           question: examples[0],
           sources,
-          sentences: [{ text: "At most twenty companies [1].", citations: [1] }],
+          sentences: [{ text: "A director can hold office in at most twenty companies [1].", citations: [1] }],
           done: done(),
         },
       ],
@@ -139,12 +191,37 @@ describe("App with the API asleep", () => {
       }),
     );
     render(<App />);
-    expect(await screen.findByText("1 Sept 2026")).toBeInTheDocument();
-    expect(screen.getByText(/At most twenty companies\./)).toBeInTheDocument(); // the preview card
+    expect(await screen.findAllByText("1 Sept 2026")).toHaveLength(2);
+    // The traced example: the sentence, and the clause it rests on marked in the statute.
+    expect(screen.getByRole("button", { name: "A director can hold office in at most twenty companies." })).toHaveAttribute("aria-pressed", "true");
+    const sheet = screen.getByRole("region", { name: "Text of Companies Act, 2013, Section 165" });
+    expect(sheet.querySelector("mark")).toHaveTextContent(/more than twenty companies/);
+    // How it works, for the same example: what was found, and the answer's source.
+    const how = within(screen.getByRole("region", { name: "How a question becomes a cited answer" }));
+    expect(how.getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+      "Companies Act, 2013, Section 165",
+      "Companies Act, 2013, Section 164",
+    ]);
+    expect(how.getAllByText("Companies Act, 2013, Section 165")).toHaveLength(2);
     await openWorkspace();
     await userEvent.click(await screen.findByRole("button", { name: examples[0] }));
     expect(screen.getByRole("heading", { name: examples[0] })).toBeInTheDocument();
     expect(screen.getByText(/Saved answer from the evaluation run/)).toBeInTheDocument();
     expect(urls.some((u) => u.endsWith("/query/stream"))).toBe(false);
+  });
+
+  it("keeps a question typed while the server sleeps in the box, unsent", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new TypeError("Failed to fetch");
+      }),
+    );
+    render(<App />);
+    const box = screen.getByLabelText<HTMLInputElement>("Type a company law question");
+    await userEvent.type(box, "What is a small company?");
+    if (!box.form) throw new Error("the question box is not in a form");
+    await userEvent.click(within(box.form).getByRole("button", { name: "Continue" }));
+    expect(screen.getByLabelText("Your question")).toHaveValue("What is a small company?");
   });
 });

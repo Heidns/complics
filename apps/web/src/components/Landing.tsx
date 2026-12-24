@@ -1,324 +1,403 @@
-import {
-  ArrowRight,
-  Briefcase,
-  Building2,
-  CircleDot,
-  Database,
-  FileText,
-  Layers,
-  MessageSquare,
-  Scale,
-  Shield,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react";
+import { Check, Copy } from "lucide-react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import type { SavedAnswer, Stats } from "../lib/api.ts";
 import { formatDate } from "../lib/format.ts";
-import type { Theme } from "../lib/useTheme.ts";
-import { Logo, ServerBanner, ThemeToggle } from "./Brand.tsx";
+import { getLawIndex, sectionOf, type LawEntry } from "../lib/lawIndex.ts";
+import { COPY_FAILED, useCopy } from "../lib/useCopy.ts";
+import { ABSTAIN, answerAsText, plainSentence, savedTurn } from "../lib/turn.ts";
+import { hrefFor } from "../lib/useRoute.ts";
 import type { ServerState } from "../lib/useServer.ts";
+import type { Theme } from "../lib/useTheme.ts";
+import { MAX_CHARS } from "./AskForm.tsx";
+import { Logo, ServerBanner, ThemeToggle } from "./Brand.tsx";
+import { Flow } from "./Flow.tsx";
+import { LawIndex } from "./LawIndex.tsx";
+import { NavLink } from "./NavLink.tsx";
+import { Trace } from "./Trace.tsx";
 
 interface Props {
   stats: Stats | null;
-  /** A saved example answer, shown in the preview card. */
-  preview: SavedAnswer | null;
+  /** Saved example answers; empty while loading. */
+  answers: SavedAnswer[];
+  /** Which example the page is showing. */
+  selected: number;
+  onSelect: (i: number) => void;
   server: ServerState;
   theme: Theme;
   onToggleTheme: () => void;
   onEnter: () => void;
+  /** Take a typed question to the workspace. */
+  onAsk: (question: string) => void;
+  onOpenExample: (question: string) => void;
+  /** Take a question to the workspace without sending it. */
+  onDraft: (question: string) => void;
 }
 
-/** The Acts' date, with older texts (the 2014 Rules) named separately. */
-function lawAsOf(stats: Stats): { value: string; note: string } {
-  const latest = stats.documents.reduce((m, d) => (d.law_as_of > m ? d.law_as_of : m), "");
-  const older = stats.documents.filter((d) => d.law_as_of && d.law_as_of < latest);
-  return {
-    value: formatDate(latest || stats.law_as_of),
-    note: older.map((d) => `${d.short_title}: ${formatDate(d.law_as_of)} text`).join("; "),
-  };
+/** Kinds of question outside the three texts, each with a real one from the committed
+ *  answer-eval run (O01, O02, O04, O03, O05, O07). It abstained on all of them. */
+const NOT_COVERED: { kind: string; question: string }[] = [
+  { kind: "GST", question: "What is the GST registration threshold for a services business?" },
+  { kind: "Income tax", question: "What is the income tax rate for a domestic company this year?" },
+  { kind: "Labour law", question: "What is the minimum wage for office staff in Maharashtra?" },
+  { kind: "Trademarks", question: "How do I register a trademark for my company's brand name?" },
+  { kind: "Stamp duty", question: "How is stamp duty calculated when a company buys an office in Delhi?" },
+  { kind: "Foreign investment", question: "What are the FEMA rules for foreign direct investment in an e\u2011commerce company?" },
+];
+
+/** Each audience with the saved example closest to its work. */
+const AUDIENCES: { title: string; example: RegExp }[] = [
+  { title: "Company secretaries", example: /resigned/ },
+  { title: "Corporate lawyers", example: /social responsibility/ },
+  { title: "Founders and CFOs", example: /personally/ },
+];
+
+const LIMITS: { title: string; text: string }[] = [
+  { title: "Not legal advice.", text: "It can be wrong or out of date. Check the section, and ask a professional before acting." },
+  { title: "The Rules are the 2014 text.", text: "Later amendments to the Directors' Rules aren't included." },
+  { title: "Keep confidential details out.", text: "Questions go to third-party AI services (Groq, Google Gemini)." },
+  { title: "One question at a time.", text: "Each is answered on its own, with a free daily limit on new ones." },
+];
+
+const WORKSPACE = hrefFor({ view: "workspace", example: 0 });
+
+const wrap = "mx-auto w-full max-w-[1120px] px-5 sm:px-8";
+const h2 = "text-balance text-[clamp(1.5rem,2.4vw,1.9rem)] font-medium leading-[1.2] tracking-[-0.02em] text-ink";
+const button =
+  "inline-flex items-center gap-2 rounded-lg bg-accent-fill px-4 py-2.5 text-[15px] font-medium text-white transition-colors hover:bg-accent-fill-hover";
+
+function firstCited(a: SavedAnswer): string | undefined {
+  const n = a.sentences[0]?.citations[0];
+  const p = a.sources.passages.find((x) => x.number === n);
+  return p && sectionOf(p.chunk_id);
 }
 
-const STEPS: { icon: LucideIcon; tone: string; title: string; desc: string }[] = [
-  {
-    icon: MessageSquare,
-    tone: "text-sky bg-sky/10 border-sky/20",
-    title: "Ask in plain English",
-    desc: "Type your question the way you'd ask a colleague. Naming a section or rule helps, but you don't have to.",
-  },
-  {
-    icon: Database,
-    tone: "text-violet bg-violet/10 border-violet/20",
-    title: "Find the right sections",
-    desc: "Exact section references, keyword search and Gemini embeddings are combined, then a cross-encoder reranks the passages.",
-  },
-  {
-    icon: Sparkles,
-    tone: "text-accent bg-accent/10 border-accent/20",
-    title: "A cited, checked answer",
-    desc: "The model writes from those passages only. A sentence is shown only once its citation checks out, and CompliCS says so when the passages don't answer the question.",
-  },
-];
+export function Landing(props: Props) {
+  const { stats, answers, server } = props;
+  const example = answers[props.selected] ?? answers[0];
+  const [law, setLaw] = useState<LawEntry[]>([]);
+  /** Section chosen in the index; until then, the one the shown example cites. */
+  const [pinned, setPinned] = useState<string | null>(null);
+  const cited = useMemo(
+    () => new Map(answers.flatMap((a) => (firstCited(a) ? [[firstCited(a) ?? "", a.question] as const] : []))),
+    [answers],
+  );
+  useEffect(() => {
+    const ctrl = new AbortController();
+    void getLawIndex(ctrl.signal).then((entries) => {
+      if (!ctrl.signal.aborted) setLaw(entries);
+    });
+    return () => ctrl.abort();
+  }, []);
 
-const AUDIENCES: { icon: LucideIcon; title: string; desc: string }[] = [
-  {
-    icon: Scale,
-    title: "Company Secretaries",
-    desc: "Quick answers on filings, board meetings and director appointments, with the section to check.",
-  },
-  {
-    icon: Briefcase,
-    title: "Corporate Lawyers",
-    desc: "A fast first pass over the Acts and Rules, with the passage and its India Code link beside each answer.",
-  },
-  {
-    icon: Building2,
-    title: "Founders & CFOs",
-    desc: "Understand an obligation before your next board meeting, then read the section or ask a professional.",
-  },
-];
-
-const primaryBtn =
-  "inline-flex items-center gap-2 rounded-[10px] bg-accent-fill font-semibold text-white transition hover:-translate-y-px hover:bg-accent-fill-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
-export function Landing({ stats, preview, server, theme, onToggleTheme, onEnter }: Props) {
-  const asOf = stats ? lawAsOf(stats) : null;
-  const firstSentence = preview?.sentences[0];
-  const firstSource = preview?.sources.passages.find((p) => firstSentence?.citations.includes(p.number));
   return (
-    <div className="min-h-screen overflow-x-hidden bg-page text-ink-2 transition-colors duration-300">
+    <div className="overflow-x-clip bg-page text-base leading-relaxed text-body">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-[200] focus:rounded focus:bg-surface focus:px-3 focus:py-2 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2 focus:text-ink"
       >
         Skip to the main content
       </a>
-      <header className="sticky top-0 z-[100] border-b border-line bg-page/90 backdrop-blur-md">
-        <nav aria-label="Main" className="mx-auto flex h-[60px] max-w-[1100px] items-center justify-between px-4 sm:px-8">
-          <Logo />
-          <div className="flex items-center gap-2.5">
-            <span className="mr-1 hidden text-xs text-dim md:inline">
-              Companies Act 2013 · LLP Act 2008 · Directors' Rules 2014
-            </span>
-            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-            <button type="button" onClick={onEnter} className={`${primaryBtn} px-4 py-[7px] text-[13px]`}>
-              Open the workspace
-            </button>
-          </div>
+
+      <header className={`${wrap} flex h-16 items-center justify-between gap-2`}>
+        <Logo />
+        <nav aria-label="Main" className="flex items-center gap-1">
+          <a
+            href="#how-it-works"
+            className="hidden rounded-lg px-3 py-2 text-[15px] text-muted transition-colors hover:text-ink md:block"
+          >
+            How it works
+          </a>
+          <ThemeToggle theme={props.theme} onToggle={props.onToggleTheme} />
+          <NavLink
+            id="open-workspace"
+            href={WORKSPACE}
+            onNavigate={props.onEnter}
+            className="whitespace-nowrap rounded-lg border border-line-strong px-3 py-1.5 text-[15px] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            Open the workspace
+          </NavLink>
         </nav>
       </header>
 
-      <main id="main">
-        {/* Hero */}
-        <section className="mx-auto max-w-[1100px] px-4 pb-16 pt-16 sm:px-8 sm:pt-20">
-          {server !== "ready" && (
-            <div className="mb-6 max-w-2xl">
-              <ServerBanner server={server} />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <section className={`${wrap} pb-16 pt-12 sm:pb-20 sm:pt-20`}>
+          <div className="grid items-end gap-x-16 gap-y-7 lg:grid-cols-2">
+            <h1 className="text-balance text-[clamp(2.1rem,4.4vw,3.25rem)] font-medium leading-[1.1] tracking-[-0.03em] text-ink">
+              Indian company law answers, cited to the section
+            </h1>
+            <div>
+              <p className="mb-5 max-w-[52ch]">
+                Ask in plain words. Every sentence points to the section it comes from, and CompliCS says so when it
+                can't answer.
+              </p>
+              <AskBox
+                id="hero-question"
+                label="Type a company law question"
+                className="vt-ask"
+                ready={server === "ready"}
+                onAsk={props.onAsk}
+              />
+              {server !== "ready" && (
+                <div className="mt-2.5">
+                  <ServerBanner server={server} />
+                </div>
+              )}
             </div>
-          )}
-          <p className="mb-7 inline-flex animate-fade-up items-center gap-1.5 rounded-full border border-accent/20 bg-accent/10 px-3.5 py-1.5 [animation-delay:0.1s]">
-            <CircleDot aria-hidden="true" size={11} className="text-accent" />
-            <span className="text-xs font-medium tracking-wider text-accent">
-              EVERY SENTENCE CITED · SAYS SO WHEN IT DOESN'T KNOW
-            </span>
-          </p>
-          <h1 className="mb-5 max-w-[800px] animate-fade-up font-serif text-[clamp(40px,6vw,68px)] leading-[1.1] tracking-tight text-ink [animation-delay:0.2s]">
-            Indian company law answers,{" "}
-            <em className="text-accent">cited to the section.</em>
-          </h1>
-          <p className="mb-9 max-w-[580px] animate-fade-up text-[17px] font-light leading-relaxed text-muted [animation-delay:0.35s]">
-            Ask about the Companies Act, 2013, the LLP Act, 2008 or the Directors' Rules, 2014. Every
-            sentence cites the <strong className="font-medium text-body">section it comes from</strong>, and
-            CompliCS says so when the law it holds doesn't answer your question.
-          </p>
-          <div className="flex animate-fade-up flex-wrap gap-3 [animation-delay:0.5s]">
-            <button type="button" onClick={onEnter} className={`${primaryBtn} px-7 py-3.5 text-sm`}>
-              Open the workspace <ArrowRight aria-hidden="true" size={15} />
-            </button>
-            <a
-              href="#how-it-works"
-              className="inline-flex items-center gap-2 rounded-[10px] border border-line-strong px-6 py-3.5 text-sm text-muted transition hover:-translate-y-px hover:border-accent hover:bg-accent/5 focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              <Layers aria-hidden="true" size={14} /> How it works
-            </a>
           </div>
-
-          {/* Preview card: the first saved example answer */}
-          <figure className="mt-14 animate-fade-up overflow-hidden rounded-2xl border border-line-strong bg-surface/80 backdrop-blur [animation-delay:0.65s]">
-            <div className="flex items-center gap-2 border-b border-line px-4 py-3" aria-hidden="true">
-              <span className="size-2.5 rounded-full bg-red-500" />
-              <span className="size-2.5 rounded-full bg-amber-500" />
-              <span className="size-2.5 rounded-full bg-emerald-500" />
-              <span className="ml-2 text-[11px] tracking-wider text-dim">COMPLICS WORKSPACE</span>
-              <span className="ml-auto flex items-center gap-1.5 text-[10px] font-medium text-accent">
-                <CircleDot size={9} /> SAVED EXAMPLE
-              </span>
-            </div>
-            {preview && firstSentence ? (
-              <div className="grid md:grid-cols-2">
-                <div className="border-b border-line p-7 md:border-b-0 md:border-r">
-                  <p className="mb-3.5 text-[11px] font-medium tracking-wider text-dim">QUESTION</p>
-                  <p className="rounded-[10px] border border-accent/20 bg-accent/5 px-4 py-3.5 text-sm leading-normal text-body">
-                    “{preview.question}”
-                  </p>
-                  <p className="mt-4 flex items-center gap-1.5 text-[11px] text-sky">
-                    <Database aria-hidden="true" size={12} /> Searched {stats?.documents.length ?? 3} Acts and Rules
-                  </p>
-                  <p className="mt-2 flex items-center gap-1.5 text-[11px] text-violet">
-                    <Sparkles aria-hidden="true" size={12} /> {preview.sources.passages.length} passages reranked, citations checked
-                  </p>
-                </div>
-                <div className="p-7">
-                  <p className="mb-3.5 text-[11px] font-medium tracking-wider text-dim">CITED ANSWER</p>
-                  <p className="mb-3.5 text-[13.5px] leading-relaxed text-body">
-                    {firstSentence.text.replace(/\s*\[\d+\]/g, "").replace(/\*\*/g, "")}
-                  </p>
-                  {firstSource && (
-                    <div className="flex flex-wrap gap-1.5">
-                      <span className="inline-flex items-center gap-1.5 rounded-md border border-accent/25 bg-accent/10 px-2.5 py-1 text-[11px] font-medium text-accent">
-                        <Shield aria-hidden="true" size={10} /> {firstSource.citation.split(", ").slice(0, 2).join(", ")}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-md border border-sky/25 bg-sky/10 px-2.5 py-1 text-[11px] font-medium text-sky">
-                        <FileText aria-hidden="true" size={10} /> {firstSource.citation.split(", ").slice(2).join(", ")}
-                      </span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <div aria-hidden="true" className="space-y-2 p-7">
-                {["w-full", "w-4/5", "w-11/12", "w-3/5"].map((w) => (
-                  <div key={w} className={`h-3 animate-pulse rounded bg-line ${w}`} />
-                ))}
-              </div>
-            )}
-          </figure>
-
-          {/* Coverage */}
-          <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="What CompliCS covers">
-            <Stat label="Acts and Rules" value={stats ? String(stats.documents.length) : "…"} />
-            <Stat label="Citable provisions" value={stats ? stats.citable_nodes.toLocaleString("en-IN") : "…"} />
-            <Stat label="Indexed passages" value={stats ? stats.chunks.toLocaleString("en-IN") : "…"} />
-            <Stat label="Law as of" value={asOf ? asOf.value : "…"} note={asOf?.note} />
-          </dl>
+          <div className="mt-14 sm:mt-20">
+            <LawIndex
+              entries={law}
+              pinned={pinned ?? (example && firstCited(example))}
+              examples={cited}
+              theme={props.theme}
+              onPin={(id) => {
+                setPinned(id);
+                const i = answers.findIndex((a) => firstCited(a) === id);
+                if (i >= 0) props.onSelect(i);
+              }}
+              onDraft={props.onDraft}
+              onOpenExample={props.onOpenExample}
+            />
+          </div>
+          <Coverage stats={stats} law={law} />
         </section>
 
-        {/* How it works */}
-        <section
-          id="how-it-works"
-          aria-labelledby="how-title"
-          className="scroll-mt-16 border-y border-line bg-sunken/60 px-4 py-20 sm:px-8"
-        >
-          <div className="mx-auto max-w-[1100px]">
-            <div className="mb-14 text-center">
-              <p className="mb-3 text-[11px] font-semibold tracking-[0.1em] text-accent">HOW IT WORKS</p>
-              <h2 id="how-title" className="font-serif text-[clamp(28px,4vw,44px)] tracking-tight text-ink">
-                How CompliCS keeps answers checkable
+        <section aria-labelledby="trace-title" className="border-t border-line">
+          <div className={`${wrap} py-16 sm:py-24`}>
+            <h2 id="trace-title" className={`${h2} mb-7`}>
+              Follow a sentence back to the law
+            </h2>
+            <Trace
+              answers={answers}
+              selected={props.selected}
+              onSelect={(i) => {
+                setPinned(null);
+                props.onSelect(i);
+              }}
+              onOpen={props.onOpenExample}
+            />
+          </div>
+        </section>
+
+        <section id="how-it-works" aria-labelledby="how-title" className="border-y border-line bg-sunken">
+          <div className={`${wrap} py-16 sm:py-20`}>
+            <h2 id="how-title" className={`${h2} mb-10`}>
+              How a question becomes a cited answer
+            </h2>
+            {example && <Flow key={example.question} example={example} />}
+          </div>
+        </section>
+
+        <div className={`${wrap} grid gap-5 py-16 sm:py-24 lg:grid-cols-2`}>
+          <Refusal />
+          {example && <TakeItWithYou key={example.question} answer={example} />}
+        </div>
+
+        {answers.length > 0 && (
+          <section aria-labelledby="who-title" className={`${wrap} pb-16 sm:pb-24`}>
+            <h2 id="who-title" className={`${h2} mb-6`}>
+              Start with a question from your desk
+            </h2>
+            <ul className="border-b border-line">
+              {AUDIENCES.map((a) => {
+                const saved = answers.find((x) => a.example.test(x.question));
+                return (
+                  saved && (
+                    <li key={a.title} className="border-t border-line">
+                      <button
+                        type="button"
+                        onClick={() => props.onOpenExample(saved.question)}
+                        className="group grid w-full items-baseline gap-x-8 gap-y-1.5 py-6 text-left lg:grid-cols-[11rem_1fr_auto]"
+                      >
+                        <span className="text-[15px] text-muted">{a.title}</span>
+                        <span className="max-w-[44ch] text-pretty text-xl leading-snug tracking-[-0.01em] text-ink transition-[color,translate] duration-300 ease-fluid group-hover:translate-x-1.5 group-hover:text-accent sm:text-2xl">
+                          {saved.question}
+                        </span>
+                        <span className="text-[15px] font-medium text-accent">Read the answer</span>
+                      </button>
+                    </li>
+                  )
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
+        <section aria-labelledby="ask-title" className="border-t border-line bg-sunken">
+          <div className={`${wrap} pb-12 pt-16 sm:pt-24`}>
+            <div className="mx-auto max-w-[620px]">
+              <h2
+                id="ask-title"
+                className="mb-6 text-balance text-center text-[clamp(1.9rem,3.6vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.03em] text-ink"
+              >
+                What do you need to check?
               </h2>
-              <p className="mx-auto mt-3 max-w-[520px] text-[15px] text-dim">
-                The model sees only the retrieved statutory text, and every sentence it writes has to point
-                back to it.
-              </p>
+              <AskBox id="closing-question" label="Type another company law question" ready={server === "ready"} onAsk={props.onAsk} />
             </div>
-            <ol className="grid gap-4 md:grid-cols-3 md:gap-0.5">
-              {STEPS.map((s, i) => (
-                <li key={s.title} className="relative rounded-[14px] border border-line bg-surface/80 px-7 py-8">
-                  <div className="mb-5 flex items-start justify-between">
-                    <span aria-hidden="true" className={`flex size-11 items-center justify-center rounded-xl border ${s.tone}`}>
-                      <s.icon size={20} />
-                    </span>
-                    {/* Decorative watermark, drawn in CSS so it isn't page text. */}
-                    <span
-                      aria-hidden="true"
-                      data-step={`0${i + 1}`}
-                      className="font-serif text-[28px] text-slate-400/30 before:content-[attr(data-step)]"
-                    />
-                  </div>
-                  <h3 className="mb-2.5 text-base font-semibold tracking-tight text-ink-2">{s.title}</h3>
-                  <p className="text-[13.5px] leading-relaxed text-dim">{s.desc}</p>
-                  {i < STEPS.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -right-3 top-1/2 z-[2] hidden size-6 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-sunken md:flex"
-                    >
-                      <ArrowRight size={11} className="text-dim" />
-                    </span>
-                  )}
+            <h3 className="sr-only">Before you rely on it</h3>
+            <ul className="mt-16 grid gap-x-8 gap-y-6 text-sm leading-relaxed text-muted sm:mt-20 sm:grid-cols-2 lg:grid-cols-4">
+              {LIMITS.map((l) => (
+                <li key={l.title}>
+                  <strong className="block font-semibold text-ink">{l.title}</strong> {l.text}
                 </li>
               ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Audience */}
-        <section aria-labelledby="who-title" className="mx-auto max-w-[1100px] px-4 py-20 sm:px-8">
-          <div className="mb-12 text-center">
-            <p className="mb-3 text-[11px] font-semibold tracking-[0.1em] text-accent">WHO IT'S FOR</p>
-            <h2 id="who-title" className="font-serif text-[clamp(26px,3vw,38px)] tracking-tight text-ink">
-              Built for India's corporate law work
-            </h2>
-          </div>
-          <ul className="grid gap-4 md:grid-cols-3">
-            {AUDIENCES.map((a) => (
-              <li
-                key={a.title}
-                className="group rounded-[14px] border border-line bg-surface px-6 py-7 transition hover:border-accent/35 hover:bg-accent/5"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mb-4 flex size-10 items-center justify-center rounded-[10px] bg-slate-400/10 text-dim transition group-hover:bg-accent/15 group-hover:text-accent"
-                >
-                  <a.icon size={18} />
-                </span>
-                <h3 className="mb-2 text-[15px] font-semibold text-ink-2">{a.title}</h3>
-                <p className="text-[13px] leading-relaxed text-dim">{a.desc}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Call to action */}
-        <section aria-labelledby="cta-title" className="border-t border-line px-4 py-20 text-center sm:px-8">
-          <div className="mx-auto max-w-[600px]">
-            <h2 id="cta-title" className="mb-4 font-serif text-[clamp(28px,4vw,46px)] tracking-tight text-ink">
-              Ask your first question.
-            </h2>
-            <p className="mb-8 text-[15px] leading-relaxed text-dim">
-              Answers come from the statutory text, with the section beside every sentence.
-            </p>
-            <button
-              type="button"
-              onClick={onEnter}
-              className={`${primaryBtn} rounded-xl px-10 py-4 text-base shadow-[0_4px_24px_rgba(16,185,129,0.25)] dark:shadow-[0_0_40px_rgba(16,185,129,0.25)]`}
-            >
-              Open the workspace <ArrowRight aria-hidden="true" size={18} />
-            </button>
+            </ul>
           </div>
         </section>
       </main>
-
-      <footer className="border-t border-line">
-        <div className="mx-auto max-w-[1100px] space-y-1 px-4 py-5 text-xs text-dim sm:px-8">
-          <p>
-            <strong className="font-semibold text-body">Not legal advice.</strong> CompliCS explains the
-            text of the law and can be wrong or out of date; the Directors' Rules are the 2014 text without
-            later amendments. Check the cited section, and consult a professional before acting.
-          </p>
-          <p>
-            Your questions are sent to third-party AI services (Groq, Google Gemini) to write the answer.
-            Don't include personal or confidential details.
-          </p>
-        </div>
+      <footer className="border-t border-line text-sm text-dim">
+        <p className={`${wrap} py-6`}>CompliCS. Every passage links to its official text on India Code.</p>
       </footer>
     </div>
   );
 }
 
-function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
+function AskBox({
+  id,
+  label,
+  ready,
+  onAsk,
+  className = "",
+}: {
+  id: string;
+  label: string;
+  ready: boolean;
+  onAsk: (q: string) => void;
+  className?: string;
+}) {
+  const [text, setText] = useState("");
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    onAsk(text.trim());
+  }
   return (
-    <div className="rounded-xl border border-line bg-surface px-4 py-3">
-      <dt className="text-xs text-dim">{label}</dt>
-      <dd className="mt-1 font-serif text-2xl text-ink">{value}</dd>
-      {note && <dd className="mt-1 text-xs text-dim">{note}</dd>}
+    <form
+      onSubmit={submit}
+      className={`${className} flex items-center gap-2 rounded-xl border border-line-strong bg-surface py-1.5 pl-4 pr-1.5 transition-[border-color,box-shadow] duration-300 focus-within:border-accent focus-within:shadow-[0_6px_20px_-12px_rgb(14_90_119/0.45)]`}
+    >
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      <input
+        id={id}
+        name="question"
+        value={text}
+        maxLength={MAX_CHARS}
+        autoComplete="off"
+        enterKeyHint="go"
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Type your question…"
+        className="h-10 w-full min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-dim focus:outline-none"
+      />
+      {/* While the server wakes, the question is carried over but not sent yet. */}
+      <button
+        type="submit"
+        className="h-10 shrink-0 rounded-lg bg-accent-fill px-4 text-[15px] font-medium text-white transition-colors hover:bg-accent-fill-hover"
+      >
+        {ready ? "Ask" : "Continue"}
+      </button>
+    </form>
+  );
+}
+
+/** The caption under the index: what each run of lines is, and how current its text is. */
+function Coverage({ stats, law }: { stats: Stats | null; law: LawEntry[] }) {
+  return (
+    <div className="mt-8 border-t border-line pt-5 text-sm">
+      <ul aria-label="What CompliCS covers" className="flex flex-wrap gap-x-10 gap-y-3">
+        {(stats?.documents ?? []).map((d) => {
+          const own = law.filter((e) => e.docId === d.doc_id);
+          const unit = own[0]?.name.startsWith("Rule") ? "rules" : "sections";
+          return (
+            <li key={d.doc_id}>
+              <span className="block font-medium text-ink">{d.short_title}</span>
+              <span className="text-dim">
+                {own.length > 0 && `${own.length.toLocaleString("en-IN")} ${unit}, `}text as of{" "}
+                <span className="whitespace-nowrap">{formatDate(d.law_as_of)}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {stats && (
+        <p className="mt-4 text-pretty text-dim">
+          Each line is a section or rule, and a taller line has more provisions under it. CompliCS can cite{" "}
+          <span>{stats.citable_nodes.toLocaleString("en-IN")}</span> provisions in all.
+        </p>
+      )}
     </div>
+  );
+}
+
+const panel = "flex min-w-0 flex-col rounded-2xl p-6 sm:p-9";
+
+function Refusal() {
+  return (
+    <section aria-labelledby="no-title" className={`${panel} border border-line-strong bg-surface`}>
+      <h2 id="no-title" className={h2}>
+        It would rather say no than guess
+      </h2>
+      <p className="mt-2">Questions like these are beyond its scope.</p>
+      <dl className="mt-6 text-[15px] leading-snug">
+        {NOT_COVERED.map((n) => (
+          <div key={n.kind} className="grid gap-x-5 gap-y-0.5 border-t border-line py-2.5 sm:grid-cols-[8.5rem_1fr]">
+            <dt className="font-medium text-ink">{n.kind}</dt>
+            <dd className="text-pretty text-muted">{n.question}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="flex flex-1 flex-col justify-end">
+        <div className="border-t border-line pt-5">
+          <h3 className="text-sm font-semibold text-ink">A typical reply</h3>
+          <p className="mt-1.5 max-w-[52ch] text-[15px] leading-relaxed">{ABSTAIN.low_retrieval_score}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TakeItWithYou({ answer }: { answer: SavedAnswer }) {
+  const [copyState, copy] = useCopy();
+  const first = answer.sentences[0];
+  const source = answer.sources.passages.find((p) => p.number === first?.citations[0]);
+  // The opening sentences that rest on the one source the preview lists.
+  const preview = answer.sentences
+    .slice(0, 3)
+    .filter((s) => s.citations.length === 1 && s.citations[0] === source?.number)
+    .map((s) => plainSentence(s.text));
+  return (
+    <section aria-labelledby="copy-title" className={`${panel} bg-marker text-marker-ink`}>
+      <h2 id="copy-title" className={`${h2} !text-marker-ink`}>
+        Copy an answer and its sources come with it
+      </h2>
+      <p className="mt-2">Ready to paste into an email or a board note.</p>
+      <div className="mt-8 flex flex-1 flex-col justify-end">
+        <div className="rounded-xl bg-surface p-5 text-[15px] leading-relaxed text-body shadow-[0_18px_40px_-28px_rgb(10_50_70/0.6)] sm:p-6">
+          <p className="font-medium text-ink">{answer.question}</p>
+          <p className="mt-2 line-clamp-6 lg:line-clamp-[9]">
+            {preview.map((t) => `${t.replace(/\.$/, "")} [${source?.number}].`).join(" ")}
+          </p>
+          {source && (
+            // Redrawn on copy, to show what travels with the text.
+            <p key={copyState} className="mt-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
+              <span className="marker">
+                [{source.number}] {source.citation}
+                {source.source_url && `: ${source.source_url}`}
+              </span>
+            </p>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => copy(answerAsText(savedTurn("copy", answer)))}
+          className={`${button} mt-5 self-start`}
+        >
+          {copyState === "copied" ? <Check aria-hidden="true" size={16} /> : <Copy aria-hidden="true" size={16} />}
+          <span aria-live="polite">
+            {copyState === "copied" ? "Copied" : copyState === "failed" ? COPY_FAILED : "Copy the full answer"}
+          </span>
+        </button>
+      </div>
+    </section>
   );
 }

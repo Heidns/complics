@@ -1,105 +1,210 @@
-@import "@fontsource-variable/dm-sans";
-@import "@fontsource/dm-serif-display/400.css";
-@import "@fontsource/dm-serif-display/400-italic.css";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/source-serif-4";
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Design tokens. Light values here, dark values under .dark below. Text colours are
-   chosen to meet WCAG AA contrast on their backgrounds (the e2e axe check). */
+   chosen to meet WCAG AA contrast on their backgrounds (the e2e axe check).
+   Quiet greys and one petrol blue. The interface is set in Instrument Sans, the words of
+   the law in Source Serif. The tint (marker) means: these words are what the answer rests on. */
 @theme {
-  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "DM Serif Display", Georgia, serif;
-  --font-passage: Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-law: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
 
-  --color-page: #f8fafb;
+  --color-page: #fbfcfc;
   --color-surface: #ffffff;
-  --color-sunken: #f1f5f9;
-  --color-line: rgb(148 163 184 / 0.22);
-  --color-line-strong: rgb(148 163 184 / 0.35);
+  --color-sunken: #f2f5f6;
+  --color-line: rgb(20 32 40 / 0.1);
+  --color-line-strong: rgb(20 32 40 / 0.2);
 
-  --color-ink: #0f172a;
-  --color-ink-2: #1e293b;
-  --color-body: #334155;
-  --color-muted: #475569;
-  --color-dim: #556378;
+  --color-ink: #161b1f;
+  --color-body: #343c43;
+  --color-muted: #535d66;
+  --color-dim: #5f6972;
 
-  --color-accent: #036b50;
-  --color-accent-fill: #047857;
-  --color-accent-fill-hover: #065f46;
-  --color-sky: #0369a1;
-  --color-violet: #6d28d9;
-  --color-warn: #b45309;
-  --color-danger: #b91c1c;
+  --color-accent: #0e5a77;
+  --color-accent-fill: #0e5a77;
+  --color-accent-fill-hover: #0a455c;
+  --color-warn: #8a4a0c;
+  --color-danger: #b01c1c;
 
-  --animate-fade-up: fade-up 0.6s ease both;
-  --animate-fade-in: fade-in 0.25s ease both;
+  --color-marker: #d5e9f1;
+  --color-marker-ink: #0f2b37;
 }
 
 .dark {
-  --color-page: #060d1a;
-  --color-surface: #0d1628;
-  --color-sunken: #09101f;
-  --color-line: rgb(148 163 184 / 0.12);
-  --color-line-strong: rgb(148 163 184 / 0.2);
+  --color-page: #101315;
+  --color-surface: #181c1f;
+  --color-sunken: #15181b;
+  --color-line: rgb(210 225 235 / 0.11);
+  --color-line-strong: rgb(210 225 235 / 0.22);
 
-  --color-ink: #f8fafc;
-  --color-ink-2: #f1f5f9;
-  --color-body: #cbd5e1;
-  --color-muted: #a3b1c4;
-  --color-dim: #8a97ab;
+  --color-ink: #eceff1;
+  --color-body: #c6ccd1;
+  --color-muted: #a0a9b1;
+  --color-dim: #929ca4;
 
-  --color-accent: #34d399;
-  --color-accent-fill: #047857;
-  --color-accent-fill-hover: #059669;
-  --color-sky: #7dd3fc;
-  --color-violet: #c4b5fd;
-  --color-warn: #fcd34d;
+  --color-accent: #83c5de;
+  --color-accent-fill: #1b6783;
+  --color-accent-fill-hover: #15536a;
+  --color-warn: #e9bd7c;
   --color-danger: #fca5a5;
+
+  --color-marker: #1d4454;
+  --color-marker-ink: #e6f3f8;
 }
 
-@keyframes fade-up {
+@layer base {
+  html {
+    background: var(--color-page);
+    color: var(--color-body);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent; /* controls have their own pressed state */
+  }
+  a,
+  button,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-marker);
+    color: var(--color-marker-ink);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+}
+
+/* The marker stroke: a tinted band drawn from left to right behind the words. */
+.marker {
+  background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0 50% / 100% 100%;
+  color: var(--color-marker-ink);
+  border-radius: 0.2em;
+  padding: 0.1em 0.16em;
+  margin-inline: -0.16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: mark 0.65s var(--ease-fluid) both;
+}
+
+.marker strong {
+  color: inherit;
+}
+
+@keyframes mark {
   from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    background-size: 0% 100%;
+    color: inherit;
   }
 }
 
-@keyframes fade-in {
+@keyframes rise {
   from {
     opacity: 0;
     transform: translateY(8px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+}
+
+/* The line from a sentence to its clause draws itself; pathLength is 1. */
+.thread {
+  stroke-dasharray: 1;
+  animation: thread 0.6s var(--ease-fluid) both;
+}
+
+@keyframes thread {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 
+/* The how-it-works lines (Flow.tsx) draw from left to right once they are in view. */
+.flow-lines {
+  clip-path: inset(0 100% 0 0);
+}
+
+.flow[data-seen] .flow-lines {
+  clip-path: inset(0);
+  transition: clip-path 0.8s var(--ease-fluid) 0.1s;
+}
+
+.flow[data-seen] .flow-lines[data-late] {
+  transition-delay: 0.7s;
+}
+
+/* Side panes slide by width, so the chat makes room instead of jumping. */
+.pane {
+  /* clip, not hidden: a hidden box can still be scrolled by scrollIntoView. */
+  overflow: clip;
+  width: var(--pane);
+  transition: width 0.32s var(--ease-fluid);
+  animation: pane-in 0.32s var(--ease-fluid);
+}
+
+.pane[data-closing] {
+  width: 0;
+}
+
+@keyframes pane-in {
+  from {
+    width: 0;
+  }
+}
+
+/* Height that opens to its content. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.35s var(--ease-fluid),
+    visibility 0.35s;
+}
+
+.fold[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Landing to workspace: the logo and the question box travel, the rest cross-fades. */
+.vt-brand {
+  view-transition-name: brand;
+}
+
+.vt-ask {
+  view-transition-name: ask;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-fluid);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important; /* or endless pulses would flicker */
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
-}
-
-html {
-  background: var(--color-page);
-  color: var(--color-body);
-}
-
-.brand-gradient {
-  background-image: linear-gradient(135deg, #10b981, #0ea5e9);
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-line-strong) transparent;
 }
