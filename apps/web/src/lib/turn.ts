@@ -1,5 +1,38 @@
 import type { TurnState } from "../components/Answer.tsx";
-import type { SentenceEvent } from "./api.ts";
+import type { AbstainReason, SavedAnswer, SentenceEvent } from "./api.ts";
+
+/** What the reader is told when there is no answer. */
+export const ABSTAIN: Record<AbstainReason, string> = {
+  low_retrieval_score:
+    "This one may belong to a different area of law. Have a company or LLP question? Ask away.",
+  insufficient_context:
+    "This one may need a little more detail. Try naming the section, the form or the type of company.",
+  unsupported_answer: "The draft answer wasn't supported by the cited passages, so it was withheld.",
+  provider_error: "The answer service is unavailable right now. Please try again in a minute.",
+  busy: "CompliCS has reached today's free limit for new questions. Please try again tomorrow, or pick one of the example questions.",
+};
+
+/** A saved example as a finished turn. */
+export function savedTurn(id: string, a: SavedAnswer): TurnState {
+  return {
+    id,
+    question: a.question,
+    sources: a.sources,
+    sentences: a.sentences,
+    done: a.done,
+    openPassage: null,
+    saved: true,
+  };
+}
+
+/** Sentence text without its [n] markers or Markdown emphasis. */
+export function plainSentence(text: string): string {
+  return text
+    .replace(/\s*\[\d+\]/g, "")
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/(^|[^*])\*(?!\s)(.+?)\*/g, "$1$2")
+    .trim();
+}
 
 /** Most sentences in one paragraph, so a one-source answer is not a wall of text. */
 export const MAX_PARAGRAPH = 3;
@@ -50,11 +83,7 @@ export function showsSources(turn: TurnState): boolean {
  *  cited sources with their official links, so the citations survive the paste. */
 export function answerAsText(turn: TurnState): string {
   const sentence = (s: SentenceEvent) => {
-    const text = s.text
-      .replace(/\s*\[\d+\]/g, "")
-      .replace(/\*\*(.+?)\*\*/g, "$1")
-      .replace(/(^|[^*])\*(?!\s)(.+?)\*/g, "$1$2")
-      .trim();
+    const text = plainSentence(s.text);
     const marks = s.citations.map((n) => `[${n}]`).join("");
     return marks ? `${text.replace(/([.!?:;])$/, "")} ${marks}${/[.!?:;]$/.exec(text)?.[0] ?? ""}` : text;
   };

@@ -4,8 +4,10 @@ import { Landing } from "./components/Landing.tsx";
 import { Workspace } from "./components/Workspace.tsx";
 import { ApiError, getJSON, getSavedExamples, streamQuery, type SavedAnswer, type Stats } from "./lib/api.ts";
 import { matches } from "./lib/format.ts";
-import { showsSources } from "./lib/turn.ts";
+import { scrollBehavior, usePresence, withTransition } from "./lib/motion.ts";
+import { savedTurn, showsSources } from "./lib/turn.ts";
 import { getSessionId } from "./lib/session.ts";
+import { useRoute } from "./lib/useRoute.ts";
 import { useServer } from "./lib/useServer.ts";
 import { useTheme } from "./lib/useTheme.ts";
 
@@ -15,7 +17,6 @@ const PANE_BESIDE_CHAT = "(min-width: 1024px)";
 export default function App() {
   const server = useServer();
   const [theme, toggleTheme] = useTheme();
-  const [view, setView] = useState<"landing" | "workspace">("landing");
   const [stats, setStats] = useState<Stats | null>(null);
   const [examples, setExamples] = useState<string[] | null>(null);
   const [turns, setTurns] = useState<TurnState[]>([]);
@@ -24,7 +25,28 @@ export default function App() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const sessionId = useRef(getSessionId());
-  const bottom = useRef<HTMLDivElement>(null);
+  /** The landing page's place, kept for the way back. */
+  const landingScroll = useRef(0);
+  const [draft, setDraft] = useState("");
+  const paneMounted = usePresence(sourcesOpen);
+  /** Turns before this one were put away with "New question"; Undo brings them back. */
+  const [firstShown, setFirstShown] = useState(0);
+  const [undoTo, setUndoTo] = useState(0);
+  const shownTurns = turns.slice(firstShown);
+
+  const { route, openWorkspace, openLanding, showExample } = useRoute((next, apply) => {
+    if (next.view === "landing") leaveWorkspace(apply);
+    else enterWorkspace(apply);
+  });
+  const { view } = route;
+
+  useEffect(() => {
+    document.title =
+      view === "workspace" ? "Workspace | CompliCS" : "CompliCS: cited answers on Indian company law";
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--color-page").trim());
+  }, [view, theme]);
 
   // Saved examples and stats come from a static file, so the landing page and the
   // example answers work while the API is still waking up.
@@ -54,32 +76,21 @@ export default function App() {
     setTurns((all) => all.map((t) => (t.id === id ? change(t) : t)));
   }
 
-  function scrollDown() {
-    requestAnimationFrame(() => bottom.current?.scrollIntoView?.({ behavior: "smooth" }));
+  /** Put the new question at the top, so its answer is read from the start. */
+  function scrollToTurn(id: string) {
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView?.({ behavior: scrollBehavior(), block: "start" }));
   }
 
   function addTurn(turn: TurnState) {
     setTurns((all) => [...all, turn]);
     setActiveId(turn.id);
     setSourcesOpen(showsSources(turn) && matches(PANE_BESIDE_CHAT));
-    scrollDown();
-  }
-
-  function showSaved(answer: SavedAnswer) {
-    addTurn({
-      id: `t${Date.now().toString(36)}`,
-      question: answer.question,
-      sources: answer.sources,
-      sentences: answer.sentences,
-      done: answer.done,
-      openPassage: null,
-      saved: true,
-    });
+    scrollToTurn(turn.id);
   }
 
   function askExample(question: string) {
     const answer = saved.get(question);
-    if (answer) showSaved(answer);
+    if (answer) addTurn(savedTurn(`t${Date.now().toString(36)}`, answer));
     else void ask(question);
   }
 
@@ -115,44 +126,87 @@ export default function App() {
     update(turnId, (t) => ({ ...t, openPassage: t.openPassage === n && !keepOpen ? null : n }));
   }
 
+  const ready = server === "ready";
+
+  function enterWorkspace(change: () => void) {
+    landingScroll.current = document.documentElement.scrollTop;
+    withTransition(() => {
+      change();
+      document.documentElement.scrollTo?.({ top: 0, behavior: "instant" });
+    });
+  }
+
+  function leaveWorkspace(change: () => void) {
+    // Keep an unsent question for the next visit.
+    const box = document.getElementById("question");
+    const unsent = box instanceof HTMLTextAreaElement ? box.value : "";
+    withTransition(() => {
+      setDraft(unsent);
+      change();
+      requestAnimationFrame(() => {
+        document.documentElement.scrollTo?.({ top: landingScroll.current, behavior: "instant" });
+        document.getElementById("open-workspace")?.focus({ preventScroll: true });
+      });
+    });
+  }
+
+  function enter(then?: () => void) {
+    enterWorkspace(() => {
+      openWorkspace();
+      then?.();
+    });
+  }
+
   if (view === "landing") {
     return (
       <Landing
         stats={stats}
-        preview={saved.values().next().value ?? null}
+        answers={[...saved.values()]}
+        selected={route.example < saved.size ? route.example : 0}
+        onSelect={showExample}
         server={server}
         theme={theme}
-        onToggleTheme={toggleTheme}
-        onEnter={() => {
-          setView("workspace");
-          document.documentElement.scrollTop = 0;
-        }}
+        onToggleTheme={() => withTransition(toggleTheme)}
+        onEnter={() => enter()}
+        onAsk={(q) =>
+          enter(() => {
+            // Until the server is awake the question waits in the box.
+            if (ready && !busy && q.length >= 3) void ask(q);
+            else setDraft(q);
+          })
+        }
+        onOpenExample={(q) => enter(() => askExample(q))}
+        onDraft={(q) => enter(() => setDraft(q))}
       />
     );
   }
 
-  const ready = server === "ready";
   return (
     <Workspace
       server={server}
       theme={theme}
-      onToggleTheme={toggleTheme}
-      onBack={() => setView("landing")}
+      onToggleTheme={() => withTransition(toggleTheme)}
+      onBack={() => openLanding(leaveWorkspace)}
       stats={stats}
       examples={examples}
-      turns={turns}
+      turns={shownTurns}
       busy={busy}
-      activeTurn={turns.find((t) => t.id === activeId) ?? null}
+      activeTurn={shownTurns.find((t) => t.id === activeId) ?? null}
       sourcesOpen={sourcesOpen}
-      bottom={bottom}
+      sourcesMounted={paneMounted}
+      draft={draft}
       onAsk={(q) => void ask(q)}
       onAskExample={askExample}
       isExampleDisabled={(q) => busy || (!ready && !saved.has(q))}
       onNewQuestion={() => {
-        setTurns([]);
-        setActiveId(null);
+        if (shownTurns.length > 0) {
+          setUndoTo(firstShown);
+          setFirstShown(turns.length);
+        }
         setSourcesOpen(false);
       }}
+      putAway={shownTurns.length === 0 ? turns.length - undoTo : 0}
+      onUndo={() => setFirstShown(undoTo)}
       onCite={(turnId, n) => {
         const reopen = !sourcesOpen || activeId !== turnId;
         setActiveId(turnId);
