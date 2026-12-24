@@ -142,7 +142,7 @@ See [`eval/results/memory-ci.md`](eval/results/memory-ci.md) for the CI run.
 | `apps/web` | Vite + React + TypeScript + Tailwind frontend (pnpm) |
 | `data/` | Source registry, parsed law, embeddings; raw files and the built index are git-ignored |
 | `eval/` | Golden set, caches, results, judge labels |
-| `scripts/` | Builds the site's static files: example answers and the law index |
+| `scripts/` | Builds the example answers and the law index for the site; memory tests |
 | `docs/` | ADRs, [deployment guide](docs/deploy.md), screenshots |
 
 ## Develop
