@@ -3,21 +3,34 @@
 Cited answers on Indian company law: the Companies Act, 2013, the LLP Act, 2008 and the
 Companies (Appointment and Qualification of Directors) Rules, 2014. Every sentence
 carries a citation to the section it comes from. A sentence without a valid citation is
-never shown. When the law it holds doesn't answer the question, CompliCS says so instead
-of guessing.
+never shown. When the law it holds doesn't answer the question, CompliCS gives no answer
+instead of guessing.
 
 **Live site: [complics.pages.dev](https://complics.pages.dev)**
 
 > **Not legal advice.** CompliCS explains the text of the law and can be wrong or out of
 > date.
 
-![CompliCS demo: a saved example answer, then the section it cites](docs/demo.gif)
+![CompliCS demo: browsing the index of the law, following a sentence back to its clause, then opening a saved answer and the rule it cites](docs/demo.gif)
 
-*Shows a saved example answer from the evaluation run. Live answers take longer.*
+*Shows saved example answers from the evaluation run. Live answers take longer.*
 
 | Light | Dark |
 | --- | --- |
-| ![Chat, light theme](docs/screenshots/chat-light.png) | ![Chat, dark theme](docs/screenshots/chat-dark.png) |
+| ![Landing page, light theme](docs/screenshots/landing-light.png) | ![Landing page, dark theme](docs/screenshots/landing-dark.png) |
+| ![Workspace, light theme](docs/screenshots/chat-light.png) | ![Workspace, dark theme](docs/screenshots/chat-dark.png) |
+
+## What you can do on the site
+
+- **Browse the law:** the landing page draws all 633 sections and rules as one index. Pick
+  one to start a question about it.
+- **Trace a sentence:** choose a sentence of a saved answer to see the closest wording in the
+  section it cites.
+- **Ask in the workspace:** each answer has numbered citations, and the sources pane shows the
+  passages with links to India Code.
+- **Take it with you:** copying an answer copies its citations and links too.
+- **See what is out of scope:** GST, income tax, labour law, trademarks, stamp duty and
+  foreign investment questions get no answer.
 
 ## How it works
 
@@ -129,6 +142,7 @@ See [`eval/results/memory-ci.md`](eval/results/memory-ci.md) for the CI run.
 | `apps/web` | Vite + React + TypeScript + Tailwind frontend (pnpm) |
 | `data/` | Source registry, parsed law, embeddings; raw files and the built index are git-ignored |
 | `eval/` | Golden set, caches, results, judge labels |
+| `scripts/` | Builds the example answers and the law index for the site; memory tests |
 | `docs/` | ADRs, [deployment guide](docs/deploy.md), screenshots |
 
 ## Develop
@@ -144,6 +158,9 @@ make test
 make eval-gate  # offline retrieval gate
 cd apps/web && pnpm e2e   # Playwright smoke + axe (mocked API)
 ```
+
+After re-parsing the Acts, run `python scripts/build_law_index.py` to refresh the landing
+page's index (`apps/web/public/law-index.json`).
 
 ## Deploy
 Render (API) and Cloudflare Pages (web), both on free plans. See
