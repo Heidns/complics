@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Rules for working on CompliCS v2. The full plan is in `CompliCS_v2_HANDOFF.md` and the
-plan doc it links to.
+Rules for working on CompliCS v2. The full plan is in the
+[plan doc](https://claude.ai/artifact/Dw4dGXbnLFAUH7WHiVHqCU).
 
 ## Process
 - Build in phases 0 to 5. Wait for the owner's approval before starting each phase.
