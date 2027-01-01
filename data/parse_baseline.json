@@ -170,69 +170,65 @@
       "section_number_gaps": [],
       "nodes_by_kind": {
         "chapter": 14,
-        "clause": 173,
-        "explanation": 5,
-        "proviso": 35,
+        "clause": 81,
+        "explanation": 2,
+        "proviso": 22,
         "schedule": 4,
         "section": 88,
-        "subclause": 29,
-        "subsection": 170
+        "subclause": 7,
+        "subsection": 124
       },
-      "chunks": 179,
+      "chunks": 150,
       "chunks_by_kind": {
         "schedule": 42,
         "section": 62,
-        "section_part": 75
+        "section_part": 46
       },
       "schedules_excluded_from_index": [],
-      "section_chunks": 137,
+      "section_chunks": 108,
       "section_fallback_chunks": 0,
       "fallback_chunks": 42,
-      "chars": 135866,
+      "chars": 132507,
       "fallback_chars": 35035,
-      "numbering_gaps_explained_by_footnotes": 1,
+      "numbering_gaps_explained_by_footnotes": 0,
       "numbering_gaps_known": [],
       "numbering_gaps_unexplained": [],
-      "warnings": {
-        "LLP2008:s2": [
-          "duplicate id LLP2008:s2(1)(d)(i)",
-          "duplicate id LLP2008:s2(1)(d)(ii)",
-          "duplicate id LLP2008:s2(1)(d)(iii)"
-        ]
-      },
+      "warnings": {},
       "refs": {
-        "total": 82,
-        "resolved": 80,
+        "total": 76,
+        "resolved": 74,
         "unresolved_section_refs": 2,
         "form_refs": 0
       },
-      "defined_terms": 20
+      "defined_terms": 0
     }
   },
   "sources": {
     "DIR-R2014": "d34ad77504f5cb60ecf9ecc04988ca31006aaab06da38a37527c85e99d210911",
     "CA2013": "c87014ec88714b2a5ffd89c743c2c2806c031d02a181cbbf5deb8588b5410a36",
-    "LLP2008": "9feb01d58400e958a3d54e7c90ab75ef33733c393a1ac41c80099ea219064d5a"
+    "LLP2008": "e87207cc84ba0603de3949c2554d633dee9d04069e7cb3592382c95dd507dfc0"
   },
   "forms": {
     "count": 8,
-    "unresolved_governing": []
+    "unresolved_governing": [
+      "LLP-8 -> LLP2008:s34(3)"
+    ]
   },
   "totals": {
-    "chunks": 1437,
+    "chunks": 1408,
     "fallback_chunks": 123,
-    "fallback_share": 0.0856,
-    "section_chunks": 1314,
+    "fallback_share": 0.0874,
+    "section_chunks": 1285,
     "section_fallback_share": 0.0,
-    "fallback_char_share": 0.0863,
-    "nodes": 4955,
-    "warnings": 7
+    "fallback_char_share": 0.0866,
+    "nodes": 4779,
+    "warnings": 4
   },
   "exit_checks": {
     "no_unexplained_numbering_gaps": true,
     "no_section_number_gaps": true,
     "no_sections_missing_from_source": true,
     "section_text_fallback_under_2pct": true,
-    "forms_resolve": true
+    "forms_resolve": false
   }
 }
